@@ -1,0 +1,60 @@
+{
+ "name": "صيانة ATA – نظام إدارة الصيانة",
+ "short_name": "صيانة ATA",
+ "description": "نظام إدارة صيانة المصنع – الشركة الصناعية المتحدة للصناعات المعدنية المغذية",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "./#home",
+ "scope": "./",
+ "id": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#081630",
+ "theme_color": "#0E2244",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "تسجيل عطل",
+   "short_name": "عطل جديد",
+   "url": "./#bd",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "الصيانة الوقائية",
+   "url": "./#pm",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ],
+ "categories": [
+  "business",
+  "productivity",
+  "utilities"
+ ]
+}
