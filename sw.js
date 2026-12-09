@@ -1,5 +1,5 @@
 /* ATA maintenance – service worker: offline cache + daily summary notification */
-const CACHE = "ata-maint-v3.1";
+const CACHE = "ata-maint-v4.0";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "badge-96.png", "apple-touch-icon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
@@ -18,8 +18,10 @@ async function summary() {
   const eq = new Map((db.equipment || []).map(e => [e.key, e])), live = k => { const e = eq.get(k); return !e || e.status !== "مكهن"; }, today = iso(new Date());
   const open = (db.breakdowns || []).filter(b => b.status !== "مكتمل" && live(b.eqKey));
   const over = (db.pm || []).filter(p => live(p.eqKey) && p.freqDays && p.lastDone && iso(new Date(new Date(p.lastDone + "T00:00").getTime() + p.freqDays * 864e5)) < today);
-  const L = []; if (open.length) L.push(`${open.length} عطل مفتوح`); if (over.length) L.push(`${over.length} صيانة وقائية متأخرة`);
-  return { body: L.join(" · "), go: open.length ? "#bd" : "#pm" };
+  const lateReq = (db.reqs || []).filter(r => { if (["مرفوض", "ملغي", "متوقف مؤقتًا"].includes(r.status)) return false; const its = (r.items || []).filter(i => i.name);
+    const done = its.length && its.every(i => (+i.rq || 0) >= (+i.qty || 0) && (+i.qty || 0) > 0); return !done && r.needBy && r.needBy < today; });
+  const L = []; if (open.length) L.push(`${open.length} عطل مفتوح`); if (over.length) L.push(`${over.length} صيانة وقائية متأخرة`); if (lateReq.length) L.push(`${lateReq.length} طلب احتياج متأخر`);
+  return { body: L.join(" · "), go: open.length ? "#bd" : over.length ? "#pm" : "#req" };
 }
 self.addEventListener("periodicsync", e => { if (e.tag !== "daily-check") return;
   e.waitUntil(summary().then(s => s && s.body ? self.registration.showNotification("صيانة ATA – تذكير", { body: s.body, icon: "icon-192.png", badge: "badge-96.png", tag: "daily", lang: "ar", dir: "rtl", data: { go: s.go } }) : null)); });
