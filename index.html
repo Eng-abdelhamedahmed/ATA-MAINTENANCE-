@@ -513,6 +513,17 @@ i.dotl,i.doto{position:absolute;width:6px;height:6px;border-radius:50%;top:2px}i
 table.t td strong.tx{font-weight:700;color:var(--navy)}
 .ab.more{border-style:dashed;color:var(--mut);font-size:12px;padding:4px 10px}
 @media (max-width:760px){.att-day{gap:8px}.ad{padding:8px 10px}.ad-x{gap:6px}.ad-x label{flex-wrap:wrap}}
+
+/* ===== v4.1 Obour + notes + quick add ===== */
+.ob-sec h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.ob-sec h3 .btn{margin-inline-start:auto}.ob-sec h3 .btn+.btn{margin-inline-start:0}
+.notes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.note{background:#FFFDF5;border:1px solid #EFE6C8;border-radius:12px;padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:8px;transition:transform .15s,box-shadow .15s}
+.note:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(15,39,71,.1)}.note.pin{border-color:#E8892B;box-shadow:0 0 0 1px #E8892B inset}.note.done{opacity:.55}
+.note .nh{display:flex;justify-content:space-between;gap:8px}.note .nh b{color:var(--navy)}.note .nt{font-size:13.5px;line-height:1.7;color:#334155;max-height:9.5em;overflow:hidden}
+.note .nf{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.note .nf .muted{margin-inline-start:auto}
+.qa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.qa{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 10px;border:1px solid var(--line);border-radius:14px;background:#fff;font:inherit;font-size:14px;cursor:pointer;color:var(--navy);transition:all .15s}
+.qa:hover{border-color:#E8892B;transform:translateY(-2px)}.qa svg{width:28px;height:28px}
 </style>
 </head>
 <body>
@@ -660,7 +671,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const SEED = JSON.parse(document.getElementById("seed").textContent);
-const APPVER = "4.0";
+const APPVER = "4.1";
 let DB = null, IX = {}, fileHandle = null, saveTimer = null, lastSaved = null, fileOK = false;
 const UI = { hangar: sessionStorage.getItem("hangar") || "", period: "month", sort: {}, tab: {}, q: {} };
 
@@ -673,7 +684,7 @@ const IDB = {
   del(k) { return new Promise(res => { const t = this.db.transaction("kv", "readwrite"); t.objectStore("kv").delete(k); t.oncomplete = () => res(); }); }
 };
 function normalize(d) {
-  for (const k of ["technicians", "equipment", "breakdowns", "errors", "service", "pm", "refs", "parts", "reqs", "staff", "att", "attNotes"]) d[k] = d[k] || [];
+  for (const k of ["technicians", "equipment", "breakdowns", "errors", "service", "pm", "refs", "parts", "reqs", "staff", "att", "attNotes", "obour", "notes"]) d[k] = d[k] || [];
   d.settings = d.settings || {}; d.settings.hangars = d.settings.hangars || []; d.settings.categories = d.settings.categories || [];
   d.settings.units = d.settings.units || []; d.settings.lubricants = d.settings.lubricants || [];
   d.meta = d.meta || {};
@@ -1198,7 +1209,7 @@ async function backup() {
 function pickFile(accept) { return new Promise(res => { const i = document.createElement("input"); i.type = "file"; i.accept = accept; i.onchange = () => res(i.files[0]); i.click(); }); }
 function pData(v) {
   const fs = "showSaveFilePicker" in window;
-  const counts = [["المعدات", DB.equipment.length], ["الأعطال والسجلات", DB.breakdowns.length], ["التزييت والصيانة", DB.service.length], ["مهام وقائية", DB.pm.length], ["أكواد إنذار", DB.errors.length], ["قطع غيار", DB.parts.length], ["مراجع", DB.refs.length], ["طلبات احتياج", DB.reqs.length], ["أفراد الحضور", DB.staff.length], ["أيام حضور مسجلة", DB.att.length]];
+  const counts = [["المعدات", DB.equipment.length], ["الأعطال والسجلات", DB.breakdowns.length], ["التزييت والصيانة", DB.service.length], ["مهام وقائية", DB.pm.length], ["أكواد إنذار", DB.errors.length], ["قطع غيار", DB.parts.length], ["مراجع", DB.refs.length], ["طلبات احتياج", DB.reqs.length], ["أفراد الحضور", DB.staff.length], ["أيام حضور مسجلة", DB.att.length], ["معدات مصنع العبور", DB.obour.length], ["ملاحظات", DB.notes.length]];
   v.innerHTML = `<div class="row"><div class="col card"><h3>أين تُحفظ البيانات؟</h3>
    <p class="hint">البيانات تُحفظ تلقائيًا داخل المتصفح على هذا اللابتوب مع كل تعديل، وتفضل موجودة لما تقفل وتفتح البرنامج. <b>لا تمسح «بيانات التصفح» للمتصفح</b>، وخد نسخة احتياطية أسبوعيًا.</p>
    <div class="kv"><span class="k">آخر حفظ</span><span class="v">${DB.meta.savedAt ? new Date(DB.meta.savedAt).toLocaleString("ar-EG") : "—"}</span></div>
@@ -1223,9 +1234,9 @@ async function enableFile() { try { fileOK = (await fileHandle.requestPermission
 function mergeData(d) {
   const out = [];
   const add = (coll, keyf) => { if (!Array.isArray(d[coll])) return; const have = new Set(DB[coll].map(keyf)); let n = 0; for (const r of d[coll]) if (!have.has(keyf(r))) { DB[coll].push(r); n++; } if (n) out.push(`${n} ${coll}`); };
-  add("equipment", e => e.key); add("breakdowns", b => b.id); add("service", s => s.id); add("pm", p => p.id); add("errors", e => e.id); add("refs", r => r.id); add("parts", p => p.code); add("technicians", t => t.name); add("reqs", r => r.id); add("staff", s => s.id); add("att", a => a.id); add("attNotes", n => n.id);
+  add("equipment", e => e.key); add("breakdowns", b => b.id); add("service", s => s.id); add("pm", p => p.id); add("errors", e => e.id); add("refs", r => r.id); add("parts", p => p.code); add("technicians", t => t.name); add("reqs", r => r.id); add("staff", s => s.id); add("att", a => a.id); add("attNotes", n => n.id); add("obour", e => e.id); add("notes", n => n.id);
   if (d.settings) { for (const h of d.settings.hangars || []) if (!DB.settings.hangars.some(x => x.id === h.id)) DB.settings.hangars.push(h); for (const c of d.settings.categories || []) if (!DB.settings.categories.includes(c)) DB.settings.categories.push(c);
-    for (const k of ["reqLists", "sites", "shiftStart", "shiftEnd", "attSupervisor"]) if (d.settings[k] != null && (DB.settings[k] == null || (Array.isArray(DB.settings[k]) && !DB.settings[k].length))) DB.settings[k] = JSON.parse(JSON.stringify(d.settings[k]));
+    for (const k of ["reqLists", "sites", "shiftStart", "shiftEnd", "attSupervisor", "obSecs"]) if (d.settings[k] != null && (DB.settings[k] == null || (Array.isArray(DB.settings[k]) && !DB.settings[k].length))) DB.settings[k] = JSON.parse(JSON.stringify(d.settings[k]));
     for (const h of d.settings.holidays || []) { DB.settings.holidays = DB.settings.holidays || []; if (!DB.settings.holidays.some(x => x.date === h.date)) DB.settings.holidays.push(h); } }
   return out.join("، ") || "لا توجد سجلات جديدة";
 }
@@ -1360,7 +1371,7 @@ function render() {
   const sel = $("#hsel");
   sel.innerHTML = `<option value="">كل المصنع (${DB.equipment.filter(live).length} معدة)</option>` + DB.settings.hangars.map(h => { const n = DB.equipment.filter(e => e.hangar === h.id && live(e)).length; return `<option value="${h.id}" ${UI.hangar === h.id ? "selected" : ""}>${esc(h.id)} – ${esc(h.name)} (${n})</option>`; }).join("");
   const v = $("#view"); const y = window.scrollY;
-  const map = { home: pHome, scrap: pScrap, dash: pDash, bd: pBD, eq: pEQ, sv: pSV, pm: pPM, err: pERR, parts: pParts, refs: pRefs, team: pTeam, report: pReport, calc: pCalc, data: pData, settings: pSettings, req: pReq, att: pAtt };
+  const map = { home: pHome, scrap: pScrap, dash: pDash, bd: pBD, eq: pEQ, sv: pSV, pm: pPM, err: pERR, parts: pParts, refs: pRefs, team: pTeam, report: pReport, calc: pCalc, data: pData, settings: pSettings, req: pReq, att: pAtt, obour: pObour, notes: pNotes };
   try { if (r === "eq" && param) { pEqCard(v, param); eqReqCard(v, param); } else map[page[0]](v); if (page[0] === "data") v.insertAdjacentHTML("afterbegin", cloudCard()); } catch (e) { console.error(e); v.innerHTML = `<div class="empty">حدث خطأ أثناء عرض الصفحة: ${esc(e.message)}</div>`; }
   const same = render._last === location.hash;
   if (same) window.scrollTo(0, y); else { v.classList.remove("enter"); void v.offsetWidth; v.classList.add("enter"); }
@@ -1641,7 +1652,7 @@ setInterval(() => { const c = document.getElementById("clk"); if (c) c.textConte
 /* keyboard shortcuts (by physical key, so they work on the Arabic layout too) */
 const SHORTCUTS = [["KeyH", "H", "الرئيسية", "#home"], ["KeyD", "D", "لوحة التحكم", "#dash"], ["KeyB", "B", "الأعطال والإصلاحات", "#bd"], ["KeyE", "E", "المعدات والماكينات", "#eq"], ["KeyL", "L", "تسجيل تزييت / صيانة", "sv+"],
   ["KeyP", "P", "الصيانة الوقائية", "#pm"], ["KeyM", "M", "المعدات المكهنة", "#scrap"], ["KeyR", "R", "التقرير الشهري", "#report"], ["KeyN", "N", "تسجيل عطل جديد", "bd+"],
-  ["KeyT", "T", "فريق الصيانة", "#team"], ["KeyC", "C", "حاسبات المكابس", "#calc"], ["KeyQ", "Q", "طلبات الاحتياج", "#req"], ["KeyA", "A", "الحضور والغياب", "#att"]];
+  ["KeyT", "T", "فريق الصيانة", "#team"], ["KeyC", "C", "حاسبات المكابس", "#calc"], ["KeyQ", "Q", "طلبات الاحتياج", "#req"], ["KeyA", "A", "الحضور والغياب", "#att"], ["KeyO", "O", "مصنع العبور", "#obour"], ["KeyJ", "J", "الملاحظات", "#notes"]];
 function showKeys() {
   modal("اختصارات لوحة المفاتيح", `<div class="keys">${[["Ctrl", "K", "البحث السريع (أو /)"], ["Ctrl", "P", "طباعة سجل المعدات / الصفحة"], ["Ctrl", "S", "تنزيل نسخة احتياطية"], ["", "Esc", "إغلاق النافذة"], ["", "?", "عرض الاختصارات"]]
     .concat(SHORTCUTS.map(s => ["", s[1], s[2]])).map(([a, b, l]) => `<div class="krow">${a ? `<kbd>${a}</kbd>+` : ""}<kbd>${b}</kbd><span>${l}</span></div>`).join("")}
@@ -1778,7 +1789,7 @@ const PAGE_DESC = { dash: "المؤشرات والرسوم وحالة المصن
 function pHome(v) {
   const open = recLive(DB.breakdowns).filter(isOpen).length, over = recLive(DB.pm).map(pmState).filter(x => x.st === "متأخرة").length;
   const badge = { bd: open ? [open, "bad"] : null, pm: over ? [over, "bad"] : null, eq: [eqLive().length, ""], scrap: [DB.equipment.filter(e => !live(e)).length, "gray"], team: [DB.technicians.length, ""], req: DB.reqs.filter(reqLate).length ? [DB.reqs.filter(reqLate).length + " متأخر", "bad"] : DB.reqs.filter(reqOpen).length ? [DB.reqs.filter(reqOpen).length, ""] : null,
-    att: DB.staff.length ? [`${DB.att.filter(a => a.date === todayISO()).length}/${staffLive().length}`, ""] : null };
+    att: DB.staff.length ? [`${DB.att.filter(a => a.date === todayISO()).length}/${staffLive().length}`, ""] : null, obour: DB.obour.length ? [sum(DB.obour.map(obQty)), ""] : null, notes: DB.notes.filter(n => !n.done).length ? [DB.notes.filter(n => !n.done).length, ""] : null };
   v.innerHTML = `<section class="home"><canvas id="fxH"></canvas><div class="home-in">
     <div class="home-hd"><img src="${logoSrc("light")}" alt=""><div><h2>${greet()}، ${esc(shortName())}</h2><p>${esc(DB.settings.company || "")} · نظام إدارة الصيانة</p></div>
      <div class="home-st"><span><b>${open}</b>عطل مفتوح</span><span><b>${over}</b>صيانة متأخرة</span><span><b>${eqLive().length}</b>معدة</span></div></div>
@@ -1792,9 +1803,9 @@ function pHome(v) {
 /* ---------- phone ---------- */
 function initMobile() {
   const nav = $("#bnav"); if (!nav) return;
-  nav.innerHTML = [["home", "الرئيسية"], ["bd", "الأعطال"], ["+", ""], ["eq", "المعدات"], ["dash", "التحكم"]].map(([k, l]) => k === "+" ? `<button class="fab" id="fab" title="تسجيل عطل">＋</button>`
+  nav.innerHTML = [["home", "الرئيسية"], ["bd", "الأعطال"], ["+", ""], ["eq", "المعدات"], ["dash", "التحكم"]].map(([k, l]) => k === "+" ? `<button class="fab" id="fab" title="إضافة">＋</button>`
     : `<a href="#${k}" data-p="${k}">${ICONS[k]}<span>${l}</span></a>`).join("");
-  $("#fab").onclick = () => editBD(null);
+  $("#fab").onclick = () => quickAdd();
 }
 /* ---------- printable file when running inside the Claude viewer (it blocks window.print) ---------- */
 async function artSave(blob, name) {
@@ -1814,7 +1825,7 @@ function printableFile(kind, title, land) {
 }
 /* ---------- cloud sync (data/users/<you>/ in this artifact's database) ---------- */
 const CLOUD = { on: false, col: null, hash: new Map(), q: new Map(), busy: 0, st: "local", dl: null, pendingRender: false, done: 0, total: 0 };
-const SC = ["equipment", "breakdowns", "errors", "service", "pm", "refs", "parts", "technicians", "reqs", "staff", "att", "attNotes"];
+const SC = ["equipment", "breakdowns", "errors", "service", "pm", "refs", "parts", "technicians", "reqs", "staff", "att", "attNotes", "obour", "notes"];
 const kOf = (c, r) => c === "equipment" ? r.key : r.id;
 const sid = s => String(s).replace(/[^A-Za-z0-9_\-:@+]/g, ch => "~" + ch.codePointAt(0).toString(16) + ".");
 const rh = r => { const o = Object.assign({}, r); delete o._u; return JSON.stringify(o); };
@@ -2051,7 +2062,7 @@ function rgT(cols, rows, cls = "") {
 }
 function printReport(o) {
   const s = DB.settings, d = new Date(), stamp = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`, docNo = o.docNo || `MNT-${o.code || "DOC"}-${stamp}`;
-  const head = `<div class="rg-head"><img src="${logoSrc("dark")}" alt=""><div class="h-co"><b>${esc(s.company || "")}</b><span>${esc(s.companyEn || "")} · إدارة الصيانة</span></div><div class="h-doc"><b>${esc(o.title)}</b><span>${docNo} · ${fmtD(todayISO())}</span></div></div>`;
+  const head = `<div class="rg-head"><img src="${logoSrc("dark")}" alt=""><div class="h-co"><b>${esc(s.company || "")}</b><span>${esc(s.companyEn || "")} · إدارة الصيانة${o.site ? " · " + esc(o.site) : ""}</span></div><div class="h-doc"><b>${esc(o.title)}</b><span>${docNo} · ${fmtD(todayISO())}</span></div></div>`;
   const foot = `<div class="rg-foot"><span>${esc(s.preparedBy || "")}</span><span>${esc(s.company || "")} – وثيقة داخلية</span><span class="pg"></span></div>`;
   const band = `<div class="rg-band"><div><b>${esc(o.title)}</b><span>${esc([o.scope, o.sub].filter(Boolean).join(" · ") || fmtD(todayISO()))}</span></div>
     <div class="nums">${(o.nums || []).map(([v, l]) => `<span><b>${esc(v)}</b>${esc(l)}</span>`).join("")}</div></div>`;
@@ -2075,6 +2086,8 @@ function printDoc() {
   if (r === "eq" && param) { const e = IX.eq.get(param); if (e) return printRegister({ rows: [e], title: `بطاقة ${e.key} – ${e.name}` }); }
   if (r === "req") return reqPrintList();
   if (r === "att") return attPrint();
+  if (r === "obour") return obPrint(DB.obour.filter(e => (!UI.q.ob || !UI.q.ob.sec || e.sec === UI.q.ob.sec)), UI.q.ob && UI.q.ob.sec);
+  if (r === "notes") return notesPrint();
   const tabs = $$("#view table.t").filter(t => t.offsetParent !== null || t.closest(".tbl-wrap"));
   if (!tabs.length || ["report", "dash", "home", "calc", "data", "settings"].includes(r)) return printDocOld();
   const page = PAGES.find(p => p[0] === r) || PAGES[0];
@@ -2122,7 +2135,7 @@ function reqCatalog() {
   return m;
 }
 function pReq(v) {
-  const L = reqLists(); const q = UI.q.req || (UI.q.req = { t: "", st: "open", cat: "", y: "" });
+  const L = reqLists(); const q = UI.q.req || (UI.q.req = { t: "", st: "", cat: "", y: "" });
   const all = DB.reqs, open = all.filter(reqOpen), late = all.filter(reqLate), part = all.filter(r => reqState(r) === "استلام جزئي");
   const ext = []; for (const r of all) if (reqOpen(r)) for (const i of r.items || []) if (i.vendor && !itemDone(i)) ext.push({ r, i });
   const m0 = todayISO().slice(0, 7), doneM = all.filter(r => reqState(r) === "تم الاستلام" && reqDoneDate(r).startsWith(m0)).length;
@@ -2469,6 +2482,131 @@ function attStaff(box) {
        "|", ...(isNew ? [] : [{ label: "حذف", cls: "danger", on: async () => { const n = DB.att.filter(a => a.emp === p.id).length; if (n) return toast(`ليه ${n} يوم متسجل – خليه «موقوف» بدل الحذف`, true); if (await askOK(`حذف ${p.name}؟`)) { DB.staff.splice(DB.staff.indexOf(p), 1); save(); closeModal(); render(); } } }]),
        { label: "إلغاء", on: closeModal }]); };
   $("#ns").onclick = () => edit(null); $$("tr[data-p]", box).forEach(tr => tr.onclick = () => edit(DB.staff.find(p => p.id === tr.dataset.p)));
+}
+
+
+/* ================= v4.1: Obour factory register · notes · quick add ================= */
+ICONS.obour = ICO('<path d="M3 21V9l6 4V9l6 4V5h6v16z"/><path d="M7 17h2M12 17h2M17 17h2"/>');
+ICONS.notes = ICO('<path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4"/><path d="M8.5 11h7M8.5 14.5h7M8.5 18h4"/>');
+PAGES.splice(PAGES.findIndex(p => p[0] === "scrap"), 0, ["obour", "مصنع العبور", "🏭"], ["notes", "الملاحظات", "📝"]);
+Object.assign(PAGE_DESC, { obour: "سجل معدات مصنع العبور وحالتها", notes: "ملاحظات ونوتس الصيانة" });
+
+/* ---------- Obour factory register (حالة فقط – بدون صيانة) ---------- */
+const OB_SITE = "مصنع العبور";
+const OB_ST = ["شغال", "تحت الصيانة", "عطلان", "تحت التشغيل", "احتياطي", "مكهن", "غير محدد"];
+const OB_SEC_DEF = ["المقصات", "المكابس", "قسم اللحام", "التجميع", "المخارط والبرادة", "الخدمات", "المخزن", "التكهين"];
+const obSecs = () => { const s = DB.settings; if (!Array.isArray(s.obSecs) || !s.obSecs.length) s.obSecs = OB_SEC_DEF.slice(); for (const e of DB.obour) if (e.sec && !s.obSecs.includes(e.sec)) s.obSecs.push(e.sec); return s.obSecs; };
+const obQty = e => Math.max(1, +e.qty || 1);
+const obBadge = st => `<span class="badge ${{ "شغال": "b-ok", "تحت الصيانة": "b-warn", "عطلان": "b-bad", "تحت التشغيل": "b-blue", "احتياطي": "b-gray", "مكهن": "b-gray" }[st] || "b-gray"}">${esc(st || "غير محدد")}</span>`;
+const obSort = (a, b) => (+a.no || 9999) - (+b.no || 9999) || (a.name || "").localeCompare(b.name || "", "ar");
+function pObour(v) {
+  const q = UI.q.ob || (UI.q.ob = { t: "", sec: "", st: "" }), secs = obSecs(), all = DB.obour;
+  const units = L => sum(L.map(obQty));
+  const byStat = OB_ST.map(s => [s, units(all.filter(e => (e.status || "غير محدد") === s))]).filter(x => x[1]);
+  v.innerHTML = `<div class="card scrap-head"><div><h3 style="margin:0">معدات ${OB_SITE}</h3><p class="hint" style="margin:6px 0 0">سجل للمعدات وحالتها فقط – من غير أعطال أو صيانة. اضغط على أي معدة لتعديلها.</p></div>
+    <div class="scrap-total"><span class="n">${units(all)}</span><span class="l">معدة في ${all.length} بند</span></div></div>
+   <div class="kpis">${byStat.map(([s, n]) => `<div class="kpi go ${s === "شغال" ? "ok" : s === "عطلان" ? "bad" : s === "تحت الصيانة" ? "warn" : ""}" data-st="${esc(s)}"><div class="l">${esc(s)}</div><div class="v">${n}</div></div>`).join("")}</div>
+   <div class="scrap-cats">${secs.map(s => { const L = all.filter(e => e.sec === s); return L.length ? `<button class="sc ${q.sec === s ? "on" : ""}" data-c="${esc(s)}"><b>${units(L)}</b><span>${esc(s)}</span></button>` : ""; }).join("")}</div>
+   <div class="tools"><input class="grow" id="q" placeholder="بحث: مكبس 250، قلاووز، كلارك…" value="${esc(q.t)}">
+    <select id="st"><option value="">كل الحالات</option>${OB_ST.map(s => `<option ${q.st === s ? "selected" : ""}>${s}</option>`).join("")}</select>
+    <button class="btn pri" id="nb">+ إضافة معدة</button><button class="btn" id="xl">تصدير Excel</button><button class="btn pri" id="pdf">طباعة PDF</button></div>
+   <div id="cnt" class="muted small" style="margin-bottom:6px"></div><div id="obl"></div>`;
+  $$(".sc", v).forEach(b => b.onclick = () => { q.sec = q.sec === b.dataset.c ? "" : b.dataset.c; render(); });
+  $$(".kpi[data-st]", v).forEach(k => k.onclick = () => { q.st = q.st === k.dataset.st ? "" : k.dataset.st; render(); });
+  $("#q").oninput = e => { q.t = e.target.value; draw(); }; $("#st").onchange = e => { q.st = e.target.value; draw(); };
+  const rowsF = () => { const t = normAr(q.t); return all.filter(e => (!q.sec || e.sec === q.sec) && (!q.st || (e.status || "غير محدد") === q.st) && (!t || normAr([e.no, e.name, e.spec, e.origin, e.sec, e.status, e.notes].join(" ")).includes(t))); };
+  const draw = () => { const r = rowsF(); $("#cnt").textContent = `${units(r)} معدة في ${r.length} بند${q.sec ? " · " + q.sec : ""}${q.st ? " · " + q.st : ""}`;
+    $("#obl").innerHTML = secs.map(s => { const L = r.filter(e => e.sec === s).sort(obSort); if (!L.length) return "";
+      return `<div class="card ob-sec"><h3>${esc(s)} <span class="muted small">(${units(L)})</span><button class="btn sm" data-add="${esc(s)}">+ إضافة هنا</button><button class="btn sm" data-pr="${esc(s)}">PDF</button></h3>
+       <div class="tbl-wrap"><table class="t"><thead><tr><th>م</th><th>المعدة</th><th>المواصفات</th><th>المنشأ</th><th>العدد</th><th>الحالة</th><th>ملاحظات</th></tr></thead><tbody>
+       ${L.map(e => `<tr class="click" data-id="${esc(e.id)}"><td class="num" data-l="م">${esc(e.no || "")}</td><td data-l="المعدة"><strong class="tx">${esc(e.name)}</strong></td><td data-l="المواصفات">${esc(e.spec || "")}</td><td data-l="المنشأ">${esc(e.origin || "")}</td>
+        <td class="num" data-l="العدد">${obQty(e)}</td><td data-l="الحالة">${obBadge(e.status)}</td><td class="wrap" data-l="ملاحظات">${esc(e.notes || "")}</td></tr>`).join("")}</tbody></table></div></div>`; }).join("") || `<div class="empty">مفيش معدات بالفلتر ده${all.length ? "" : " – ضيف أول معدة أو استورد ملف مصنع العبور من «البيانات والنسخ الاحتياطي ← دمج ملف بيانات»"}</div>`;
+    $$("#obl tr[data-id]").forEach(tr => tr.onclick = () => obEdit(DB.obour.find(e => e.id === tr.dataset.id)));
+    $$("#obl [data-add]").forEach(b => b.onclick = ev => { ev.stopPropagation(); obEdit(null, { sec: b.dataset.add }); });
+    $$("#obl [data-pr]").forEach(b => b.onclick = ev => { ev.stopPropagation(); obPrint(DB.obour.filter(e => e.sec === b.dataset.pr), b.dataset.pr); }); };
+  draw();
+  $("#nb").onclick = () => obEdit(null, { sec: q.sec || "" });
+  $("#pdf").onclick = () => obPrint(rowsF(), [q.sec, q.st].filter(Boolean).join(" · "));
+  $("#xl").onclick = () => exportRows(`معدات ${OB_SITE}`, [["القسم", e => e.sec, 18], ["م", e => e.no, 6], ["المعدة", e => e.name, 30], ["المواصفات", e => e.spec, 24], ["المنشأ", e => e.origin, 12], ["العدد", e => obQty(e), 8], ["الحالة", e => e.status || "غير محدد", 14], ["ملاحظات", e => e.notes, 30]],
+    rowsF().slice().sort((a, b) => secs.indexOf(a.sec) - secs.indexOf(b.sec) || obSort(a, b)));
+}
+function obEdit(e, preset) {
+  const isNew = !e, o = e ? { ...e } : Object.assign({ status: "شغال", qty: 1 }, preset || {}), secs = obSecs();
+  modal(isNew ? `إضافة معدة – ${OB_SITE}` : `${e.name}${e.no ? " " : ""}`, `<div class="form">
+    <div class="f"><label>القسم *</label><input id="o_sec" list="dl-obsec" value="${esc(o.sec || "")}" placeholder="اختار أو اكتب قسم جديد"><datalist id="dl-obsec">${secs.map(s => `<option value="${esc(s)}">`).join("")}</datalist></div>
+    <div class="f"><label>رقم المعدة (اختياري)</label><input id="o_no" inputmode="numeric" value="${esc(o.no ?? "")}" placeholder="مثال: 12"></div>
+    <div class="f full"><label>اسم المعدة *</label><input id="o_name" value="${esc(o.name || "")}" placeholder="مثال: مكبس / ماكينة قلاووز / كلارك"></div>
+    <div class="f"><label>المواصفات</label><input id="o_spec" value="${esc(o.spec || "")}" placeholder="مثال: هيدروليك – 250 طن"></div>
+    <div class="f"><label>المنشأ</label><input id="o_or" value="${esc(o.origin || "")}" placeholder="ألماني، إيطالي…"></div>
+    <div class="f"><label>العدد</label><input id="o_qty" type="number" min="1" value="${esc(obQty(o))}"></div>
+    <div class="f"><label>الحالة</label><select id="o_st">${OB_ST.map(s => `<option ${s === (o.status || "غير محدد") ? "selected" : ""}>${s}</option>`).join("")}</select></div>
+    <div class="f full"><label>ملاحظات</label><textarea id="o_notes">${esc(o.notes || "")}</textarea></div></div>`,
+    [{ label: "حفظ", cls: "pri", on: () => { const sec = $("#o_sec").value.trim(), name = $("#o_name").value.trim(); if (!sec) return toast("اختار القسم", true); if (!name) return toast("اكتب اسم المعدة", true);
+        Object.assign(o, { sec, no: $("#o_no").value.trim(), name, spec: $("#o_spec").value.trim(), origin: $("#o_or").value.trim(), qty: Math.max(1, +$("#o_qty").value || 1), status: $("#o_st").value, notes: $("#o_notes").value.trim() });
+        if (!secs.includes(sec)) secs.push(sec);
+        if (isNew) { o.id = newId("OB"); DB.obour.push(o); } else Object.assign(e, o); save(); closeModal(); render(); toast(isNew ? "اتضافت" : "تم الحفظ"); } },
+     ...(isNew ? [{ label: "حفظ وإضافة تاني", on: () => { $("#modal footer .btn.pri").click(); setTimeout(() => obEdit(null, { sec: o.sec, status: o.status }), 120); } }] : []),
+     "|", ...(isNew ? [] : [{ label: "حذف", cls: "danger", on: async () => { if (await askOK(`حذف «${e.name}» من سجل ${OB_SITE}؟`)) { DB.obour.splice(DB.obour.indexOf(e), 1); save(); closeModal(); render(); toast("اتحذفت"); } } }]),
+     { label: "إلغاء", on: closeModal }]);
+}
+function obPrint(rows, label) {
+  rows = rows || DB.obour; const secs = obSecs(), units = L => sum(L.map(obQty));
+  const cols = [{ h: "م", w: "6%", c: "c" }, { h: "المعدة", w: "26%" }, { h: "المواصفات", w: "22%" }, { h: "المنشأ", w: "10%", c: "c" }, { h: "العدد", w: "7%", c: "c" }, { h: "الحالة", w: "11%", c: "c" }, { h: "ملاحظات" }];
+  const out = secs.map(s => { const L = rows.filter(e => e.sec === s).sort(obSort); if (!L.length) return null;
+    return { h: s, n: `${units(L)} معدة`, red: s === "التكهين", html: rgT(cols, L.map(e => [esc(e.no || ""), `<b>${esc(e.name)}</b>`, esc(e.spec || ""), esc(e.origin || ""), obQty(e), esc(e.status || "غير محدد"), esc(e.notes || "")])) }; }).filter(Boolean);
+  const sumRows = OB_ST.map(s => [s, units(rows.filter(e => (e.status || "غير محدد") === s))]).filter(x => x[1]);
+  printReport({ title: `سجل معدات ${OB_SITE}`, code: "OBR", site: OB_SITE, scope: OB_SITE, sub: label || "كل الأقسام", land: false,
+    nums: [[units(rows), "معدة"], ...sumRows.slice(0, 4).map(([s, n]) => [n, s])],
+    pre: `<table class="rg-kv"><tr>${secs.filter(s => rows.some(e => e.sec === s)).map(s => `<td><span>${esc(s)}</span><b>${units(rows.filter(e => e.sec === s))}</b></td>`).join("")}</tr></table>`,
+    secs: out });
+}
+
+/* ---------- notes (الملاحظات) ---------- */
+const NOTE_CATS = ["عام", "أعطال", "معدات", "مشتريات وطلبات", "مصنع العبور", "أفراد", "متابعة"];
+function pNotes(v) {
+  const q = UI.q.nt || (UI.q.nt = { t: "", cat: "", st: "open" });
+  const L = () => { const t = normAr(q.t); return DB.notes.filter(n => (!q.cat || n.cat === q.cat) && (q.st === "" || (q.st === "open" ? !n.done : n.done)) && (!t || normAr([n.title, n.text, n.cat, n.eqKey].join(" ")).includes(t)))
+    .sort((a, b) => (b.pin ? 1 : 0) - (a.pin ? 1 : 0) || (b.date || "").localeCompare(a.date || "") || (b.id || "").localeCompare(a.id || "")); };
+  v.innerHTML = `<div class="tools"><input class="grow" id="q" placeholder="بحث في الملاحظات…" value="${esc(q.t)}">
+    <select id="ct"><option value="">كل التصنيفات</option>${NOTE_CATS.map(c => `<option ${q.cat === c ? "selected" : ""}>${c}</option>`).join("")}</select>
+    <select id="st"><option value="open" ${q.st === "open" ? "selected" : ""}>المفتوحة</option><option value="done" ${q.st === "done" ? "selected" : ""}>المنتهية</option><option value="" ${q.st === "" ? "selected" : ""}>الكل</option></select>
+    <button class="btn pri" id="nb">+ ملاحظة جديدة</button><button class="btn" id="pdf">طباعة PDF</button></div><div id="cnt" class="muted small" style="margin-bottom:6px"></div><div id="nl" class="notes-grid"></div>`;
+  const draw = () => { const r = L(); $("#cnt").textContent = `${r.length} ملاحظة`;
+    $("#nl").innerHTML = r.map(n => `<div class="note ${n.pin ? "pin" : ""} ${n.done ? "done" : ""}" data-id="${esc(n.id)}"><div class="nh"><b>${esc(n.title || "بدون عنوان")}</b><span>${n.pin ? "📌" : ""}</span></div>
+      <div class="nt">${esc(n.text || "").replace(/\n/g, "<br>")}</div><div class="nf"><span class="badge b-blue">${esc(n.cat || "عام")}</span>${n.eqKey ? ` <span class="badge b-gray">${esc(n.eqKey)}</span>` : ""}<span class="muted small">${fmtD(n.date)}</span></div></div>`).join("") || `<div class="empty">مفيش ملاحظات</div>`;
+    $$("#nl .note").forEach(d => d.onclick = () => noteEdit(DB.notes.find(n => n.id === d.dataset.id))); };
+  $("#q").oninput = e => { q.t = e.target.value; draw(); }; $("#ct").onchange = e => { q.cat = e.target.value; draw(); }; $("#st").onchange = e => { q.st = e.target.value; draw(); };
+  $("#nb").onclick = () => noteEdit(null, { cat: q.cat || "عام" }); $("#pdf").onclick = () => notesPrint(L());
+  draw();
+}
+function noteEdit(n, preset) {
+  const isNew = !n, o = n ? { ...n } : Object.assign({ date: todayISO(), cat: "عام" }, preset || {});
+  modal(isNew ? "ملاحظة جديدة" : "ملاحظة", `<div class="form"><div class="f full"><label>العنوان</label><input id="n_ti" value="${esc(o.title || "")}" placeholder="مثال: متابعة مكبس 6"></div>
+    <div class="f full"><label>الملاحظة *</label><textarea id="n_tx" style="min-height:140px">${esc(o.text || "")}</textarea></div>
+    <div class="f"><label>التصنيف</label><select id="n_ct">${NOTE_CATS.map(c => `<option ${c === o.cat ? "selected" : ""}>${c}</option>`).join("")}</select></div>
+    <div class="f"><label>التاريخ</label><input id="n_d" type="date" value="${esc(o.date || "")}"></div>
+    <div class="f full"><label>المعدة (اختياري)</label><input id="n_eq" list="dl-eq" value="${esc(o.eqKey ? `${o.eqKey} — ${eqName(o.eqKey)}` : "")}"></div>
+    <div class="f"><label><input type="checkbox" id="n_pin" ${o.pin ? "checked" : ""}> تثبيت فوق</label></div><div class="f"><label><input type="checkbox" id="n_done" ${o.done ? "checked" : ""}> خلصت / اتقفلت</label></div></div>`,
+    [{ label: "حفظ", cls: "pri", on: () => { const tx = $("#n_tx").value.trim(), ti = $("#n_ti").value.trim(); if (!tx && !ti) return toast("اكتب الملاحظة", true);
+        const k = $("#n_eq").value.split(" — ")[0].trim();
+        Object.assign(o, { title: ti, text: tx, cat: $("#n_ct").value, date: $("#n_d").value || todayISO(), eqKey: IX.eq.has(k) ? k : "", pin: $("#n_pin").checked, done: $("#n_done").checked });
+        if (isNew) { o.id = newId("NT"); DB.notes.push(o); } else Object.assign(n, o); save(); closeModal(); render(); toast("اتحفظت"); } },
+     "|", ...(isNew ? [] : [{ label: "حذف", cls: "danger", on: async () => { if (await askOK("حذف الملاحظة؟")) { DB.notes.splice(DB.notes.indexOf(n), 1); save(); closeModal(); render(); } } }]),
+     { label: "إلغاء", on: closeModal }]);
+}
+function notesPrint(rows) {
+  rows = rows || DB.notes.filter(n => !n.done);
+  printReport({ title: "ملاحظات الصيانة", code: "NTS", scope: "إدارة الصيانة", nums: [[rows.length, "ملاحظة"]], land: false,
+    secs: [{ h: "الملاحظات", n: `${rows.length}`, html: rgT([{ h: "التاريخ", w: "12%", c: "c" }, { h: "التصنيف", w: "13%", c: "c" }, { h: "العنوان", w: "20%" }, { h: "الملاحظة" }, { h: "الحالة", w: "9%", c: "c" }],
+      rows.map(n => [fmtD(n.date), esc(n.cat || ""), `<b>${esc(n.title || "")}</b>${n.eqKey ? `<div class="m">${esc(n.eqKey)}</div>` : ""}`, esc(n.text || "").replace(/\n/g, "<br>"), n.done ? "منتهية" : "مفتوحة"])) }] });
+}
+
+/* ---------- quick add (+) from anywhere ---------- */
+function quickAdd() {
+  const items = [["bd", "تسجيل عطل", () => editBD(null)], ["eq", "معدة جديدة (أنشاص)", () => editEQ(null)], ["obour", "معدة في مصنع العبور", () => obEdit(null)],
+    ["req", "طلب احتياج", () => reqEdit(null)], ["notes", "ملاحظة", () => noteEdit(null)], ["pm", "صيانة / تزييت", () => { location.hash = "#pm"; }]];
+  modal("إضافة", `<div class="qa-grid">${items.map(([k, l], i) => `<button class="qa" data-i="${i}">${ICONS[k] || ""}<span>${l}</span></button>`).join("")}</div>`, [{ label: "إلغاء", on: closeModal }],
+    m => $$(".qa", m).forEach(b => b.onclick = () => { closeModal(); setTimeout(items[+b.dataset.i][2], 60); }));
 }
 
 start();
