@@ -525,7 +525,42 @@ table.t td strong.tx{font-weight:700;color:var(--navy)}
 .qa{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 10px;border:1px solid var(--line);border-radius:14px;background:#fff;font:inherit;font-size:14px;cursor:pointer;color:var(--navy);transition:all .15s}
 .qa:hover{border-color:#E8892B;transform:translateY(-2px)}.qa svg{width:28px;height:28px}
 </style>
-</head>
+<style>/* v5.0 server edition */
+#srvLogin{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 30%,#17345A 0%,#0C1D33 60%,#081422 100%);padding:20px;font-family:inherit}
+#srvLogin .sl-card{width:100%;max-width:380px;text-align:center;color:#fff}
+#srvLogin img{width:96px;height:96px;margin-bottom:10px}
+#srvLogin h1{font-size:24px;margin:4px 0;color:#F28C28}
+#srvLogin .sl-co{font-size:14px;color:#C9D3E3;margin:0 0 22px}
+#srvLogin form{display:flex;flex-direction:column;gap:10px}
+#srvLogin input{padding:13px 14px;border-radius:12px;border:1px solid #3B5578;background:rgba(255,255,255,.07);color:#fff;font-size:16px;text-align:center}
+#srvLogin input:focus{outline:none;border-color:#F28C28}
+#srvLogin button{padding:13px;border:0;border-radius:12px;background:#F28C28;color:#111;font-weight:700;font-size:16px;cursor:pointer}
+#srvLogin button.sl-sec{background:transparent;color:#C9D3E3;border:1px solid #3B5578}
+#srvLogin .sl-err{color:#FCA5A5;min-height:20px;font-size:14px}
+#srvLogin .sl-note{color:#C9D3E3;margin:0 0 4px}
+.srv-me{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;border:1px solid var(--line,#d6dde8);background:transparent;border-radius:10px;padding:4px 10px;cursor:pointer;color:inherit;font:inherit}
+.srv-me b{font-size:13px}.srv-me i{font-style:normal;font-size:11px;opacity:.7}
+.ro-note{background:#FFF7E6;border:1px solid #F5C77A;color:#7A4A00;padding:8px 12px;border-radius:8px;margin-bottom:10px;font-size:13px}
+.srv-ph .ph-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.srv-ph figure{margin:0;position:relative;border-radius:10px;overflow:hidden;background:#0b1a2e10;border:1px solid var(--line,#d6dde8)}
+.srv-ph figure img{width:100%;height:150px;object-fit:cover;display:block;cursor:zoom-in}
+.srv-ph .ph-main{position:absolute;top:6px;right:6px;background:#F28C28;color:#111;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px}
+.srv-ph .ph-act{display:flex;gap:6px;padding:6px;justify-content:flex-end}
+#srvLb{position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;cursor:zoom-out}
+#srvLb img{max-width:96vw;max-height:94vh;border-radius:6px}
+/* machine card print */
+.sc-top{display:grid;grid-template-columns:46% 1fr;gap:5mm;margin:3mm 0 2mm;align-items:start}
+.sc-ph{border:1px solid #cfd6e2;border-radius:3mm;overflow:hidden;height:62mm;display:flex;align-items:center;justify-content:center;background:#f3f5f9}
+.sc-ph img{width:100%;height:100%;object-fit:cover}
+.sc-noph{color:#8a96a8;font-size:11pt}
+table.sc-kv{width:100%;border-collapse:collapse;font-size:9.5pt}
+table.sc-kv th{background:#eef2f7;color:#13294B;text-align:right;width:38%;padding:1.3mm 2mm;border:1px solid #d9e0ea;font-weight:700}
+table.sc-kv td{padding:1.3mm 2mm;border:1px solid #d9e0ea}
+.sc-note{font-size:9.5pt;margin:1mm 0 2mm}
+.sc-more{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
+.sc-more img{width:100%;height:42mm;object-fit:cover;border-radius:2mm;border:1px solid #cfd6e2}
+@media print{.srv-ph{display:none}}
+</style></head>
 <body>
 <div id="app">
   <aside id="side">
@@ -665,13 +700,283 @@ const XLSX = (() => {
   return { read, write, serialDate, serialTime, zip };
 })();
 </script>
+<script>/* ================= v4.2 phone edition: local users & roles, machine photos, machine card PDF ================= */
+window.LOC = (function () {
+  const S = { me: null, users: [] };
+  const enc = new TextEncoder();
+  async function sha(s) { const b = await crypto.subtle.digest("SHA-256", enc.encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join(""); }
+  const rnd = () => [...crypto.getRandomValues(new Uint8Array(12))].map(x => x.toString(16).padStart(2, "0")).join("");
+  async function loadUsers() { S.users = (await IDB.get("users")) || []; return S.users; }
+  async function saveUsers() { await IDB.set("users", S.users); }
+  const pub = u => ({ u: u.u, name: u.name, role: u.role, active: u.active !== false, mustChange: !!u.mustChange, created: u.created, lastLogin: u.lastLogin });
+  const find = n => S.users.find(u => u.u.toLowerCase() === String(n || "").trim().toLowerCase());
+  async function setPw(u, pw) { u.salt = rnd(); u.hash = await sha(u.salt + "|" + pw); }
+  async function check(u, pw) { return u.hash === await sha(u.salt + "|" + pw); }
+  const E = m => { const e = new Error(m); throw e; };
+  // tiny API mirroring the server routes so the shared UI code works unchanged
+  async function api(m, url, b) {
+    await loadUsers();
+    if (url === "/api/login") { const u = find(b.u); if (!u || u.active === false || !(await check(u, b.p || ""))) E("اسم المستخدم أو كلمة المرور غلط");
+      u.lastLogin = new Date().toISOString(); await saveUsers(); sessionStorage.setItem("loc_user", u.u); S.me = { user: pub(u) }; return { user: pub(u) }; }
+    const me = S.me && find(S.me.user.u); if (!me) E("سجّل الدخول");
+    if (url === "/api/password") { if (!me.mustChange && !(await check(me, b.old || ""))) E("كلمة المرور الحالية غلط"); if (String(b.new || "").length < 4) E("كلمة المرور لازم تكون 4 حروف أو أرقام على الأقل");
+      await setPw(me, b.new); me.mustChange = false; await saveUsers(); S.me.user = pub(me); return { user: pub(me) }; }
+    if (url.startsWith("/api/users")) {
+      if (me.role !== "admin") E("للأدمن بس");
+      if (m === "GET") return { users: S.users.map(pub) };
+      if (m === "POST") { const name = String(b.u || "").trim(); if (!/^[A-Za-z0-9_.\-]{2,30}$/.test(name)) E("اسم المستخدم بالإنجليزي أو أرقام (من 2 لـ 30 حرف) من غير مسافات");
+        if (!ROLE_AR[b.role]) E("اختار الصلاحية"); let u = find(name); const isNew = !u;
+        if (!isNew && b.isNew) E("اسم المستخدم ده موجود قبل كده");
+        if (isNew) { if (String(b.p || "").length < 4) E("كلمة المرور 4 حروف أو أرقام على الأقل"); u = { u: name, created: new Date().toISOString() }; S.users.push(u); }
+        const admins = S.users.filter(x => x.role === "admin" && x.active !== false && x !== u).length;
+        if (!isNew && u.role === "admin" && (b.role !== "admin" || b.active === false) && !admins) E("لازم يفضل أدمن واحد على الأقل");
+        u.name = String(b.name || name).trim(); u.role = b.role; u.active = b.active !== false; if (b.p) { await setPw(u, b.p); u.mustChange = !!b.mustChange; }
+        await saveUsers(); return { user: pub(u) }; }
+      if (m === "DELETE") { const u = find(decodeURIComponent(url.split("/").pop())); if (!u) E("مش موجود"); if (u === me) E("مش هينفع تمسح حسابك وأنت داخل بيه");
+        if (u.role === "admin" && !S.users.some(x => x !== u && x.role === "admin" && x.active !== false)) E("لازم يفضل أدمن واحد على الأقل");
+        S.users = S.users.filter(x => x !== u); await saveUsers(); return { ok: 1 }; }
+    }
+    E("غير معروف");
+  }
+  S.api = api; S.loadUsers = loadUsers; S.find = find; S.pub = pub; S.setPw = setPw; S.saveUsers = saveUsers;
+  return S;
+})();
+const SRV = window.LOC; // shared UI code below talks to "SRV"
+const ROLE_AR = { admin: "أدمن", engineer: "مهندس", viewer: "مشاهدة فقط" };
+const myRole = () => (SRV.me && SRV.me.user.role) || "viewer";
+// pages each role does not see at all / sees read-only
+const HIDE = { admin: [], engineer: ["settings", "data", "users"], viewer: ["settings", "data", "users", "report", "att", "notes", "req", "team", "calc", "refs", "parts", "err"] };
+const RO_ENG = ["obour", "team", "scrap", "att"];
+const EDIT_RE = /^\s*[+＋]|تعديل|حذف|إضافة|اضافة|جديد|جديدة|استيراد|دمج|استرجاع|مسح|حفظ|تسجيل|إغلاق|اقفل|قفل العطل|نقل|رفع|تكهين|اعتماد|تحديد كـ|تم التنفيذ|تنفيذ|ربط/;
+const PRINT_RE = /طباعة|PDF|Excel|تصدير|تقرير|نسخة/;
+const curRoute = () => (location.hash.slice(1) || "home").split("/")[0];
+const isReadOnlyHere = () => myRole() === "viewer" || (myRole() === "engineer" && RO_ENG.includes(curRoute()));
+
+
+/* ---------------- login (on this phone) ---------------- */
+function srvLoginBox(html) {
+  let el = document.getElementById("srvLogin");
+  if (!el) { el = document.createElement("div"); el.id = "srvLogin"; document.body.appendChild(el); }
+  el.innerHTML = `<div class="sl-card"><img src="icon-192.png" alt=""><h1>نظام إدارة الصيانة</h1><p class="sl-co">الشركة الصناعية المتحدة للصناعات المعدنية المغذية</p>${html}</div>`;
+  return el;
+}
+function srvShowLogin(after, msg) {
+  const el = srvLoginBox(`<form id="slF" autocomplete="on"><input id="slU" placeholder="اسم المستخدم" autocomplete="username" autocapitalize="off" dir="ltr">
+    <input id="slP" type="password" placeholder="كلمة المرور" autocomplete="current-password" dir="ltr"><button type="submit">دخول</button><div class="sl-err" id="slE">${esc(msg || "")}</div></form>`);
+  el.querySelector("#slU").focus();
+  el.querySelector("#slF").onsubmit = async e => { e.preventDefault(); const E = el.querySelector("#slE"); E.textContent = "";
+    try { await SRV.api("POST", "/api/login", { u: el.querySelector("#slU").value, p: el.querySelector("#slP").value });
+      if (SRV.me.user.mustChange) await srvChangePw(true); el.remove(); after(); } catch (x) { E.textContent = x.message; } };
+}
+function srvFirstAdmin(after) {
+  const el = srvLoginBox(`<form id="faF"><p class="sl-note">أول مرة: اعمل حساب الأدمن (ليك أنت)</p>
+    <input id="faN" placeholder="الاسم (مثلاً: م/ عبد الحميد)"><input id="faU" placeholder="اسم المستخدم بالإنجليزي" dir="ltr" autocapitalize="off">
+    <input id="faP" type="password" placeholder="كلمة المرور" dir="ltr"><input id="faP2" type="password" placeholder="اكتبها تاني" dir="ltr"><button type="submit">إنشاء الحساب</button><div class="sl-err" id="faE"></div></form>`);
+  el.querySelector("#faF").onsubmit = async e => { e.preventDefault(); const E = el.querySelector("#faE"), p = el.querySelector("#faP").value, u = el.querySelector("#faU").value.trim();
+    if (p !== el.querySelector("#faP2").value) { E.textContent = "الكلمتين مش زي بعض"; return; }
+    if (!/^[A-Za-z0-9_.\-]{2,30}$/.test(u)) { E.textContent = "اسم المستخدم بالإنجليزي أو أرقام من غير مسافات"; return; }
+    if (p.length < 4) { E.textContent = "كلمة المرور 4 حروف أو أرقام على الأقل"; return; }
+    const a = { u, name: el.querySelector("#faN").value.trim() || u, role: "admin", active: true, created: new Date().toISOString() }; await SRV.setPw(a, p);
+    SRV.users = [a]; await SRV.saveUsers(); await SRV.api("POST", "/api/login", { u, p }); el.remove(); after(); };
+}
+function srvChangePw(forced) {
+  return new Promise(res => {
+    const el = srvLoginBox(`<form id="spF"><p class="sl-note">${forced ? "أول دخول: اختار كلمة مرور جديدة ليك" : "تغيير كلمة المرور"}</p>
+      ${forced ? "" : `<input id="spO" type="password" placeholder="كلمة المرور الحالية" dir="ltr">`}
+      <input id="spN" type="password" placeholder="كلمة المرور الجديدة" dir="ltr"><input id="spN2" type="password" placeholder="اكتبها تاني" dir="ltr">
+      <button type="submit">حفظ</button>${forced ? "" : `<button type="button" class="sl-sec" id="spX">إلغاء</button>`}<div class="sl-err" id="spE"></div></form>`);
+    const x = el.querySelector("#spX"); if (x) x.onclick = () => { el.remove(); res(false); };
+    el.querySelector("#spF").onsubmit = async e => { e.preventDefault(); const E = el.querySelector("#spE"), n = el.querySelector("#spN").value;
+      if (n !== el.querySelector("#spN2").value) { E.textContent = "الكلمتين مش زي بعض"; return; }
+      try { await SRV.api("POST", "/api/password", { old: (el.querySelector("#spO") || {}).value, new: n }); el.remove(); if (!forced) toast("اتغيرت كلمة المرور"); res(true); }
+      catch (x) { E.textContent = x.message; } };
+  });
+}
+function srvLogout() { sessionStorage.removeItem("loc_user"); location.reload(); }
+async function srvBoot(start) {
+  try { if (!IDB.db) await IDB.open(); } catch (e) { return start(); }
+  const users = await SRV.loadUsers();
+  if (!users.length) return srvFirstAdmin(() => srvGo(start));
+  const cur = SRV.find(sessionStorage.getItem("loc_user"));
+  if (cur && cur.active !== false) { SRV.me = { user: SRV.pub(cur) }; return srvGo(start); }
+  srvShowLogin(() => srvGo(start));
+}
+
+/* ---------------- wiring into the app ---------------- */
+function srvGo(start) {
+  const role = myRole();
+  document.body.classList.add("srv", "r-" + role);
+  const st = document.createElement("style");
+  st.textContent = HIDE[role].map(k => `a[href="#${k}"],a[href^="#${k}/"],[data-p="${k}"],[data-go="${k}"]`).join(",") + (HIDE[role].length ? "{display:none!important}" : "");
+  document.head.appendChild(st);
+  if (role === "admin") { PAGES.push(["users", "المستخدمين والصلاحيات", "👤"]); ICONS.users = ICO('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.6c2.8.1 4.8 1.8 5.5 4.9"/>'); }
+  splash = function () { };
+  shortName = () => SRV.me.user.name || SRV.me.user.u;
+  const _render = render;
+  render = function () {
+    const r = curRoute();
+    if (HIDE[myRole()].includes(r)) { location.hash = "#home"; return; }
+    _render.apply(this, arguments); try { srvAfter(); } catch (e) { console.error(e); }
+  };
+  const _save = save;
+  save = function () {
+    if (myRole() === "viewer") { closeModal(); toast("صلاحيتك مشاهدة بس – مفيش تعديل", true); load().then(() => render()); return; }
+    return _save.apply(this, arguments);
+  };
+  const hb = document.getElementById("keysBtn");
+  if (hb) { const c = document.createElement("button"); c.className = "srv-me"; c.id = "srvMe"; c.innerHTML = `<b>${esc(SRV.me.user.name || SRV.me.user.u)}</b><i>${ROLE_AR[myRole()]}</i>`; c.onclick = srvMeMenu; hb.parentNode.insertBefore(c, hb); }
+  const mo = new MutationObserver(() => srvModal()); const md = document.getElementById("modal"); if (md) mo.observe(md, { childList: true });
+  start();
+}
+function srvMeMenu() {
+  const u = SRV.me.user;
+  modal("الحساب", `<p><b>${esc(u.name || u.u)}</b> (${esc(u.u)})<br><span class="hint">الصلاحية: ${ROLE_AR[u.role]}</span></p>`,
+    [{ label: "تغيير كلمة المرور", on: () => { closeModal(); srvChangePw(false); } }, { label: "تسجيل خروج", cls: "danger", on: () => srvLogout() }, "|", { label: "إغلاق", on: closeModal }]);
+}
+function srvModal() {
+  const m = document.getElementById("modal"); if (!m || !m.classList.contains("on")) return;
+  const role = myRole();
+  const title = (m.querySelector("header h2") || {}).textContent || "";
+  if (role === "engineer") { // quick-add menu: hide what engineers can't add
+    m.querySelectorAll("button, a, .qa-it").forEach(b => { if (/معدة جديدة|مصنع العبور|حضور/.test(b.textContent)) b.style.display = "none"; });
+  }
+  if (title === "الحساب") return;
+  const ro = role === "viewer" || (role === "engineer" && /مصنع العبور|حضور|غياب|فريق|فني|تكهين|معدة|مستخدم/.test(title) && !/عطل|تزييت|صيانة|احتياج|ملاحظة/.test(title));
+  if (ro) {
+    m.querySelectorAll("footer button, .body button").forEach(b => { if (EDIT_RE.test(b.textContent) && !/إلغاء|إغلاق/.test(b.textContent)) b.style.display = "none"; });
+    m.querySelectorAll("input, select, textarea").forEach(i => { i.disabled = true; });
+    if (!m.querySelector(".ro-note")) { const h = m.querySelector(".body"); if (h) h.insertAdjacentHTML("afterbegin", `<div class="ro-note">عرض فقط – صلاحيتك مش بتسمح بالتعديل هنا</div>`); }
+  }
+}
+function srvAfter() {
+  const role = myRole(), v = document.getElementById("view"), r = curRoute(), param = decodeURIComponent((location.hash.split("/")[1] || ""));
+  document.body.classList.toggle("ro", isReadOnlyHere());
+  const fab = document.getElementById("fab"); if (fab) fab.style.display = role === "viewer" ? "none" : "";
+  if (isReadOnlyHere()) {
+    v.querySelectorAll("button, .btn, label.btn").forEach(b => {
+      const t = b.textContent.trim(); if (b.tagName === "A" && (b.getAttribute("href") || "").startsWith("#")) return;
+      const printOk = role !== "viewer" || (r === "eq" && param);
+      if (EDIT_RE.test(t) || (PRINT_RE.test(t) && !printOk)) b.style.display = "none";
+    });
+  }
+  if (role === "engineer") { const ne = document.getElementById("ne"); if (ne) ne.style.display = "none";
+    if (r === "eq" && !param) v.querySelectorAll("button, .btn").forEach(b => { if (/معدة|استيراد/.test(b.textContent)) b.style.display = "none"; }); }
+  if (r === "eq" && param && IX.eq.get(param)) srvPhotosCard(v, param);
+  if (r === "data" && role === "admin") srvPhotoBackupCard(v);
+}
+/* ---------------- users page (admin) ---------------- */
+async function pUsers(v) {
+  v.innerHTML = `<div class="card"><h3>المستخدمين والصلاحيات<span class="sp"></span><button class="btn pri" id="uAdd">+ مستخدم جديد</button></h3>
+    <p class="hint"><b>أدمن:</b> كل حاجة في البرنامج، والمعدات والإعدادات والمستخدمين. · <b>مهندس:</b> يضيف ويعدّل ويقفل الأعطال والتزييت والصيانة الوقائية والطلبات والملاحظات، ويطبع التقارير. · <b>مشاهدة فقط:</b> يشوف المعدات والأعطال وينزّل كارت المعدة بس.</p>
+    <div id="uList"><div class="empty">جاري التحميل…</div></div></div>`;
+  $("#uAdd").onclick = () => srvUserEdit(null);
+  try { const r = await SRV.api("GET", "/api/users"); if (curRoute() !== "users") return;
+    const L = $("#uList"); if (!L) return;
+    L.innerHTML = `<div class="tbl-wrap"><table class="t"><thead><tr><th>الاسم</th><th>اسم المستخدم</th><th>الصلاحية</th><th>الحالة</th><th>آخر دخول</th><th></th></tr></thead><tbody>
+      ${r.users.map(u => `<tr><td><b>${esc(u.name)}</b>${u.u === SRV.me.user.u ? ' <span class="badge b-blue">أنت</span>' : ""}</td><td dir="ltr" style="text-align:right">${esc(u.u)}</td>
+        <td><span class="badge ${u.role === "admin" ? "b-bad" : u.role === "engineer" ? "b-blue" : "b-gray"}">${ROLE_AR[u.role]}</span></td>
+        <td>${u.active ? '<span class="badge b-ok">مفعّل</span>' : '<span class="badge b-gray">موقوف</span>'}${u.mustChange ? ' <span class="badge b-warn">هيغيّر كلمة المرور</span>' : ""}</td>
+        <td>${u.lastLogin ? esc(fmtD(u.lastLogin.slice(0, 10))) : "—"}</td><td><button class="btn sm" data-u="${esc(u.u)}">تعديل</button></td></tr>`).join("")}</tbody></table></div>`;
+    $$("[data-u]", L).forEach(b => b.onclick = () => srvUserEdit(r.users.find(x => x.u === b.dataset.u)));
+  } catch (e) { const L = $("#uList"); if (L) L.innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
+}
+function srvUserEdit(u) {
+  const isNew = !u; u = u || { role: "engineer", active: true };
+  modal(isNew ? "مستخدم جديد" : `تعديل: ${u.name}`, `<div class="form">
+    <div class="f"><label>الاسم (بيظهر في البرنامج) *</label><input id="uN" value="${esc(u.name || "")}" placeholder="مثلاً: عم أنور"></div>
+    <div class="f"><label>اسم المستخدم للدخول * (إنجليزي من غير مسافات)</label><input id="uU" dir="ltr" value="${esc(u.u || "")}" ${isNew ? "" : "disabled"} placeholder="anwar"></div>
+    <div class="f"><label>الصلاحية *</label><select id="uR">${Object.entries(ROLE_AR).map(([k, l]) => `<option value="${k}" ${u.role === k ? "selected" : ""}>${l}</option>`).join("")}</select></div>
+    <div class="f"><label>${isNew ? "كلمة المرور *" : "كلمة مرور جديدة (سيبها فاضية لو مش هتغيّرها)"}</label><input id="uP" dir="ltr" autocomplete="new-password"></div>
+    <div class="f full"><label><input type="checkbox" id="uM" ${isNew ? "checked" : ""}> يغيّر كلمة المرور بنفسه أول ما يدخل</label></div>
+    <div class="f full"><label><input type="checkbox" id="uA" ${u.active !== false ? "checked" : ""}> الحساب مفعّل (لو شلت العلامة، مش هيقدر يدخل)</label></div></div>`,
+    [{ label: "حفظ", cls: "pri", on: async () => {
+        try { await SRV.api("POST", "/api/users", { isNew, u: isNew ? $("#uU").value : u.u, name: $("#uN").value, role: $("#uR").value, p: $("#uP").value, mustChange: $("#uM").checked, active: $("#uA").checked });
+          closeModal(); toast("اتحفظ"); render(); } catch (e) { toast(e.message, true); } } },
+     ...(isNew ? [] : [{ label: "حذف المستخدم", cls: "danger", on: async () => { if (!(await askBox(`حذف المستخدم ${u.name}؟ بياناته اللي سجّلها هتفضل موجودة.`))) return;
+        try { await SRV.api("DELETE", "/api/users/" + encodeURIComponent(u.u)); closeModal(); toast("اتحذف"); render(); } catch (e) { toast(e.message, true); } } }]),
+     "|", { label: "إلغاء", on: closeModal }]);
+}
+
+
+/* ---------------- photos (stored on this phone) ---------------- */
+const PHK = k => "ph:" + k;
+async function srvGetPhotos(eq) { if (SRV.photos && SRV.photos.has(eq)) return SRV.photos.get(eq); const a = (await IDB.get(PHK(eq))) || []; (SRV.photos = SRV.photos || new Map()).set(eq, a); return a; }
+async function srvPutPhotos(eq, a) { await IDB.set(PHK(eq), a); (SRV.photos = SRV.photos || new Map()).set(eq, a); let idx = (await IDB.get("ph:index")) || []; if (a.length && !idx.includes(eq)) idx.push(eq); if (!a.length) idx = idx.filter(x => x !== eq); await IDB.set("ph:index", idx); return a; }
+const blobToURL = b => new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(b); });
+function srvShrink(file) {
+  return new Promise((ok, no) => { const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => { const M = 1400, k = Math.min(1, M / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas");
+      c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); c.toBlob(b => b ? ok(b) : no(new Error("تعذر تجهيز الصورة")), "image/jpeg", 0.8); };
+    img.onerror = () => { URL.revokeObjectURL(url); no(new Error("الملف مش صورة")); }; img.src = url; });
+}
+async function srvPhotosCard(v, key) {
+  if (v.querySelector(".srv-ph")) return;
+  const can = myRole() !== "viewer", first = v.querySelector(".card"); if (!first) return;
+  first.insertAdjacentHTML("afterend", `<div class="card srv-ph"><h3>صور المعدة<span class="sp"></span>${can ? `<label class="btn pri sm noprint">+ إضافة صورة<input type="file" accept="image/*" multiple hidden id="phIn"></label>` : ""}</h3><div class="ph-grid" id="phGrid"><div class="hint">جاري التحميل…</div></div></div>`);
+  const draw = list => { const g = $("#phGrid"); if (!g) return;
+    g.innerHTML = list.length ? list.map((p, i) => `<figure data-id="${esc(p.id)}"><img src="${p.src}" loading="lazy" alt="">${i === 0 ? '<span class="ph-main">الصورة الرئيسية</span>' : ""}
+      ${can ? `<div class="ph-act noprint">${i ? `<button class="btn sm" data-a="main">اجعلها رئيسية</button>` : ""}<button class="btn sm danger" data-a="del">حذف</button></div>` : ""}</figure>`).join("")
+      : `<div class="hint">مفيش صور للمعدة دي لسه.${can ? " دوس «إضافة صورة» وصوّرها من الموبايل." : ""}</div>`;
+    $$("figure img", g).forEach(im => im.onclick = () => srvLightbox(im.src));
+    $$("[data-a]", g).forEach(b => b.onclick = async () => { const id = b.closest("figure").dataset.id; let a = (await srvGetPhotos(key)).slice(); const i = a.findIndex(x => x.id === id); if (i < 0) return;
+      if (b.dataset.a === "del") { if (!(await askBox("حذف الصورة دي؟"))) return; a.splice(i, 1); } else a.unshift(a.splice(i, 1)[0]);
+      draw(await srvPutPhotos(key, a)); });
+  };
+  const inp = $("#phIn");
+  if (inp) inp.onchange = async () => { const files = [...inp.files]; inp.value = ""; let a = (await srvGetPhotos(key)).slice(), n = 0;
+    for (const f of files) { try { const b = await srvShrink(f); a.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), src: await blobToURL(b), by: SRV.me.user.u, at: new Date().toISOString() }); n++; } catch (e) { toast(e.message, true); } }
+    if (n) { try { draw(await srvPutPhotos(key, a)); toast(n > 1 ? `اتضافت ${n} صور` : "اتضافت الصورة"); } catch (e) { toast("مفيش مساحة كفاية على الموبايل للصور", true); } } };
+  draw(await srvGetPhotos(key));
+}
+function srvLightbox(src) { const el = document.createElement("div"); el.id = "srvLb"; el.innerHTML = `<img src="${src}" alt="">`; el.onclick = () => el.remove(); document.body.appendChild(el); }
+async function srvPhotoBackupCard(v) {
+  if (v.querySelector(".srv-phb")) return; const idx = (await IDB.get("ph:index")) || []; let n = 0, bytes = 0;
+  for (const k of idx) { const a = (await IDB.get(PHK(k))) || []; n += a.length; bytes += a.reduce((s, p) => s + p.src.length, 0); }
+  const first = v.querySelector(".card"); if (!first) return;
+  first.insertAdjacentHTML("beforebegin", `<div class="card srv-phb"><h3>صور المعدات<span class="sp"></span><span class="badge b-blue">${n} صورة · ${(bytes * .75 / 1048576).toFixed(1)} MB</span></h3>
+    <p class="hint">الصور محفوظة على الموبايل ده بس، ومش داخلة في النسخة الاحتياطية العادية. خد نسخة منها في ملف لوحده كل فترة، وقبل ما تمسح بيانات التطبيق أو تغيّر الموبايل.</p>
+    <div class="row"><button class="btn pri" id="phExp">تصدير الصور (ملف)</button><label class="btn">استيراد صور<input type="file" accept=".json,application/json" hidden id="phImp"></label></div></div>`);
+  $("#phExp").onclick = async () => { const out = { type: "ata-photos", v: 1, at: new Date().toISOString(), photos: {} };
+    for (const k of (await IDB.get("ph:index")) || []) { const a = (await IDB.get(PHK(k))) || []; if (a.length) out.photos[k] = a; }
+    download(new Blob([JSON.stringify(out)], { type: "application/json" }), `صور_المعدات_${new Date().toISOString().slice(0, 10)}.json`); };
+  $("#phImp").onchange = async e => { const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+    try { const d = JSON.parse(await f.text()); if (d.type !== "ata-photos") throw new Error("الملف ده مش ملف صور البرنامج"); let n2 = 0;
+      for (const [k, list] of Object.entries(d.photos || {})) { const a = (await IDB.get(PHK(k))) || []; const ids = new Set(a.map(x => x.id)); for (const p of list) if (!ids.has(p.id)) { a.push(p); n2++; } await srvPutPhotos(k, a); }
+      toast(`اتضافت ${n2} صورة`); render(); } catch (x) { toast(x.message, true); } };
+}
+/* ---------------- machine card PDF (with photo) ---------------- */
+async function srvCardPrint(e) {
+  toast("بيجهّز كارت المعدة…");
+  const ph = await srvGetPhotos(e.key);
+  const load = src => new Promise(ok => { const i = new Image(); i.onload = i.onerror = () => ok(); i.src = src; });
+  await Promise.all(ph.slice(0, 4).map(p => load(p.src)));
+  const all = DB.breakdowns.filter(b => b.eqKey === e.key), F = all.filter(b => b.kind === "عطل"), mb = mtbf(F);
+  const kv = [["الكود", e.key], ["الاسم", e.name], ["الجمالون / القسم", hg(e.hangar)], ["الحالة", e.status], ["الفئة", e.category], ["الماركة / المصنّع", e.brand], ["الموديل", e.model],
+    ["بلد المنشأ", e.origin], ["سنة الصنع", e.year], ["الرقم المسلسل", e.serial], ["نظام التحكم", e.control], ["الحمولة (طن)", e.ton], ["القدرة", e.power], ["الكهرباء", e.voltage], ["الموقع", e.location],
+    ...Object.entries(e.extra || {})].filter(([, x]) => x !== undefined && x !== null && String(x).trim() !== "");
+  const pre = `<div class="sc-top">${ph[0] ? `<div class="sc-ph"><img src="${ph[0].src}" alt=""></div>` : `<div class="sc-ph sc-noph">لا توجد صورة للمعدة</div>`}
+    <table class="sc-kv">${kv.map(([k, x]) => `<tr><th>${esc(k)}</th><td>${esc(x)}</td></tr>`).join("")}</table></div>${e.notes ? `<p class="sc-note"><b>ملاحظات:</b> ${esc(e.notes)}</p>` : ""}`;
+  const last = all.slice().sort((a, b) => (b.date || "").localeCompare(a.date || "")).slice(0, 12);
+  const secs = [];
+  secs.push({ h: "آخر الأعطال والسجلات", n: `${last.length} من ${all.length}`, html: last.length ? rgT([{ h: "التاريخ", w: "13%" }, { h: "النوع", w: "9%" }, { h: "الوصف" }, { h: "الإجراء" }, { h: "الحالة", w: "11%" }, { h: "توقف (ساعة)", w: "10%" }],
+    last.map(b => [esc(fmtD(b.date)), esc(b.kind || ""), esc(b.desc || ""), esc(b.action || ""), esc(b.status || ""), esc(fmtH(downtime(b)) || "—")])) : `<p class="hint">مفيش أعطال مسجلة.</p>` });
+  const pm = DB.pm.filter(p => p.eqKey === e.key);
+  if (pm.length) secs.push({ h: "الصيانة الوقائية", n: `${pm.length} مهمة`, html: rgT([{ h: "المهمة" }, { h: "الدورية (يوم)", w: "14%" }, { h: "آخر تنفيذ", w: "16%" }, { h: "الميعاد الجاي", w: "16%" }],
+    pm.map(p => { let nx = "—"; if (p.lastDone && +p.freqDays) { const d = new Date(p.lastDone); d.setDate(d.getDate() + +p.freqDays); nx = fmtD(d.toISOString().slice(0, 10)); }
+      return [esc(p.task || ""), esc(p.freqDays || "—"), esc(fmtD(p.lastDone) || "—"), esc(nx)]; })) });
+  if (ph.length > 1) secs.push({ h: "صور إضافية", html: `<div class="sc-more">${ph.slice(1, 4).map(p => `<img src="${p.src}" alt="">`).join("")}</div>` });
+  printReport({ title: `بطاقة معدة ${e.key}`, scope: e.name, sub: hg(e.hangar), code: "EQC", land: false, sig: false, pre, secs,
+    nums: [[F.length, "عطل"], [fmtH(sum(F.map(downtime))) || "0", "ساعة توقف"], [fmtH(avg(F.map(repairT))) || "—", "MTTR ساعة"], [fmtH(mb.value) || "—", "MTBF ساعة"], [all.filter(isOpen).length, "مفتوح"]] });
+}
+</script>
 <script>"use strict";
 /* ============ نظام إدارة صيانة المصنع – ملف واحد يعمل بدون إنترنت ============ */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const SEED = JSON.parse(document.getElementById("seed").textContent);
-const APPVER = "4.1";
+const APPVER = "4.2";
 let DB = null, IX = {}, fileHandle = null, saveTimer = null, lastSaved = null, fileOK = false;
 const UI = { hangar: sessionStorage.getItem("hangar") || "", period: "month", sort: {}, tab: {}, q: {} };
 
@@ -1371,7 +1676,7 @@ function render() {
   const sel = $("#hsel");
   sel.innerHTML = `<option value="">كل المصنع (${DB.equipment.filter(live).length} معدة)</option>` + DB.settings.hangars.map(h => { const n = DB.equipment.filter(e => e.hangar === h.id && live(e)).length; return `<option value="${h.id}" ${UI.hangar === h.id ? "selected" : ""}>${esc(h.id)} – ${esc(h.name)} (${n})</option>`; }).join("");
   const v = $("#view"); const y = window.scrollY;
-  const map = { home: pHome, scrap: pScrap, dash: pDash, bd: pBD, eq: pEQ, sv: pSV, pm: pPM, err: pERR, parts: pParts, refs: pRefs, team: pTeam, report: pReport, calc: pCalc, data: pData, settings: pSettings, req: pReq, att: pAtt, obour: pObour, notes: pNotes };
+  const map = { home: pHome, scrap: pScrap, dash: pDash, bd: pBD, eq: pEQ, sv: pSV, pm: pPM, err: pERR, parts: pParts, refs: pRefs, team: pTeam, report: pReport, calc: pCalc, data: pData, settings: pSettings, req: pReq, att: pAtt, obour: pObour, notes: pNotes, users: pUsers };
   try { if (r === "eq" && param) { pEqCard(v, param); eqReqCard(v, param); } else map[page[0]](v); if (page[0] === "data") v.insertAdjacentHTML("afterbegin", cloudCard()); } catch (e) { console.error(e); v.innerHTML = `<div class="empty">حدث خطأ أثناء عرض الصفحة: ${esc(e.message)}</div>`; }
   const same = render._last === location.hash;
   if (same) window.scrollTo(0, y); else { v.classList.remove("enter"); void v.offsetWidth; v.classList.add("enter"); }
@@ -1930,7 +2235,7 @@ const askOK = m => askBox(m, false), askText = m => askBox(m, true);
 /* ================= v3.1 app lock ================= */
 const FP_ICON = `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 11v3a8 8 0 0 1-1.5 4.7M8.5 7.5A5 5 0 0 1 17 11v2a12 12 0 0 1-.6 3.8M7 11a5 5 0 0 1 .3-1.7M7 14v-3M10 21a12 12 0 0 0 2-6.5M4.5 15.5A10 10 0 0 0 5 11a7 7 0 0 1 11.3-5.5M20 14.5c.1-1.1.1-2.3 0-3.5a8 8 0 0 0-.7-2.6"/></svg>`;
 const LOCK = { last: Date.now(), hiddenAt: 0 };
-const lockOn = () => !!(DB && DB.settings.lock && DB.settings.lock.h);
+const lockOn = () => false;
 const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf))), unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 async function sha(txt) {
   if (crypto.subtle) { const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt)); return b64(d); }
@@ -2083,7 +2388,7 @@ function printReport(o) {
 /* any list page: print exactly what is on screen (current filters) in the register style */
 function printDoc() {
   const [r, ...rest] = (location.hash.slice(1) || "home").split("/"); const param = decodeURIComponent(rest.join("/"));
-  if (r === "eq" && param) { const e = IX.eq.get(param); if (e) return printRegister({ rows: [e], title: `بطاقة ${e.key} – ${e.name}` }); }
+  if (r === "eq" && param) { const e = IX.eq.get(param); if (e) return srvCardPrint(e); }
   if (r === "req") return reqPrintList();
   if (r === "att") return attPrint();
   if (r === "obour") return obPrint(DB.obour.filter(e => (!UI.q.ob || !UI.q.ob.sec || e.sec === UI.q.ob.sec)), UI.q.ob && UI.q.ob.sec);
@@ -2609,7 +2914,7 @@ function quickAdd() {
     m => $$(".qa", m).forEach(b => b.onclick = () => { closeModal(); setTimeout(items[+b.dataset.i][2], 60); }));
 }
 
-start();
+srvBoot(start);
 </script>
 </body>
 </html>
