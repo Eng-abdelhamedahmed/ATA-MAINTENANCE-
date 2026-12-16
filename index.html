@@ -647,6 +647,47 @@ table.rg-t tr.hg-band td span{color:#6b5a00;font-weight:400}
 .cv-mid h1{font-size:19pt;margin:4mm 0 7mm;max-width:88%}
 .cv-meta{border-collapse:collapse;font-size:10pt;min-width:110mm}.cv-meta th{background:#F3F2EC;text-align:right;padding:2mm 4mm;border:1px solid #d8d6cc;width:35%;color:#555;font-weight:400}.cv-meta td{padding:2mm 4mm;border:1px solid #d8d6cc;font-weight:700}
 .cv-bot{display:flex;justify-content:space-between;font-size:8.5pt;color:#777;border-top:1px solid #d8d6cc;padding-top:3mm}
+/* ===== v4.9 ===== */
+.hb-bd{background:rgba(255,226,122,.16)!important;border:1px solid rgba(255,214,90,.55)!important;color:#FFE58A!important;-webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.hb-bd small{color:#f4e6b0!important}.hb-bd .hb-ic{color:#FFE58A}
+.hb{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.h46-more .lt em{font-style:normal;font-weight:800;border-radius:12px;padding:1px 9px;font-size:12px}
+.h46-more .lt em.bad,.lt em.bad{background:#D62828!important;color:#fff!important}
+.h46-more .lt em.warn,.lt em.warn{background:#F2B600!important;color:#26292E!important}
+.h46-more .lt em.ok,.lt em.ok{background:#1F9D55!important;color:#fff!important}
+.h46-more .lt em.gray,.lt em.gray{background:rgba(255,255,255,.18)!important;color:#eee!important}
+.h46-st b.bad{color:#FF6B6B!important}
+.h46-alert{display:flex;flex-direction:column;gap:2px;background:rgba(214,40,40,.18);border:1px solid rgba(255,107,107,.55);border-radius:14px;padding:10px 12px;margin-bottom:12px;color:#fff;text-decoration:none}
+.h46-alert span{font-size:12px;color:#ffd0d0}
+.h46-wa{width:100%;margin-bottom:14px;background:rgba(37,211,102,.14);border:1px solid rgba(37,211,102,.5);color:#bff5d2;border-radius:14px;padding:11px;font:inherit;font-weight:700;cursor:pointer}
+.h46-ob.tone-red span{color:#ff8a8a}.h46-ob.tone-yellow span{color:#FFD24D}
+/* tinted rows / cards */
+table.t tbody tr.tone-red,table.t tbody tr.tone-red td{background:#FDECEC}
+table.t tbody tr.tone-yellow,table.t tbody tr.tone-yellow td{background:#FFF6D6}
+table.t tbody tr.tone-green,table.t tbody tr.tone-green td{background:#E8F6EE}
+table.t tbody tr.tone-gray,table.t tbody tr.tone-gray td{background:#F1F1EF;color:#666}
+table.t tbody tr.tone-red td:first-child{box-shadow:inset -4px 0 0 #D62828}
+table.t tbody tr.tone-yellow td:first-child{box-shadow:inset -4px 0 0 #D99A00}
+table.t tbody tr.tone-green td:first-child{box-shadow:inset -4px 0 0 #1F9D55}
+table.t tbody tr.tone-gray td:first-child{box-shadow:inset -4px 0 0 #8A8A84}
+@media(max-width:760px){table.t tbody tr.tone-red{border:1px solid #E5A3A3!important;border-right:5px solid #D62828!important}
+ table.t tbody tr.tone-yellow{border:1px solid #EBCF7A!important;border-right:5px solid #D99A00!important}
+ table.t tbody tr.tone-green{border:1px solid #A6D9B9!important;border-right:5px solid #1F9D55!important}
+ table.t tbody tr.tone-gray{border-right:5px solid #8A8A84!important}
+ table.t tbody tr[class*="tone-"] td:first-child{box-shadow:none}}
+.badge.b-bad{background:#D62828!important;color:#fff!important}
+/* dropdown list */
+.f{position:relative}
+.cbx{position:absolute;z-index:60;left:0;right:0;top:100%;margin-top:3px;max-height:290px;overflow-y:auto;background:#fff;border:1px solid #d6d3c6;border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.18);-webkit-overflow-scrolling:touch}
+.cbx-g{position:sticky;top:0;background:#F3F2EC;color:#6b5a00;font-size:11.5px;font-weight:700;padding:5px 10px;border-top:1px solid #e6e3d6}
+.cbx-i{padding:9px 10px;border-top:1px solid #f0efe9;cursor:pointer;font-size:13.5px;line-height:1.3}
+.cbx-i small{display:block;color:#888;font-size:11.5px}.cbx-i:active,.cbx-i:hover{background:#FFF6D6}
+.cbx-e{padding:9px 10px;color:#888;font-size:12.5px}
+.cbx-kr{display:block;width:100%;text-align:right;background:#26292E;color:#F2B600;border:0;padding:9px 10px;font:inherit;font-weight:700;cursor:pointer}
+.cbx-kt{display:flex;gap:6px;padding:6px;background:#F3F2EC;position:sticky;top:0}.cbx-kt button{border:1px solid #d6d3c6;background:#fff;border-radius:16px;padding:4px 10px;font:inherit;font-size:12px}.cbx-kt button.on{background:#26292E;color:#F2B600}
+.cbx-kw{overflow-x:auto}.cbx-kw .kr-svg{min-width:760px;width:100%;display:block}
+#undoBar{position:fixed;bottom:84px;left:50%;transform:translateX(-50%) translateY(30px);opacity:0;pointer-events:none;background:#26292E;color:#fff;border-radius:24px;padding:8px 8px 8px 16px;display:flex;gap:14px;align-items:center;z-index:9999;transition:.25s;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+#undoBar.on{opacity:1;transform:translateX(-50%);pointer-events:auto}#undoBar button{background:#F2B600;color:#26292E;border:0;border-radius:18px;padding:6px 16px;font:inherit;font-weight:800}
 </style></head>
 <body>
 <div id="app">
@@ -2601,8 +2642,8 @@ const MAIN4 = ["kroki", "eq", "report"];
 function pHome46(v) {
   const open = recLive(DB.breakdowns).filter(isOpen), stopped = eqLive().filter(e => ["متوقف", "تحت الصيانة", "خارج الخدمة"].includes(e.status)).length;
   const over = recLive(DB.pm).map(pmState).filter(x => x.st === "متأخرة").length;
-  const badge = { bd: open.length ? [open.length, "bad"] : null, pm: over ? [over, "bad"] : null, scrap: [DB.equipment.filter(e => !live(e)).length, "gray"], team: [DB.technicians.length, ""],
-    req: DB.reqs && DB.reqs.filter(reqOpen).length ? [DB.reqs.filter(reqOpen).length, ""] : null, notes: DB.notes && DB.notes.filter(n => !n.done).length ? [DB.notes.filter(n => !n.done).length, ""] : null };
+  const nReq = (DB.reqs || []).filter(reqOpen).length, nNotes = (DB.notes || []).filter(n => !n.done).length, due = recLive(DB.pm).map(p => [p, pmState(p)]).filter(([, x]) => x.st === "متأخرة" || (x.st === "مستحقة" && x.days <= 0));
+  const badge = { bd: [open.length, open.length ? "bad" : "ok"], req: [nReq, nReq ? "bad" : "ok"], pm: [over, over ? "warn" : "ok"], notes: [nNotes, nNotes ? "warn" : "ok"], scrap: [DB.equipment.filter(e => !live(e)).length, "gray"], team: [DB.technicians.length, "gray"] };
   const big = (k, l, sub, ic) => `<a class="hb" href="#${k}"><span class="hb-ic">${ic}</span><b>${l}</b><small>${sub}</small></a>`;
   const rest = PAGES.filter(p => !["home", ...MAIN4].includes(p[0]));
   v.innerHTML = `<section class="home h46"><canvas id="fxH"></canvas><div class="home-in">
@@ -2612,12 +2653,14 @@ function pHome46(v) {
       <button class="hb hb-bd" id="hbBd"><span class="hb-ic">${ICONS.bd || "⚠"}</span><b>سجّل عطل</b><small>اختار الماكينة وسجّل</small></button>
       ${big("kroki", "الكروكي", "دوس على الماكينة", ICONS.kroki)}${big("eq", "المعدات", `${eqLive().length} معدة`, ICONS.eq || "⚙")}${big("report", "التقارير", "PDF و Excel", ICONS.report || "🖨")}
     </div>
-    ${open.length ? `<div class="h46-open"><div class="h46-t">الأعطال المفتوحة</div>${open.slice(0, 4).map(b => { const e = IX.eq.get(b.eqKey); return `<a class="h46-ob" data-id="${esc(b.id)}"><b>${esc(e ? e.name : b.eqKey)}</b><span>${esc(b.status || "")} · ${esc(fmtD(b.date))}</span></a>`; }).join("")}</div>` : ""}
+    ${due.length ? `<a class="h46-alert" href="#pm"><b>🛠 صيانة وقائية مطلوبة (${due.length})</b><span>${due.slice(0, 3).map(([p]) => esc((IX.eq.get(p.eqKey) || {}).name || p.eqKey || "")).join(" · ")}${due.length > 3 ? " …" : ""}</span></a>` : ""}
+    <button class="h46-wa" id="hbWa">💬 ملخص النهارده على واتساب</button>
+    ${open.length ? `<div class="h46-open"><div class="h46-t">الأعطال المفتوحة</div>${open.slice(0, 4).map(b => { const e = IX.eq.get(b.eqKey); return `<a class="h46-ob ${rowTone("bd", b)}" data-id="${esc(b.id)}"><b>${esc(e ? e.name : b.eqKey)}</b><span>${esc(b.status || "")}${openHrs(b) ? ` · واقف ${fmtH(openHrs(b))} س` : ""}</span></a>`; }).join("")}</div>` : ""}
     <div class="h46-t h46-more-t">باقي الأقسام</div>
     <div class="launch h46-more">${rest.map(([k, l]) => { const b = badge[k]; return `<a class="lt rv" href="#${k}"><span class="lt-ic">${ICONS[k] || ""}</span><b>${esc(l)}</b><small>${esc(PAGE_DESC[k] || "")}</small>${b ? `<em class="${b[1]}">${b[0]}</em>` : ""}</a>`; }).join("")}</div>
   </div></section>`;
   if (!$("#splash")) FX.start("home", $("#fxH"), { host: $(".home", v), bg: "rgba(20,20,22,0.30)" });
-  $("#hbBd").onclick = () => editBD(null);
+  $("#hbBd").onclick = () => editBD(null); $("#hbWa").onclick = waSummary;
   $$(".h46-ob", v).forEach(a => a.onclick = () => { const b = DB.breakdowns.find(x => x.id === a.dataset.id); if (b) editBD(b); });
   const tiles = $$(".h46-more .rv", v);
   if ("IntersectionObserver" in window) {
@@ -2632,6 +2675,7 @@ function v46Init() {
   pHome = pHome46;
   v46Search();
   v48Hooks();
+  v49Init();
 }
 
 /* ---------- v4.8: hangar grouping in register, cover page, file names ---------- */
@@ -2688,6 +2732,108 @@ function v48Hooks() {
     return r;
   };
 }
+
+/* ======================= v4.9: dropdown lists, status colours, faults, undo, WhatsApp, PM alert ======================= */
+function openHrs(b) { if (!isOpen(b) || !b.date) return 0; const t = new Date(`${b.date}T${b.time || "00:00"}`).getTime(); return t ? Math.max(0, (Date.now() - t) / 36e5) : 0; }
+function rowTone(id, r) {
+  try {
+    if (id === "bd") { const s = r.status || ""; if (s === "مكتمل") return "tone-green"; if (/انتظار|معلق/.test(s)) return "tone-yellow"; return "tone-red"; }
+    if (id === "req") { const s = reqState(r); if (s === "تم الاستلام") return "tone-green"; if (["مرفوض", "ملغي"].includes(s)) return "tone-gray"; if (["طلب جديد", "قيد المراجعة والاعتماد"].includes(s)) return "tone-red"; return "tone-yellow"; }
+    if (id === "pm") { const s = pmState(r).st; return s === "متأخرة" ? "tone-red" : s === "مستحقة" ? "tone-yellow" : s === "مجدولة" ? "tone-green" : ""; }
+    if (id === "notes") return r.done ? "tone-green" : "tone-yellow";
+  } catch (e) { }
+  return "";
+}
+/* ---- dropdown list ("combo") for every field that had keyboard suggestions ---- */
+const FAULT_LIB = {
+  press: ["تسريب زيت هيدروليك", "عطل في الكلتش", "عطل في الفرامل", "عطل في موتور الحدافة / السيور", "عطل في نظام التزييت", "عطل في الستارة الضوئية (السيفتي)", "عطل في زرار الطوارئ / الكنترول", "صوت غير طبيعي من الكرنك", "ارتفاع حرارة الزيت", "عطل في ضبط المشوار / ارتفاع الفرش", "تآكل / كسر في الجلب", "عطل في الصمام الهوائي (السولينويد)", "ضعف ضغط الهواء", "عطل في الكاونتر بالانس", "عطل في الفيدر / الحامل"],
+  weld: ["عطل في وحدة تغذية السلك", "انسداد / تلف بوري اللحام", "عطل في كابل الأرضي", "عطل في ضغط الغاز / المنظم", "عدم استقرار القوس", "عطل في لوحة التحكم", "ارتفاع حرارة الماكينة", "تلف فونية / نوزل"],
+  spot: ["تآكل الإلكترودات", "عطل في التبريد بالمياه", "عطل في الأسطوانة الهوائية", "ضعف التيار / عدم اللحام", "عطل في التايمر / الكنترول"],
+  gen: ["عطل كهربائي – فصل القاطع", "عطل في الموتور", "تلف كابل / فيشة", "عطل في الحساسات", "تسريب هواء", "عطل في البلية / الرولمان", "عطل في السير / الجنزير", "عطل في الكنترول / PLC", "مشكلة في التزييت", "صوت غير طبيعي / اهتزاز", "تسريب زيت", "كسر في جزء ميكانيكي"]
+};
+function faultList() {
+  const raw = ($("#f_eqKey") || {}).value || "", key = raw.split(" — ")[0].trim(), e = IX.eq.get(key), cat = e ? (e.category || e.name || "") : "";
+  const type = /مكبس|Press/i.test(cat) && !/مثقاب|Drill/i.test(cat) ? "press" : /بنطة|Spot/i.test(cat) ? "spot" : /لحام|Weld|MIG|TIG/i.test(cat) ? "weld" : "gen";
+  const cnt = new Map(); for (const b of DB.breakdowns) { if (!b.desc) continue; const same = e && (b.eqKey === key || (IX.eq.get(b.eqKey) || {}).category === e.category); if (!same) continue; const d = String(b.desc).trim().slice(0, 80); cnt.set(d, (cnt.get(d) || 0) + 1); }
+  const hist = [...cnt.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([d]) => d);
+  const base = [...FAULT_LIB[type], ...(type !== "gen" ? FAULT_LIB.gen : [])];
+  return [...(hist.length ? [{ g: "اتسجل قبل كده على النوع ده" }] : []), ...hist, { g: e ? `أعطال متكررة – ${type === "press" ? "مكابس" : type === "weld" ? "لحام" : type === "spot" ? "لحام بنطة" : "عامة"}` : "أعطال متكررة" }, ...base.filter(x => !hist.includes(x))];
+}
+function comboItems(inp) {
+  const lid = inp.dataset.list;
+  if (lid === "dl-eq") {
+    const out = []; const order = DB.settings.hangars.map(h => h.id);
+    const eqs = DB.equipment.filter(live).slice().sort((a, b) => ((order.indexOf(a.hangar) + 1 || 99) - (order.indexOf(b.hangar) + 1 || 99)) || String(a.key).localeCompare(String(b.key), "ar", { numeric: true }));
+    let h = null; for (const e of eqs) { if (e.hangar !== h) { h = e.hangar; out.push({ g: hg(h) }); } out.push({ v: `${e.key} — ${e.name} (${hg(e.hangar)})`, l: `${e.key} · ${e.name}`, s: e.category || "" }); }
+    return out;
+  }
+  if (lid === "_faults") return faultList();
+  const dl = document.getElementById(lid); if (!dl) return [];
+  return [...dl.querySelectorAll("option")].map(o => ({ v: o.value, l: o.label && o.label !== o.value ? `${o.value}` : o.value, s: o.label && o.label !== o.value ? o.label : "" }));
+}
+let COMBO = null;
+function comboClose() { if (COMBO) { COMBO.el.remove(); COMBO = null; } }
+function comboOpen(inp, typed) {
+  const all = comboItems(inp), q = typed ? fz(inp.value.split(" — ")[0]) : "";
+  const toks = q.split(" ").filter(Boolean);
+  let items = toks.length ? all.filter(x => x.g === undefined && toks.every(t => fz((x.v || "") + " " + (x.s || "")).includes(t))) : all;
+  if (inp.dataset.list === "_faults" && toks.length) items = all.filter(x => x.g === undefined && toks.every(t => fz(x.v || x).includes(t)));
+  if (!COMBO || COMBO.inp !== inp) { comboClose(); const el = document.createElement("div"); el.className = "cbx"; inp.closest(".f, .ri, td, div").appendChild(el); COMBO = { el, inp }; }
+  const el = COMBO.el, isEq = inp.dataset.list === "dl-eq";
+  const shown = items.slice(0, 250);
+  el.innerHTML = (isEq ? `<button type="button" class="cbx-kr">🗺 اختار من الكروكي</button>` : "") +
+    (shown.length ? shown.map((x, i) => typeof x === "string" ? `<div class="cbx-i" data-i="${i}">${esc(x)}</div>` : x.g !== undefined ? `<div class="cbx-g">${esc(x.g)}</div>` : `<div class="cbx-i" data-i="${i}"><b>${esc(x.l || x.v)}</b>${x.s ? `<small>${esc(x.s)}</small>` : ""}</div>`).join("") : `<div class="cbx-e">مفيش نتايج – اكتب حاجة تانية</div>`) +
+    (items.length > shown.length ? `<div class="cbx-e">اكتب حروف أكتر عشان تشوف الباقي (${items.length - shown.length})</div>` : "");
+  $$(".cbx-i", el).forEach(d => d.onmousedown = d.ontouchstart = ev => { ev.preventDefault(); const x = shown[+d.dataset.i]; const v = typeof x === "string" ? x : x.v;
+    inp.value = v; inp.dispatchEvent(new Event("input", { bubbles: true })); inp.dispatchEvent(new Event("change", { bubbles: true })); comboClose(); inp.blur(); });
+  const kr = $(".cbx-kr", el); if (kr) kr.onmousedown = kr.ontouchstart = ev => { ev.preventDefault(); comboKroki(inp); };
+}
+function comboKroki(inp) {
+  const el = COMBO.el; let t = 0;
+  const draw = () => { el.innerHTML = `<div class="cbx-kt">${KLAY.map((H, i) => `<button type="button" data-t="${i}" class="${i === t ? "on" : ""}">${esc(H.title)}</button>`).join("")}<button type="button" data-x="1">✕</button></div><div class="cbx-kw">${krokiSVG(KLAY[t], true)}</div><div class="cbx-e">دوس على الماكينة</div>`;
+    $$(".cbx-kt button[data-t]", el).forEach(b => b.onmousedown = b.ontouchstart = ev => { ev.preventDefault(); t = +b.dataset.t; draw(); });
+    $(".cbx-kt button[data-x]", el).onmousedown = ev => { ev.preventDefault(); comboClose(); };
+    $$(".kr-m[data-k]", el).forEach(g => g.addEventListener("click", ev => { ev.preventDefault(); const e = IX.eq.get(g.dataset.k); if (!e) return; inp.value = `${e.key} — ${e.name} (${hg(e.hangar)})`; inp.dispatchEvent(new Event("change", { bubbles: true })); comboClose(); })); };
+  draw();
+}
+function comboWire(root = document) {
+  $$("input[list]", root).forEach(inp => { inp.dataset.list = inp.getAttribute("list"); inp.removeAttribute("list"); inp.classList.add("cbx-in"); inp.setAttribute("autocomplete", "off");
+    inp.addEventListener("focus", () => comboOpen(inp, false)); inp.addEventListener("click", () => comboOpen(inp, false)); inp.addEventListener("input", () => comboOpen(inp, true)); inp.addEventListener("blur", () => setTimeout(() => { if (COMBO && COMBO.inp === inp && !COMBO.el.contains(document.activeElement)) comboClose(); }, 180)); });
+  const d = $("#f_desc", root);
+  if (d && !d.dataset.list && $("#f_eqKey", root) && /عطل/.test(($("label[for=f_desc]", root) || {}).textContent || "")) { d.dataset.list = "_faults"; d.classList.add("cbx-in");
+    d.addEventListener("focus", () => comboOpen(d, !!d.value)); d.addEventListener("input", () => comboOpen(d, true)); d.addEventListener("blur", () => setTimeout(() => { if (COMBO && COMBO.inp === d) comboClose(); }, 180)); }
+}
+document.addEventListener("mousedown", e => { if (COMBO && !COMBO.el.contains(e.target) && e.target !== COMBO.inp) comboClose(); }, true);
+/* ---- undo after delete ---- */
+let UNDO = null;
+const dbCount = () => Object.values(DB).reduce((n, v) => n + (Array.isArray(v) ? v.length : 0), 0);
+document.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (/حذف|مسح/.test(b.textContent) && !/مسح الفلاتر|مسح البحث/.test(b.textContent)) UNDO = { snap: JSON.parse(JSON.stringify(DB)), n: dbCount(), at: Date.now() }; }, true);
+function undoCheck() {
+  if (!UNDO || Date.now() - UNDO.at > 90000) return; if (dbCount() >= UNDO.n) return;
+  const snap = UNDO.snap; UNDO = null;
+  let bar = $("#undoBar"); if (!bar) { bar = document.createElement("div"); bar.id = "undoBar"; document.body.appendChild(bar); }
+  bar.innerHTML = `<span>اتمسح</span><button type="button">تراجع</button>`; bar.classList.add("on");
+  clearTimeout(bar._t); bar._t = setTimeout(() => bar.classList.remove("on"), 6000);
+  $("button", bar).onclick = () => { for (const k of Object.keys(snap)) DB[k] = snap[k]; save(); render(); bar.classList.remove("on"); toast("رجعت زي ما كانت"); };
+}
+/* ---- WhatsApp daily summary ---- */
+function waSummary() {
+  const t = todayISO(), open = recLive(DB.breakdowns).filter(isOpen), doneT = DB.breakdowns.filter(b => b.status === "مكتمل" && (b.endDate === t)), stopped = eqLive().filter(e => ["متوقف", "تحت الصيانة", "خارج الخدمة"].includes(e.status));
+  const over = recLive(DB.pm).filter(p => pmState(p).st === "متأخرة"), rq = (DB.reqs || []).filter(reqOpen);
+  const L = [`*ملخص الصيانة – ${fmtD(t)}*`, `${DB.settings.company || ""}`, ""];
+  L.push(`🔴 أعطال مفتوحة: ${open.length}`); open.slice(0, 12).forEach(b => { const e = IX.eq.get(b.eqKey); L.push(`• ${e ? e.name : b.eqKey} (${e ? hg(e.hangar) : ""}) – ${b.desc || ""} – ${b.status}${openHrs(b) ? ` – واقف ${fmtH(openHrs(b))} س` : ""}`); });
+  L.push("", `✅ اتقفل النهارده: ${doneT.length}`); doneT.slice(0, 10).forEach(b => { const e = IX.eq.get(b.eqKey); L.push(`• ${e ? e.name : b.eqKey} – ${b.action || b.desc || ""}`); });
+  if (stopped.length) { L.push("", `⛔ مكن واقفة: ${stopped.length}`); stopped.slice(0, 10).forEach(e => L.push(`• ${e.name} (${hg(e.hangar)})`)); }
+  L.push("", `🛠 صيانة وقائية متأخرة: ${over.length}`, `📦 طلبات احتياج مفتوحة: ${rq.length}`, "", "إدارة الصيانة");
+  const txt = L.join("\n");
+  modal("ملخص واتساب", `<textarea id="waT" style="width:100%;min-height:260px;font-size:13px">${esc(txt)}</textarea>`,
+    [{ label: "ابعت على واتساب", cls: "pri", on: () => { window.open("https://wa.me/?text=" + encodeURIComponent($("#waT").value), "_blank"); } },
+     { label: "نسخ", on: () => { navigator.clipboard && navigator.clipboard.writeText($("#waT").value).then(() => toast("اتنسخ")); } }, "|", { label: "إغلاق", on: closeModal }]);
+}
+function v49Init() {
+  const _save = save; save = function () { const r = _save.apply(this, arguments); try { undoCheck(); } catch (e) { } return r; };
+  new MutationObserver(() => comboWire(document)).observe(document.body, { childList: true, subtree: true }); comboWire(document);
+}
 </script>
 <script>"use strict";
 /* ============ نظام إدارة صيانة المصنع – ملف واحد يعمل بدون إنترنت ============ */
@@ -2695,7 +2841,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const SEED = JSON.parse(document.getElementById("seed").textContent);
-const APPVER = "4.8";
+const APPVER = "4.9";
 let DB = null, IX = {}, fileHandle = null, saveTimer = null, lastSaved = null, fileOK = false;
 const UI = { hangar: sessionStorage.getItem("hangar") || "", period: "month", sort: {}, tab: {}, q: {} };
 
@@ -2785,7 +2931,7 @@ function pmState(p) {
   return { next, st: "مجدولة", cls: "b-ok", days };
 }
 function stBadge(s) {
-  const m = { "مكتمل": "b-ok", "مفتوح": "b-bad", "جاري الإصلاح": "b-warn", "في انتظار قطع غيار": "b-warn", "معلق": "b-gray",
+  const m = { "مكتمل": "b-ok", "مفتوح": "b-bad", "جاري الإصلاح": "b-bad", "في انتظار قطع غيار": "b-warn", "معلق": "b-warn",
     "يعمل": "b-ok", "يحتاج صيانة": "b-warn", "متوقف": "b-bad", "تحت الصيانة": "b-warn", "خارج الخدمة": "b-gray" };
   return s ? `<span class="badge ${m[s] || "b-blue"}">${esc(s)}</span>` : `<span class="muted small">غير محدد</span>`;
 }
@@ -2812,7 +2958,7 @@ function table(id, cols, rows, opt = {}) {
   if (st) { const c = cols[st.c]; if (c && c.s) rows = rows.slice().sort((a, b) => { const x = c.s(a), y = c.s(b); return (x > y ? 1 : x < y ? -1 : 0) * st.d; }); }
   if (!rows.length) return `<div class="tbl-wrap"><div class="empty">${opt.empty || "لا توجد بيانات"}</div></div>`;
   const lim = opt.limit || 1500, shown = rows.slice(0, lim);
-  return `<div class="tbl-wrap" ${opt.h ? `style="max-height:${opt.h}"` : ""}><table class="t" data-tid="${id}"><thead><tr>${cols.map((c, i) => `<th data-c="${i}" class="${c.s ? "" : "nos"}">${esc(c.h)}${st && st.c === i ? (st.d > 0 ? " ▲" : " ▼") : ""}</th>`).join("")}</tr></thead><tbody>${shown.map((r, ri) => `<tr class="${opt.click ? "click" : ""}" data-i="${ri}">${cols.map(c => `<td class="${c.cls || ""}" data-l="${esc(c.h)}">${c.v(r)}</td>`).join("")}</tr>`).join("")}</tbody></table>${rows.length > lim ? `<div class="empty small">تم عرض أول ${lim} صف من ${rows.length} – استخدم البحث لتضييق النتائج</div>` : ""}</div>`;
+  return `<div class="tbl-wrap" ${opt.h ? `style="max-height:${opt.h}"` : ""}><table class="t" data-tid="${id}"><thead><tr>${cols.map((c, i) => `<th data-c="${i}" class="${c.s ? "" : "nos"}">${esc(c.h)}${st && st.c === i ? (st.d > 0 ? " ▲" : " ▼") : ""}</th>`).join("")}</tr></thead><tbody>${shown.map((r, ri) => `<tr class="${opt.click ? "click" : ""} ${rowTone(id, r)}" data-i="${ri}">${cols.map(c => `<td class="${c.cls || ""}" data-l="${esc(c.h)}">${c.v(r)}</td>`).join("")}</tr>`).join("")}</tbody></table>${rows.length > lim ? `<div class="empty small">تم عرض أول ${lim} صف من ${rows.length} – استخدم البحث لتضييق النتائج</div>` : ""}</div>`;
   // click wiring done by wireTable after insertion
 }
 function wireTable(id, cols, rows, opt = {}) {
