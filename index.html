@@ -632,6 +632,21 @@ table.rg-t td.qrc{padding:.6mm;text-align:center;vertical-align:middle}table.rg-
 .h46-ob span{color:#ff8a8a;font-size:12px;white-space:nowrap}
 .h46-more .lt.rv{opacity:0;transform:translateY(18px);animation:none!important;transition:opacity .5s ease,transform .5s ease}
 .h46-more .lt.rv.in{opacity:1;transform:none}
+
+/* v4.8 cover + hangar grouping */
+table.rg-t td.hgc{font-size:7.5pt;font-weight:700;white-space:nowrap;text-align:center}
+table.rg-t tr.hg-band td{background:#FFF0B8!important;color:#26292E!important;font-weight:700;font-size:9.5pt;padding:1.6mm 2.5mm!important;text-align:right;border-top:1.5pt solid #26292E!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+table.rg-t tr.hg-band td span{color:#6b5a00;font-weight:400}
+.cv-page{box-sizing:border-box;display:flex;flex-direction:column;page-break-after:always;break-after:page;padding:4mm 6mm;border-top:4mm solid #26292E;border-bottom:2.5mm solid #F2B600;color:#26292E;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cv-land{height:192mm}.cv-port{height:276mm}
+.cv-top{display:flex;justify-content:space-between;align-items:flex-start}.cv-top img{object-fit:contain}
+.cv-mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;margin-top:-8mm}
+.cv-co{font-size:21pt;font-weight:700}.cv-port .cv-co{font-size:17pt}.cv-co-en{font-size:10.5pt;color:#666;letter-spacing:1pt;margin-top:1.5mm;direction:ltr}
+.cv-dept{font-size:17pt;font-weight:700;margin-top:7mm;color:#3a3d43}.cv-bar{width:36mm;height:1.8mm;background:#F2B600;margin:6mm 0;border-radius:1mm}
+.cv-ty{font-size:11pt;color:#6b5a00;background:#FFF3C4;border-radius:20px;padding:1.5mm 6mm}
+.cv-mid h1{font-size:19pt;margin:4mm 0 7mm;max-width:88%}
+.cv-meta{border-collapse:collapse;font-size:10pt;min-width:110mm}.cv-meta th{background:#F3F2EC;text-align:right;padding:2mm 4mm;border:1px solid #d8d6cc;width:35%;color:#555;font-weight:400}.cv-meta td{padding:2mm 4mm;border:1px solid #d8d6cc;font-weight:700}
+.cv-bot{display:flex;justify-content:space-between;font-size:8.5pt;color:#777;border-top:1px solid #d8d6cc;padding-top:3mm}
 </style></head>
 <body>
 <div id="app">
@@ -1031,7 +1046,7 @@ async function srvPhotoBackupCard(v) {
 async function srvCardPrint(e, opt) {
   e = cleanEq(e);
   if (opt === undefined || typeof opt === "boolean") { const has = (await srvGetPhotos(e.key)).length;
-    return optsDialog("طباعة كارت المعدة", [...(has ? [["photo", "صورة المعدة", true]] : []), ["qr", "كود QR", true], ["tech", "التفاصيل الفنية", true], ["notes", "الملاحظات", true], ["bd", "سجل الأعطال", true], ["pm", "الصيانة الوقائية", true]],
+    return optsDialog("طباعة كارت المعدة", [...(has ? [["photo", "صورة المعدة", true]] : []), ["qr", "كود QR", true], ["tech", "التفاصيل الفنية", true], ["notes", "الملاحظات", true], ["bd", "سجل الأعطال", true], ["pm", "الصيانة الوقائية", true], ["cover", "صفحة كفر في الأول", false]],
       o => srvCardPrint(e, o), "طباعة"); }
   const withPh = !!opt.photo;
   toast("بيجهّز كارت المعدة…");
@@ -1053,7 +1068,8 @@ async function srvCardPrint(e, opt) {
     pm.map(p => { let nx = "—"; if (p.lastDone && +p.freqDays) { const d = new Date(p.lastDone); d.setDate(d.getDate() + +p.freqDays); nx = fmtD(d.toISOString().slice(0, 10)); }
       return [esc(p.task || ""), esc(p.freqDays || "—"), esc(fmtD(p.lastDone) || "—"), esc(nx)]; })) });
   if (ph.length > 1) secs.push({ h: "صور إضافية", html: `<div class="sc-more">${ph.slice(1, 4).map(p => `<img src="${p.src}" alt="">`).join("")}</div>` });
-  printReport({ title: `بطاقة معدة ${e.key}`, scope: e.name, sub: hg(e.hangar), code: "EQC", land: false, sig: false, pre, secs,
+  printReport({ title: `بطاقة معدة ${e.key}`, scope: e.name, sub: hg(e.hangar), code: "EQC", land: false, sig: false, pre, secs, _cv: true, cover: !!opt.cover,
+    coverTitle: `كارت صيانة – ${e.name}`, fileName: `كارت صيانة – ${e.name}`, coverMeta: [["الكود", e.key], ["المكان", hg(e.hangar)], ["الفئة", e.category]],
     nums: [[F.length, "عطل"], [fmtH(sum(F.map(downtime))) || "0", "ساعة توقف"], [fmtH(avg(F.map(repairT))) || "—", "MTTR ساعة"], [fmtH(mb.value) || "—", "MTBF ساعة"], [all.filter(isOpen).length, "مفتوح"]] });
 }
 
@@ -1116,13 +1132,19 @@ function hookExports() {
     const rows = (o.rows || DB.equipment).filter(e => !o.hangar || e.hangar === o.hangar);
     if (!o._asked) { const hasPh = await anyPhotos(rows.map(r => r.key));
       return optsDialog("خيارات الطباعة", [...(hasPh ? [["photos", "صور مصغّرة للمعدات", false]] : []), ["qr", "كود QR جنب كل ماكينة", false], ["kroki", "صفحة الكروكي في الأول", false],
-        ["tech", "البيانات الفنية", true], ["notes", "المواصفات الإضافية والملاحظات", true], ["bd", "سجل الأعطال", o.bd !== false], ["pm", "الصيانة الوقائية", o.pm !== false]],
+        ["tech", "البيانات الفنية", true], ["notes", "المواصفات الإضافية والملاحظات", true], ["bd", "سجل الأعطال", o.bd !== false], ["pm", "الصيانة الوقائية", o.pm !== false], ["cover", "صفحة كفر في الأول", true]],
         x => printRegister(Object.assign({}, o, x, { _asked: true })), "طباعة"); }
     if (o.photos) { toast("بيجهّز الصور…"); window.PHT = new Map(); for (const e of rows) { const t = await thumbOf(e.key, 240); if (t) PHT.set(e.key, t.url); } }
     const r = _printRegister(o);
     const cut = []; if (o.tech === false) cut.push("البيانات الفنية"); if (o.notes === false) cut.push("مواصفات إضافية"); if (o.bd === false) cut.push("الأعطال / التوقف"); if (o.pm === false) cut.push("صيانة وقائية");
     if (cut.length) stripCols(cut);
+    regGroupByHangar();
     if (o.kroki) { const td = $("#reg .rg-wrap > tbody > tr > td"); if (td) td.insertAdjacentHTML("afterbegin", krokiPageHTML()); }
+    const one = o.secs && o.secs.length === 1 ? (REG_SECTIONS.find(s => s[0] === o.secs[0]) || [])[1] : "";
+    const scope = o.hangar ? hg(o.hangar) : "المصنع كله", what = o.title || (one ? `سجل ${one}` : "سجل المعدات الكامل"), ttl = `${what} – ${scope}`;
+    const d = new Date(), stamp = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`;
+    if (o.cover) addCover({ type: "سجل معدات", title: ttl, meta: [["تاريخ الإصدار", fmtD(todayISO())], ["رقم المستند", `MNT-REG-${stamp}`], ["النطاق", scope], ["عدد المعدات", `${rows.filter(e => live(e) && (!o.secs || o.secs.includes(secOf(e)))).length} معدة`]] }, true);
+    setPrintName(ttl);
     return r;
   };
 }
@@ -2609,6 +2631,62 @@ function v46Init() {
   PAGE_DESC.kroki = "خريطة الجمالونات وحالة كل ماكينة";
   pHome = pHome46;
   v46Search();
+  v48Hooks();
+}
+
+/* ---------- v4.8: hangar grouping in register, cover page, file names ---------- */
+function hgShort(id) { const h = DB.settings.hangars.find(x => x.id === id); if (!h) return id || "—"; const p = h.name.split("–"); return (p.length > 1 ? p[p.length - 1] : h.name).trim(); }
+function regGroupByHangar() {
+  const order = DB.settings.hangars.map(h => h.id);
+  for (const t of $$("#reg table.rg-t")) {
+    const ths = $$("thead th", t), ci = ths.findIndex(th => th.textContent.trim() === "الكود"); if (ci < 0) continue;
+    const N = ths.length, tb = $("tbody", t); if (!tb) continue;
+    const rows = [...tb.children].filter(tr => tr.children.length === N && IX.eq.get(tr.children[ci].textContent.trim()));
+    if (rows.length < 2) continue;
+    // add column header + col
+    const th = document.createElement("th"); th.textContent = "الهنجر / القسم"; ths[ci].after(th);
+    const cols = $$("colgroup col", t); if (cols.length === N) { const c = document.createElement("col"); c.style.width = "8%"; cols[ci].after(c); const last = cols[cols.length - 1]; last.style.width = (parseFloat(last.style.width) - 8) + "%"; }
+    for (const tr of rows) { const e = IX.eq.get(tr.children[ci].textContent.trim()), td = document.createElement("td"); td.className = "hgc"; td.textContent = hgShort(e.hangar); tr.children[ci].after(td); tr.dataset.h = e.hangar || ""; }
+    const groups = new Map(); for (const tr of rows) { const h = tr.dataset.h; if (!groups.has(h)) groups.set(h, []); groups.get(h).push(tr); }
+    if (groups.size < 2) continue;
+    const sorted = [...groups.keys()].sort((a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99));
+    let n = 0;
+    for (const h of sorted) {
+      const band = document.createElement("tr"); band.className = "hg-band";
+      const hh = DB.settings.hangars.find(x => x.id === h);
+      band.innerHTML = `<td colspan="${N + 1}">${esc(hh ? hh.name : "غير محدد الهنجر")} <span>· ${groups.get(h).length} معدة</span></td>`;
+      tb.appendChild(band);
+      for (const tr of groups.get(h)) { tb.appendChild(tr); const c0 = tr.children[0]; if (/^\d+$/.test(c0.textContent.trim())) c0.textContent = ++n; }
+    }
+  }
+}
+
+const MNT_LOGO = `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="57" fill="#26292E"/><circle cx="60" cy="60" r="50" fill="none" stroke="#F2B600" stroke-width="2"/><g transform="translate(60 60)" fill="#F2B600"><rect x="-5" y="-33" width="10" height="12" rx="2" transform="rotate(0)"/><rect x="-5" y="-33" width="10" height="12" rx="2" transform="rotate(45)"/><rect x="-5" y="-33" width="10" height="12" rx="2" transform="rotate(90)"/><rect x="-5" y="-33" width="10" height="12" rx="2" transform="rotate(135)"/><rect x="-5" y="-33" width="10" height="12" rx="2" transform="rotate(180)"/><rect x="-5" y="-33" width="10" height="12" rx="2" transform="rotate(225)"/><rect x="-5" y="-33" width="10" height="12" rx="2" transform="rotate(270)"/><rect x="-5" y="-33" width="10" height="12" rx="2" transform="rotate(315)"/><circle r="22"/></g><circle cx="60" cy="60" r="11" fill="#26292E"/><g transform="translate(60 60) rotate(-45)"><rect x="-4.5" y="-40" width="9" height="62" rx="3" fill="#ffffff"/><path d="M-12 -46 a12 12 0 1 0 24 0 l-6 0 l0 8 l-12 0 l0 -8 z" fill="#ffffff"/></g></svg>`;
+const COVER_TYPE = { REG: "سجل معدات", EQC: "كارت معدة", REQ: "طلبات احتياج", ATT: "حضور وغياب", ATS: "حضور وغياب", OBR: "سجل معدات العبور", NTS: "ملاحظات الصيانة", BD: "سجل أعطال", SV: "سجل تزييت وصيانة", PM: "صيانة وقائية" };
+function addCover(c, land) {
+  const box = $("#reg"); if (!box) return;
+  const L = land ? "34mm" : "40mm", rows = (c.meta || []).filter(m => m[1]).map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("");
+  box.insertAdjacentHTML("afterbegin", `<div class="cv-page ${land ? "cv-land" : "cv-port"}"><div class="cv-top"><img src="${logoSrc("dark")}" style="width:${L};height:${L}"><div class="cv-ml" style="width:${L};height:${L}">${MNT_LOGO}</div></div>
+    <div class="cv-mid"><div class="cv-co">${esc(DB.settings.company || "الشركة الصناعية المتحدة للصناعات المعدنية المغذية")}</div><div class="cv-co-en">${esc(DB.settings.companyEn || "United Industrial Company for Metals")}</div>
+    <div class="cv-dept">إدارة الصيانة</div><div class="cv-bar"></div><div class="cv-ty">${esc(c.type || "تقرير صيانة")}</div><h1>${esc(c.title)}</h1><table class="cv-meta">${rows}</table></div>
+    <div class="cv-bot"><span>وثيقة داخلية – إدارة الصيانة</span><span>${esc(c.site || "مصنع أنشاص")}</span></div></div>`);
+}
+function setPrintName(name) {
+  const t0 = document.title; document.title = String(name || t0).replace(/[\\/:*?"<>|]/g, "-");
+  const back = () => { document.title = t0; window.removeEventListener("afterprint", back); }; window.addEventListener("afterprint", back); setTimeout(back, 120000);
+}
+function v48Hooks() {
+  const _pr = printReport;
+  printReport = function (o) {
+    if (o._cv === undefined) return optsDialog("خيارات الطباعة", [["cover", "صفحة كفر في الأول", true]], x => printReport(Object.assign({}, o, { _cv: true, cover: x.cover })), "طباعة");
+    const d = new Date(), stamp = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`, land = o.land !== false;
+    const r = _pr(o);
+    const title = o.coverTitle || [o.title, o.scope && !String(o.title).includes(o.scope) ? o.scope : ""].filter(Boolean).join(" – ");
+    if (o.cover) addCover({ type: o.coverType || COVER_TYPE[o.code] || "تقرير صيانة", title, site: o.site,
+      meta: [["تاريخ الإصدار", fmtD(todayISO())], ["رقم المستند", o.docNo || `MNT-${o.code || "DOC"}-${stamp}`], ...(o.coverMeta || [["النطاق", o.scope], ["التفاصيل", o.sub]])] }, land);
+    setPrintName(o.fileName || title);
+    return r;
+  };
 }
 </script>
 <script>"use strict";
@@ -2617,7 +2695,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const SEED = JSON.parse(document.getElementById("seed").textContent);
-const APPVER = "4.7";
+const APPVER = "4.8";
 let DB = null, IX = {}, fileHandle = null, saveTimer = null, lastSaved = null, fileOK = false;
 const UI = { hangar: sessionStorage.getItem("hangar") || "", period: "month", sort: {}, tab: {}, q: {} };
 
@@ -3482,7 +3560,7 @@ const REG_SECTIONS = [
   ["paint", "خط الدهان", /دهان|paint/i],
   ["air", "الكمبروسرات والهواء المضغوط", /كمبروسر|كمبروسور|هواء مضغوط|compress/i],
   ["other", "خدمات ومعدات أخرى", /.*/]];
-const secOf = e => { const t = e.category || e.name; return (REG_SECTIONS.find(([, , re]) => re.test(t)) || REG_SECTIONS[REG_SECTIONS.length - 1])[0]; };
+const secOf = e => { const t = e.category || e.name; if (/مثقاب|شنيور|Drill/i.test(t)) return "mach"; return (REG_SECTIONS.find(([, , re]) => re.test(t)) || REG_SECTIONS[REG_SECTIONS.length - 1])[0]; };
 function registerDialog() {
   const hs = DB.settings.hangars.filter(h => DB.equipment.some(e => e.hangar === h.id));
   modal("طباعة سجل المعدات الكامل", `<div class="form">
@@ -3516,7 +3594,7 @@ function printRegister(o) {
     const gen = [...COMMON].map(k => `<div class="gen"><b>${k[0] === "n" ? "ملاحظة عامة" : "⚠ يحتاج تأكيد"} (على ${cnt.get(k)} معدة):</b> ${esc(k.slice(2))}</div>`).join("");
     return `<section class="rg-sec"><h2><span>${esc(sec.l)}</span><i>${sec.rows.length} معدة</i></h2>${gen}
    <table class="rg-t"><colgroup><col style="width:2.6%"><col style="width:7.4%">${o.photos ? '<col style="width:8%">' : ""}${o.qr ? '<col style="width:5.5%">' : ""}<col style="width:14%"><col style="width:18%"><col style="width:5.6%"><col style="width:6.4%"><col style="width:5.8%"><col style="width:${40.2 - (o.photos ? 8 : 0) - (o.qr ? 5.5 : 0)}%"></colgroup>
-   <thead><tr><th>#</th><th>الكود</th>${o.photos ? "<th>الصورة</th>" : ""}${o.qr ? "<th>QR</th>" : ""}<th>اسم المعدة / الفئة / الهنجر</th><th>البيانات الفنية</th><th>الحالة</th><th>الأعطال / التوقف / آخر عطل</th><th>صيانة وقائية</th><th>مواصفات إضافية وملاحظات</th></tr></thead><tbody>
+   <thead><tr><th>#</th><th>الكود</th>${o.photos ? "<th>الصورة</th>" : ""}${o.qr ? "<th>QR</th>" : ""}<th>اسم المعدة / الفئة</th><th>البيانات الفنية</th><th>الحالة</th><th>الأعطال / التوقف / آخر عطل</th><th>صيانة وقائية</th><th>مواصفات إضافية وملاحظات</th></tr></thead><tbody>
    ${sec.rows.map(e => { const st = eqStats(e.key); n++; const tech = [["الماركة", e.brand], ["الموديل", e.model], ["المسلسل", e.serial], ["المنشأ", e.origin], ["سنة الصنع", e.year], ["الحمولة", e.ton ? e.ton + " طن" : ""], ["القدرة", e.power], ["الجهد", e.voltage], ["التحكم", e.control]].filter(x => String(x[1] || "").trim());
      return `<tr><td class="c">${n}</td><td class="code">${esc(e.key)}</td>${o.photos ? `<td class="phc">${window.PHT && PHT.get(e.key) ? `<img src="${PHT.get(e.key)}" alt="">` : ""}</td>` : ""}${o.qr ? `<td class="qrc">${qrSVG(eqURL(e.key), 50)}</td>` : ""}<td><b>${esc(e.name)}</b><div class="m">${esc([e.category, e.hangar].filter(Boolean).join(" · "))}</div></td>
      <td class="tk">${tech.map(([a, b]) => `<span><i>${a}:</i> ${esc(b)}</span>`).join(" ") || "—"}</td>
