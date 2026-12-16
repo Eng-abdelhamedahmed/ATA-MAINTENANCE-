@@ -151,7 +151,7 @@ table.t td b,td.num{font-family:var(--mono)}
 .badge{letter-spacing:.1px}
 .btn{border-radius:9px;transition:background .2s,transform .15s var(--ease),box-shadow .2s}
 .btn:active{transform:scale(.97)}
-.btn.pri{background:linear-gradient(#18396C,#26292E);box-shadow:0 4px 12px rgba(38,41,46,.22)}
+.btn.pri{background:linear-gradient(#3A3E45,#26292E);box-shadow:0 4px 12px rgba(38,41,46,.22)}
 .btn.pri:hover{background:linear-gradient(#20477F,#13305E)}
 .tabs a{transition:color .2s,border-color .2s}
 /* page enter + chart growth */
@@ -583,11 +583,12 @@ table.rg-t td.phc img{width:100%;height:15mm;object-fit:cover;border-radius:1mm;
 /* ===== v4.6 ===== */
 .lt-glow{display:none!important}
 .fab,.sp-go{color:#1B1D21!important}
-.reg-secs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}
-.reg-secs label{font-size:12.5px!important;line-height:1.35;display:flex;align-items:flex-start;gap:6px}
-.reg-secs label input{margin-top:2px;flex:none}
+.reg-secs{display:flex!important;flex-wrap:wrap;gap:6px!important;grid-template-columns:none!important}
+.reg-secs label{display:inline-flex!important;align-items:center;gap:6px;font-size:13px!important;line-height:1.3;border:1px solid var(--line);border-radius:20px;padding:6px 11px;background:#fff;cursor:pointer;width:auto!important;max-width:100%;margin:0!important;font-weight:500}
+.reg-secs label:has(input:checked){background:#FFF6D6;border-color:#F2B600}
+.reg-secs input[type=checkbox]{width:16px!important;height:16px!important;min-width:0!important;min-height:0!important;flex:none;margin:0!important;padding:0!important;accent-color:#26292E}
 .opt-hint{font-size:13px;color:var(--mut);margin-bottom:8px}
-@media(max-width:520px){.reg-secs{grid-template-columns:1fr}}
+
 /* kroki page */
 .kr-tabs{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
 .kr-tab{border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 16px;font-weight:700;cursor:pointer;position:relative}
@@ -2616,7 +2617,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const SEED = JSON.parse(document.getElementById("seed").textContent);
-const APPVER = "4.6";
+const APPVER = "4.7";
 let DB = null, IX = {}, fileHandle = null, saveTimer = null, lastSaved = null, fileOK = false;
 const UI = { hangar: sessionStorage.getItem("hangar") || "", period: "month", sort: {}, tab: {}, q: {} };
 
