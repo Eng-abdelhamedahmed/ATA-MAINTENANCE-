@@ -560,6 +560,23 @@ table.sc-kv td{padding:1.3mm 2mm;border:1px solid #d9e0ea}
 .sc-more{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
 .sc-more img{width:100%;height:42mm;object-fit:cover;border-radius:2mm;border:1px solid #cfd6e2}
 @media print{.srv-ph{display:none}}
+
+.pw-wrap{position:relative;display:block;width:100%}
+.pw-wrap input{width:100%;box-sizing:border-box;padding-left:46px!important}
+.pw-eye{position:absolute;left:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;cursor:pointer;opacity:.6;padding:4px 6px;color:#5b6b80;width:auto!important;line-height:0}
+#srvLogin .pw-eye{color:#cfe0f5!important}
+.pw-eye.on{opacity:1}
+#srvLogin .pw-eye{background:transparent!important;padding:4px 6px!important}
+.pw-meter{margin:4px 0 2px;font-size:12.5px;text-align:right}
+.pw-meter i{display:block;height:6px;border-radius:4px;background:#d9dee5;position:relative;overflow:hidden;margin-bottom:3px}
+.pw-meter i::after{content:"";position:absolute;inset:0 auto 0 0;width:0;border-radius:4px;transition:width .2s}
+.pw-meter.weak i::after{width:33%;background:#E5484D}.pw-meter.mid i::after{width:66%;background:#F59E0B}.pw-meter.strong i::after{width:100%;background:#22C55E}
+.pw-meter.weak span{color:#E5484D}.pw-meter.mid span{color:#C27803}.pw-meter.strong span{color:#16A34A}
+#srvLogin .pw-meter span{color:inherit}#srvLogin .pw-meter.weak span{color:#FCA5A5}#srvLogin .pw-meter.mid span{color:#FCD34D}#srvLogin .pw-meter.strong span{color:#86EFAC}
+#srvLb .lb-x{position:absolute;top:14px;left:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:22px}
+.sc-top.noph{grid-template-columns:1fr}
+table.rg-t td.phc{padding:.8mm;vertical-align:middle}
+table.rg-t td.phc img{width:100%;height:15mm;object-fit:cover;border-radius:1mm;display:block}
 </style></head>
 <body>
 <div id="app">
@@ -825,6 +842,7 @@ function srvGo(start) {
   };
   const hb = document.getElementById("keysBtn");
   if (hb) { const c = document.createElement("button"); c.className = "srv-me"; c.id = "srvMe"; c.innerHTML = `<b>${esc(SRV.me.user.name || SRV.me.user.u)}</b><i>${ROLE_AR[myRole()]}</i>`; c.onclick = srvMeMenu; hb.parentNode.insertBefore(c, hb); }
+  hookExports();
   const mo = new MutationObserver(() => srvModal()); const md = document.getElementById("modal"); if (md) mo.observe(md, { childList: true });
   start();
 }
@@ -929,7 +947,12 @@ async function srvPhotosCard(v, key) {
     if (n) { try { draw(await srvPutPhotos(key, a)); toast(n > 1 ? `اتضافت ${n} صور` : "اتضافت الصورة"); } catch (e) { toast("مفيش مساحة كفاية على الموبايل للصور", true); } } };
   draw(await srvGetPhotos(key));
 }
-function srvLightbox(src) { const el = document.createElement("div"); el.id = "srvLb"; el.innerHTML = `<img src="${src}" alt="">`; el.onclick = () => el.remove(); document.body.appendChild(el); }
+function srvLightbox(src) {
+  const el = document.createElement("div"); el.id = "srvLb"; el.innerHTML = `<img src="${src}" alt=""><button class="lb-x" aria-label="إغلاق">✕</button>`; document.body.appendChild(el);
+  const onPop = () => { el.remove(); window.removeEventListener("popstate", onPop); };
+  window.addEventListener("popstate", onPop); history.pushState({ lb: 1 }, "");
+  el.onclick = () => { if (el.isConnected) history.back(); };
+}
 async function srvPhotoBackupCard(v) {
   if (v.querySelector(".srv-phb")) return; const idx = (await IDB.get("ph:index")) || []; let n = 0, bytes = 0;
   for (const k of idx) { const a = (await IDB.get(PHK(k))) || []; n += a.length; bytes += a.reduce((s, p) => s + p.src.length, 0); }
@@ -946,16 +969,17 @@ async function srvPhotoBackupCard(v) {
       toast(`اتضافت ${n2} صورة`); render(); } catch (x) { toast(x.message, true); } };
 }
 /* ---------------- machine card PDF (with photo) ---------------- */
-async function srvCardPrint(e) {
+async function srvCardPrint(e, withPh) {
+  if (withPh === undefined) { const has = (await srvGetPhotos(e.key)).length; if (!has) return srvCardPrint(e, false); return askPhotos(w => srvCardPrint(e, w), "كارت المعدة"); }
   toast("بيجهّز كارت المعدة…");
-  const ph = await srvGetPhotos(e.key);
+  const ph = withPh ? await srvGetPhotos(e.key) : [];
   const load = src => new Promise(ok => { const i = new Image(); i.onload = i.onerror = () => ok(); i.src = src; });
   await Promise.all(ph.slice(0, 4).map(p => load(p.src)));
   const all = DB.breakdowns.filter(b => b.eqKey === e.key), F = all.filter(b => b.kind === "عطل"), mb = mtbf(F);
   const kv = [["الكود", e.key], ["الاسم", e.name], ["الجمالون / القسم", hg(e.hangar)], ["الحالة", e.status], ["الفئة", e.category], ["الماركة / المصنّع", e.brand], ["الموديل", e.model],
     ["بلد المنشأ", e.origin], ["سنة الصنع", e.year], ["الرقم المسلسل", e.serial], ["نظام التحكم", e.control], ["الحمولة (طن)", e.ton], ["القدرة", e.power], ["الكهرباء", e.voltage], ["الموقع", e.location],
     ...Object.entries(e.extra || {})].filter(([, x]) => x !== undefined && x !== null && String(x).trim() !== "");
-  const pre = `<div class="sc-top">${ph[0] ? `<div class="sc-ph"><img src="${ph[0].src}" alt=""></div>` : `<div class="sc-ph sc-noph">لا توجد صورة للمعدة</div>`}
+  const pre = `<div class="sc-top${withPh ? "" : " noph"}">${!withPh ? "" : ph[0] ? `<div class="sc-ph"><img src="${ph[0].src}" alt=""></div>` : `<div class="sc-ph sc-noph">لا توجد صورة للمعدة</div>`}
     <table class="sc-kv">${kv.map(([k, x]) => `<tr><th>${esc(k)}</th><td>${esc(x)}</td></tr>`).join("")}</table></div>${e.notes ? `<p class="sc-note"><b>ملاحظات:</b> ${esc(e.notes)}</p>` : ""}`;
   const last = all.slice().sort((a, b) => (b.date || "").localeCompare(a.date || "")).slice(0, 12);
   const secs = [];
@@ -969,6 +993,90 @@ async function srvCardPrint(e) {
   printReport({ title: `بطاقة معدة ${e.key}`, scope: e.name, sub: hg(e.hangar), code: "EQC", land: false, sig: false, pre, secs,
     nums: [[F.length, "عطل"], [fmtH(sum(F.map(downtime))) || "0", "ساعة توقف"], [fmtH(avg(F.map(repairT))) || "—", "MTTR ساعة"], [fmtH(mb.value) || "—", "MTBF ساعة"], [all.filter(isOpen).length, "مفتوح"]] });
 }
+
+
+/* ---------------- v4.3: photos in Excel / register PDF, password helpers ---------------- */
+function askPhotos(cb, what) {
+  modal("الصور", `<p>تحب ${esc(what || "الملف")} يطلع بالصور؟</p><p class="hint">الملف بالصور بيبقى أكبر في الحجم.</p>`,
+    [{ label: "مع الصور", cls: "pri", on: () => { closeModal(); cb(true); } }, { label: "بدون صور", on: () => { closeModal(); cb(false); } }, "|", { label: "إلغاء", on: closeModal }]);
+}
+const THUMBS = new Map();
+async function thumbOf(key, max = 220) {
+  const ck = key + "@" + max; if (THUMBS.has(ck)) return THUMBS.get(ck);
+  const a = await srvGetPhotos(key); if (!a.length) { THUMBS.set(ck, null); return null; }
+  const img = await new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = a[0].src; }); if (!img) return null;
+  const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas"); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); const r = { url: c.toDataURL("image/jpeg", .8), w: c.width, h: c.height }; THUMBS.set(ck, r); return r;
+}
+async function anyPhotos(keys) { const idx = new Set((await IDB.get("ph:index")) || []); return keys.some(k => idx.has(k)); }
+// ---- Excel with images ----
+function zipRead(u8) {
+  const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength); let eocd = -1;
+  for (let i = u8.length - 22; i >= 0; i--) if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  const n = dv.getUint16(eocd + 10, true); let p = dv.getUint32(eocd + 16, true); const out = []; const dec = new TextDecoder();
+  for (let i = 0; i < n; i++) { const csz = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), lo = dv.getUint32(p + 42, true);
+    const name = dec.decode(u8.subarray(p + 46, p + 46 + nl)), lnl = dv.getUint16(lo + 26, true), lxl = dv.getUint16(lo + 28, true), st = lo + 30 + lnl + lxl;
+    out.push({ name, data: u8.slice(st, st + csz) }); p += 46 + nl + xl + cl; }
+  return out;
+}
+async function xlsxWithImages(blob, images, rowHt) { // images: [{row (0-based data row), w, h, bytes}]
+  const files = zipRead(new Uint8Array(await blob.arrayBuffer())), dec = new TextDecoder(), get = n => files.find(f => f.name === n), setT = (n, s) => { get(n).data = new TextEncoder().encode(s); };
+  let sh = dec.decode(get("xl/worksheets/sheet1.xml").data);
+  sh = sh.replace('<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">', '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">');
+  sh = sh.replace(/<row r="(\d+)">/g, (m, r) => +r >= 2 ? `<row r="${r}" ht="${rowHt}" customHeight="1">` : m).replace("</worksheet>", '<drawing r:id="rIdDr1"/></worksheet>');
+  setT("xl/worksheets/sheet1.xml", sh);
+  let ct = dec.decode(get("[Content_Types].xml").data);
+  ct = ct.replace('<Default Extension="xml"', '<Default Extension="jpeg" ContentType="image/jpeg"/><Default Extension="xml"').replace("</Types>", '<Override PartName="/xl/drawings/drawing1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/></Types>');
+  setT("[Content_Types].xml", ct);
+  const E = 9525; let anchors = "", rels = "";
+  images.forEach((im, k) => { const cx = im.w * E, cy = im.h * E;
+    anchors += `<xdr:oneCellAnchor><xdr:from><xdr:col>0</xdr:col><xdr:colOff>${4 * E}</xdr:colOff><xdr:row>${im.row + 1}</xdr:row><xdr:rowOff>${4 * E}</xdr:rowOff></xdr:from><xdr:ext cx="${cx}" cy="${cy}"/><xdr:pic><xdr:nvPicPr><xdr:cNvPr id="${k + 2}" name="Picture ${k + 1}"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr><xdr:blipFill><a:blip r:embed="rId${k + 1}"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill><xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:oneCellAnchor>`;
+    rels += `<Relationship Id="rId${k + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image${k + 1}.jpeg"/>`;
+    files.push({ name: `xl/media/image${k + 1}.jpeg`, data: im.bytes }); });
+  files.push({ name: "xl/worksheets/_rels/sheet1.xml.rels", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdDr1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing" Target="../drawings/drawing1.xml"/></Relationships>` });
+  files.push({ name: "xl/drawings/drawing1.xml", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">${anchors}</xdr:wsDr>` });
+  files.push({ name: "xl/drawings/_rels/drawing1.xml.rels", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${rels}</Relationships>` });
+  return XLSX.zip(files);
+}
+const dataURLBytes = u => { const b = atob(u.split(",")[1]), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; };
+function hookExports() {
+  const _exportRows = exportRows;
+  exportRows = async function (name, spec, rows) {
+    const isEq = rows.length && rows[0] && typeof rows[0].key === "string" && IX.eq.get(rows[0].key) === rows[0];
+    if (!isEq || !(await anyPhotos(rows.map(r => r.key)))) return _exportRows(name, spec, rows);
+    askPhotos(async w => {
+      if (!w) return _exportRows(name, spec, rows);
+      toast("بيجهّز ملف Excel بالصور…");
+      const spec2 = [["الصورة", () => "", 17], ...spec], images = [];
+      for (const [i, e] of rows.entries()) { const t = await thumbOf(e.key, 110); if (t) images.push({ row: i, w: t.w, h: t.h, bytes: dataURLBytes(t.url) }); }
+      const base = XLSX.write([{ name, columns: spec2.map(s => ({ h: s[0], w: s[2] })), rows: rows.map(r => spec2.map(s => s[1](r) ?? "")) }]);
+      download(await xlsxWithImages(base, images, 66), `${name}_${UI.hangar || "المصنع"}_${todayISO()}.xlsx`); toast("اتنزل ملف Excel بالصور");
+    }, "ملف Excel");
+  };
+  const _printRegister = printRegister;
+  printRegister = async function (o) {
+    const rows = (o.rows || DB.equipment).filter(e => !o.hangar || e.hangar === o.hangar);
+    if (o.photos === undefined) { if (!(await anyPhotos(rows.map(r => r.key)))) return _printRegister(Object.assign({}, o, { photos: false })); return askPhotos(w => printRegister(Object.assign({}, o, { photos: w })), "سجل المعدات"); }
+    if (o.photos) { toast("بيجهّز الصور…"); window.PHT = new Map(); for (const e of rows) { const t = await thumbOf(e.key, 240); if (t) PHT.set(e.key, t.url); } }
+    return _printRegister(o);
+  };
+}
+// ---- password field: show/hide + strength ----
+function pwScore(p) { let s = 0; if (p.length >= 8) s++; if (p.length >= 12) s++; if (/[a-z؀-ۿ]/i.test(p) && /\d/.test(p)) s++; if (/[A-Z]/.test(p) && /[a-z]/.test(p)) s++; if (/[^A-Za-z0-9؀-ۿ]/.test(p)) s++; if (p.length < 6) s = Math.min(s, 1); return s; }
+function pwField(inp, meter) {
+  if (!inp || inp.dataset.pw) return; inp.dataset.pw = 1;
+  const w = document.createElement("div"); w.className = "pw-wrap"; inp.parentNode.insertBefore(w, inp); w.appendChild(inp);
+  const eye = document.createElement("button"); eye.type = "button"; eye.className = "pw-eye"; eye.setAttribute("aria-label", "إظهار كلمة المرور"); const EYE = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>', EYE_OFF = EYE.replace("</svg>", '<path d="M3 3l18 18"/></svg>'); eye.innerHTML = EYE;
+  eye.onclick = () => { const show = inp.type === "password"; inp.type = show ? "text" : "password"; eye.classList.toggle("on", show); eye.innerHTML = show ? EYE_OFF : EYE; }; w.appendChild(eye);
+  if (meter) { const m = document.createElement("div"); m.className = "pw-meter"; m.innerHTML = '<i></i><span></span>'; w.after(m);
+    const up = () => { const p = inp.value, s = pwScore(p), lv = !p ? "" : s <= 1 ? "weak" : s <= 3 ? "mid" : "strong"; m.className = "pw-meter " + lv;
+      m.querySelector("span").textContent = !p ? "" : lv === "weak" ? "كلمة مرور ضعيفة – خليها أطول وفيها أرقام وحروف" : lv === "mid" ? "كلمة مرور متوسطة" : "كلمة مرور قوية"; };
+    inp.addEventListener("input", up); up(); }
+}
+function pwEnhanceAll(root = document) {
+  for (const [id, m] of [["slP", 0], ["faP", 1], ["faP2", 0], ["spO", 0], ["spN", 1], ["spN2", 0], ["uP", 1]]) { const el = root.querySelector("#" + id); if (el) pwField(el, m); }
+}
+new MutationObserver(() => pwEnhanceAll()).observe(document.documentElement, { childList: true, subtree: true });
 </script>
 <script>"use strict";
 /* ============ نظام إدارة صيانة المصنع – ملف واحد يعمل بدون إنترنت ============ */
@@ -976,7 +1084,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const SEED = JSON.parse(document.getElementById("seed").textContent);
-const APPVER = "4.2";
+const APPVER = "4.3";
 let DB = null, IX = {}, fileHandle = null, saveTimer = null, lastSaved = null, fileOK = false;
 const UI = { hangar: sessionStorage.getItem("hangar") || "", period: "month", sort: {}, tab: {}, q: {} };
 
@@ -1848,10 +1956,10 @@ function registerDialog() {
     <div class="f full"><label>النطاق</label><select id="rg_h"><option value="">كل المصنع</option>${hs.map(h => `<option value="${h.id}" ${UI.hangar === h.id ? "selected" : ""}>${esc(h.id)} – ${esc(h.name)}</option>`).join("")}</select></div>
     <div class="f full"><label>الأقسام</label><div class="reg-secs">${REG_SECTIONS.map(([k, l]) => `<label><input type="checkbox" data-s="${k}" checked> ${esc(l)}</label>`).join("")}
       <label><input type="checkbox" id="rg_scr" checked> المعدات المكهنة</label></div></div>
-    <div class="f full"><label>الملاحق</label><div class="reg-secs"><label><input type="checkbox" id="rg_bd" checked> سجل الأعطال الكامل</label><label><input type="checkbox" id="rg_sv" checked> سجل التزييت والصيانة</label><label><input type="checkbox" id="rg_pm" checked> خطة الصيانة الوقائية</label></div></div>
+    <div class="f full"><label>الملاحق</label><div class="reg-secs"><label><input type="checkbox" id="rg_bd" checked> سجل الأعطال الكامل</label><label><input type="checkbox" id="rg_sv" checked> سجل التزييت والصيانة</label><label><input type="checkbox" id="rg_pm" checked> خطة الصيانة الوقائية</label><label><input type="checkbox" id="rg_ph"> صور مصغّرة للمعدات</label></div></div>
     <div class="f full hint">الطباعة بالعرض (A4 Landscape) وجدول مضغوط لتقليل عدد الصفحات. في نافذة الطباعة اختر «Save as PDF»، ولو هتطبع على ورق فعّل «الطباعة على الوجهين» لتقليل عدد الورق للنص.</div></div>`,
     [{ label: "إنشاء وطباعة", cls: "pri", on: () => { const o = { hangar: $("#rg_h").value, secs: $$("[data-s]").filter(x => x.checked).map(x => x.dataset.s), scr: $("#rg_scr").checked,
-        bd: $("#rg_bd").checked, sv: $("#rg_sv").checked, pm: $("#rg_pm").checked }; closeModal(); printRegister(o); } }, { label: "إلغاء", on: closeModal }]);
+        bd: $("#rg_bd").checked, sv: $("#rg_sv").checked, pm: $("#rg_pm").checked, photos: $("#rg_ph").checked }; closeModal(); printRegister(o); } }, { label: "إلغاء", on: closeModal }]);
 }
 function printRegister(o) {
   const s = DB.settings, d = new Date(), stamp = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`, docNo = `MNT-REG-${stamp}`;
@@ -1874,10 +1982,10 @@ function printRegister(o) {
     COMMON = new Set([...cnt].filter(([, c]) => c >= 4).map(([k]) => k));
     const gen = [...COMMON].map(k => `<div class="gen"><b>${k[0] === "n" ? "ملاحظة عامة" : "⚠ يحتاج تأكيد"} (على ${cnt.get(k)} معدة):</b> ${esc(k.slice(2))}</div>`).join("");
     return `<section class="rg-sec"><h2><span>${esc(sec.l)}</span><i>${sec.rows.length} معدة</i></h2>${gen}
-   <table class="rg-t"><colgroup><col style="width:2.6%"><col style="width:7.4%"><col style="width:14%"><col style="width:18%"><col style="width:5.6%"><col style="width:6.4%"><col style="width:5.8%"><col style="width:40.2%"></colgroup>
-   <thead><tr><th>#</th><th>الكود</th><th>اسم المعدة / الفئة / الهنجر</th><th>البيانات الفنية</th><th>الحالة</th><th>الأعطال / التوقف / آخر عطل</th><th>صيانة وقائية</th><th>مواصفات إضافية وملاحظات</th></tr></thead><tbody>
+   <table class="rg-t"><colgroup><col style="width:2.6%"><col style="width:7.4%">${o.photos ? '<col style="width:8%">' : ""}<col style="width:14%"><col style="width:18%"><col style="width:5.6%"><col style="width:6.4%"><col style="width:5.8%"><col style="width:${o.photos ? 32.2 : 40.2}%"></colgroup>
+   <thead><tr><th>#</th><th>الكود</th>${o.photos ? "<th>الصورة</th>" : ""}<th>اسم المعدة / الفئة / الهنجر</th><th>البيانات الفنية</th><th>الحالة</th><th>الأعطال / التوقف / آخر عطل</th><th>صيانة وقائية</th><th>مواصفات إضافية وملاحظات</th></tr></thead><tbody>
    ${sec.rows.map(e => { const st = eqStats(e.key); n++; const tech = [["الماركة", e.brand], ["الموديل", e.model], ["المسلسل", e.serial], ["المنشأ", e.origin], ["سنة الصنع", e.year], ["الحمولة", e.ton ? e.ton + " طن" : ""], ["القدرة", e.power], ["الجهد", e.voltage], ["التحكم", e.control]].filter(x => String(x[1] || "").trim());
-     return `<tr><td class="c">${n}</td><td class="code">${esc(e.key)}</td><td><b>${esc(e.name)}</b><div class="m">${esc([e.category, e.hangar].filter(Boolean).join(" · "))}</div></td>
+     return `<tr><td class="c">${n}</td><td class="code">${esc(e.key)}</td>${o.photos ? `<td class="phc">${window.PHT && PHT.get(e.key) ? `<img src="${PHT.get(e.key)}" alt="">` : ""}</td>` : ""}<td><b>${esc(e.name)}</b><div class="m">${esc([e.category, e.hangar].filter(Boolean).join(" · "))}</div></td>
      <td class="tk">${tech.map(([a, b]) => `<span><i>${a}:</i> ${esc(b)}</span>`).join(" ") || "—"}</td>
      <td class="c">${esc(e.status || "—")}</td><td class="c">${st.n ? `${st.n} عطل<br>${fmtH(st.h)} س${st.last ? `<br>${fmtD(st.last)}` : ""}` : "—"}</td><td class="c">${pmCell(e.key)}</td><td class="sp">${spec(e)}</td></tr>`; }).join("")}
    </tbody></table></section>`; };
