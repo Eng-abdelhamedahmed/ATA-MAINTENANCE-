@@ -577,6 +577,9 @@ table.sc-kv td{padding:1.3mm 2mm;border:1px solid #d9e0ea}
 .sc-top.noph{grid-template-columns:1fr}
 table.rg-t td.phc{padding:.8mm;vertical-align:middle}
 table.rg-t td.phc img{width:100%;height:15mm;object-fit:cover;border-radius:1mm;display:block}
+
+#srvLogin .sl-rem{display:flex;align-items:center;gap:8px;justify-content:flex-start;margin:4px 2px 10px;font-size:14px;color:#cfe0f5;cursor:pointer}
+#srvLogin .sl-rem input{width:18px!important;height:18px;margin:0;padding:0!important;accent-color:#F28C28}
 </style></head>
 <body>
 <div id="app">
@@ -779,22 +782,23 @@ function srvLoginBox(html) {
 }
 function srvShowLogin(after, msg) {
   const el = srvLoginBox(`<form id="slF" autocomplete="on"><input id="slU" placeholder="اسم المستخدم" autocomplete="username" autocapitalize="off" dir="ltr">
-    <input id="slP" type="password" placeholder="كلمة المرور" autocomplete="current-password" dir="ltr"><button type="submit">دخول</button><div class="sl-err" id="slE">${esc(msg || "")}</div></form>`);
-  el.querySelector("#slU").focus();
+    <input id="slP" type="password" placeholder="كلمة المرور" autocomplete="current-password" dir="ltr"><label class="sl-rem"><input type="checkbox" id="slR"> تذكرني على الجهاز ده</label><button type="submit">دخول</button><div class="sl-err" id="slE">${esc(msg || "")}</div></form>`);
+  const lu = lsGet("loc_last_u"); if (lu) { el.querySelector("#slU").value = lu; el.querySelector("#slP").focus(); } else el.querySelector("#slU").focus();
   el.querySelector("#slF").onsubmit = async e => { e.preventDefault(); const E = el.querySelector("#slE"); E.textContent = "";
     try { await SRV.api("POST", "/api/login", { u: el.querySelector("#slU").value, p: el.querySelector("#slP").value });
+      lsSet("loc_last_u", SRV.me.user.u); if (el.querySelector("#slR").checked) lsSet("loc_remember", SRV.me.user.u);
       if (SRV.me.user.mustChange) await srvChangePw(true); el.remove(); after(); } catch (x) { E.textContent = x.message; } };
 }
 function srvFirstAdmin(after) {
   const el = srvLoginBox(`<form id="faF"><p class="sl-note">أول مرة: اعمل حساب الأدمن (ليك أنت)</p>
     <input id="faN" placeholder="الاسم (مثلاً: م/ عبد الحميد)"><input id="faU" placeholder="اسم المستخدم بالإنجليزي" dir="ltr" autocapitalize="off">
-    <input id="faP" type="password" placeholder="كلمة المرور" dir="ltr"><input id="faP2" type="password" placeholder="اكتبها تاني" dir="ltr"><button type="submit">إنشاء الحساب</button><div class="sl-err" id="faE"></div></form>`);
+    <input id="faP" type="password" placeholder="كلمة المرور" dir="ltr"><input id="faP2" type="password" placeholder="اكتبها تاني" dir="ltr"><label class="sl-rem"><input type="checkbox" id="faR" checked> تذكرني على الجهاز ده</label><button type="submit">إنشاء الحساب</button><div class="sl-err" id="faE"></div></form>`);
   el.querySelector("#faF").onsubmit = async e => { e.preventDefault(); const E = el.querySelector("#faE"), p = el.querySelector("#faP").value, u = el.querySelector("#faU").value.trim();
     if (p !== el.querySelector("#faP2").value) { E.textContent = "الكلمتين مش زي بعض"; return; }
     if (!/^[A-Za-z0-9_.\-]{2,30}$/.test(u)) { E.textContent = "اسم المستخدم بالإنجليزي أو أرقام من غير مسافات"; return; }
     if (p.length < 4) { E.textContent = "كلمة المرور 4 حروف أو أرقام على الأقل"; return; }
     const a = { u, name: el.querySelector("#faN").value.trim() || u, role: "admin", active: true, created: new Date().toISOString() }; await SRV.setPw(a, p);
-    SRV.users = [a]; await SRV.saveUsers(); await SRV.api("POST", "/api/login", { u, p }); el.remove(); after(); };
+    SRV.users = [a]; await SRV.saveUsers(); await SRV.api("POST", "/api/login", { u, p }); lsSet("loc_last_u", u); if (el.querySelector("#faR").checked) lsSet("loc_remember", u); el.remove(); after(); };
 }
 function srvChangePw(forced) {
   return new Promise(res => {
@@ -809,13 +813,16 @@ function srvChangePw(forced) {
       catch (x) { E.textContent = x.message; } };
   });
 }
-function srvLogout() { sessionStorage.removeItem("loc_user"); location.reload(); }
+function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
+function srvLogout() { sessionStorage.removeItem("loc_user"); lsSet("loc_remember", null); location.reload(); }
 async function srvBoot(start) {
   try { if (!IDB.db) await IDB.open(); } catch (e) { return start(); }
   const users = await SRV.loadUsers();
   if (!users.length) return srvFirstAdmin(() => srvGo(start));
-  const cur = SRV.find(sessionStorage.getItem("loc_user"));
-  if (cur && cur.active !== false) { SRV.me = { user: SRV.pub(cur) }; return srvGo(start); }
+  const cur = SRV.find(sessionStorage.getItem("loc_user") || lsGet("loc_remember"));
+  if (cur && cur.active !== false && !cur.mustChange) { sessionStorage.setItem("loc_user", cur.u); SRV.me = { user: SRV.pub(cur) }; return srvGo(start); }
+  lsSet("loc_remember", null);
   srvShowLogin(() => srvGo(start));
 }
 
@@ -1084,7 +1091,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const SEED = JSON.parse(document.getElementById("seed").textContent);
-const APPVER = "4.3";
+const APPVER = "4.4";
 let DB = null, IX = {}, fileHandle = null, saveTimer = null, lastSaved = null, fileOK = false;
 const UI = { hangar: sessionStorage.getItem("hangar") || "", period: "month", sort: {}, tab: {}, q: {} };
 
