@@ -688,6 +688,9 @@ table.t tbody tr.tone-gray td:first-child{box-shadow:inset -4px 0 0 #8A8A84}
 .cbx-kw{overflow-x:auto}.cbx-kw .kr-svg{min-width:760px;width:100%;display:block}
 #undoBar{position:fixed;bottom:84px;left:50%;transform:translateX(-50%) translateY(30px);opacity:0;pointer-events:none;background:#26292E;color:#fff;border-radius:24px;padding:8px 8px 8px 16px;display:flex;gap:14px;align-items:center;z-index:9999;transition:.25s;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 #undoBar.on{opacity:1;transform:translateX(-50%);pointer-events:auto}#undoBar button{background:#F2B600;color:#26292E;border:0;border-radius:18px;padding:6px 16px;font:inherit;font-weight:800}
+.fmt-ask{display:grid;gap:10px}.fmt-b{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:1px solid #d6d3c6;border-radius:12px;background:#fff;font:inherit;text-align:right;cursor:pointer}
+.fmt-b b{font-size:18px;min-width:64px;color:#26292E}.fmt-b span{color:#666;font-size:13px}.fmt-b[data-f=pdf] b{color:#B42318}.fmt-b[data-f=xl] b{color:#1E7A3E}.fmt-b:active{background:#FFF6D6}
+.cbx{overscroll-behavior:contain;touch-action:pan-y}
 </style></head>
 <body>
 <div id="app">
@@ -2784,26 +2787,37 @@ function comboOpen(inp, typed) {
   el.innerHTML = (isEq ? `<button type="button" class="cbx-kr">🗺 اختار من الكروكي</button>` : "") +
     (shown.length ? shown.map((x, i) => typeof x === "string" ? `<div class="cbx-i" data-i="${i}">${esc(x)}</div>` : x.g !== undefined ? `<div class="cbx-g">${esc(x.g)}</div>` : `<div class="cbx-i" data-i="${i}"><b>${esc(x.l || x.v)}</b>${x.s ? `<small>${esc(x.s)}</small>` : ""}</div>`).join("") : `<div class="cbx-e">مفيش نتايج – اكتب حاجة تانية</div>`) +
     (items.length > shown.length ? `<div class="cbx-e">اكتب حروف أكتر عشان تشوف الباقي (${items.length - shown.length})</div>` : "");
-  $$(".cbx-i", el).forEach(d => d.onmousedown = d.ontouchstart = ev => { ev.preventDefault(); const x = shown[+d.dataset.i]; const v = typeof x === "string" ? x : x.v;
-    inp.value = v; inp.dispatchEvent(new Event("input", { bubbles: true })); inp.dispatchEvent(new Event("change", { bubbles: true })); comboClose(); inp.blur(); });
-  const kr = $(".cbx-kr", el); if (kr) kr.onmousedown = kr.ontouchstart = ev => { ev.preventDefault(); comboKroki(inp); };
+  $$(".cbx-i", el).forEach(d => tapOn(d, () => { const x = shown[+d.dataset.i]; const v = typeof x === "string" ? x : x.v;
+    inp.value = v; inp.dispatchEvent(new Event("input", { bubbles: true })); inp.dispatchEvent(new Event("change", { bubbles: true })); comboClose(); inp.blur(); }));
+  const kr = $(".cbx-kr", el); if (kr) tapOn(kr, () => comboKroki(inp));
 }
 function comboKroki(inp) {
   const el = COMBO.el; let t = 0;
   const draw = () => { el.innerHTML = `<div class="cbx-kt">${KLAY.map((H, i) => `<button type="button" data-t="${i}" class="${i === t ? "on" : ""}">${esc(H.title)}</button>`).join("")}<button type="button" data-x="1">✕</button></div><div class="cbx-kw">${krokiSVG(KLAY[t], true)}</div><div class="cbx-e">دوس على الماكينة</div>`;
-    $$(".cbx-kt button[data-t]", el).forEach(b => b.onmousedown = b.ontouchstart = ev => { ev.preventDefault(); t = +b.dataset.t; draw(); });
-    $(".cbx-kt button[data-x]", el).onmousedown = ev => { ev.preventDefault(); comboClose(); };
+    $$(".cbx-kt button[data-t]", el).forEach(b => tapOn(b, () => { t = +b.dataset.t; draw(); }));
+    tapOn($(".cbx-kt button[data-x]", el), () => comboClose());
     $$(".kr-m[data-k]", el).forEach(g => g.addEventListener("click", ev => { ev.preventDefault(); const e = IX.eq.get(g.dataset.k); if (!e) return; inp.value = `${e.key} — ${e.name} (${hg(e.hangar)})`; inp.dispatchEvent(new Event("change", { bubbles: true })); comboClose(); })); };
   draw();
 }
 function comboWire(root = document) {
   $$("input[list]", root).forEach(inp => { inp.dataset.list = inp.getAttribute("list"); inp.removeAttribute("list"); inp.classList.add("cbx-in"); inp.setAttribute("autocomplete", "off");
-    inp.addEventListener("focus", () => comboOpen(inp, false)); inp.addEventListener("click", () => comboOpen(inp, false)); inp.addEventListener("input", () => comboOpen(inp, true)); inp.addEventListener("blur", () => setTimeout(() => { if (COMBO && COMBO.inp === inp && !COMBO.el.contains(document.activeElement)) comboClose(); }, 180)); });
+    inp.addEventListener("focus", () => comboOpen(inp, false)); inp.addEventListener("click", () => comboOpen(inp, false)); inp.addEventListener("input", () => comboOpen(inp, true)); inp.addEventListener("blur", () => setTimeout(() => { if (COMBO && COMBO.inp === inp && !COMBO.hold && !COMBO.el.contains(document.activeElement)) comboClose(); }, 180)); });
   const d = $("#f_desc", root);
   if (d && !d.dataset.list && $("#f_eqKey", root) && /عطل/.test(($("label[for=f_desc]", root) || {}).textContent || "")) { d.dataset.list = "_faults"; d.classList.add("cbx-in");
-    d.addEventListener("focus", () => comboOpen(d, !!d.value)); d.addEventListener("input", () => comboOpen(d, true)); d.addEventListener("blur", () => setTimeout(() => { if (COMBO && COMBO.inp === d) comboClose(); }, 180)); }
+    d.addEventListener("focus", () => comboOpen(d, !!d.value)); d.addEventListener("input", () => comboOpen(d, true)); d.addEventListener("blur", () => setTimeout(() => { if (COMBO && COMBO.inp === d && !COMBO.hold) comboClose(); }, 180)); }
 }
 document.addEventListener("mousedown", e => { if (COMBO && !COMBO.el.contains(e.target) && e.target !== COMBO.inp) comboClose(); }, true);
+document.addEventListener("touchstart", e => { if (COMBO && !COMBO.el.contains(e.target) && e.target !== COMBO.inp) comboClose(); }, { capture: true, passive: true });
+/* tap = touch without moving (so the list can scroll freely) */
+let _lastTouch = 0;
+function tapOn(el, fn) {
+  if (!el) return; let sx = 0, sy = 0, mv = false;
+  el.addEventListener("touchstart", e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; mv = false; _lastTouch = Date.now(); if (COMBO) COMBO.hold = true; }, { passive: true });
+  el.addEventListener("touchmove", e => { const t = e.touches[0]; if (Math.abs(t.clientX - sx) > 8 || Math.abs(t.clientY - sy) > 8) mv = true; }, { passive: true });
+  el.addEventListener("touchend", e => { _lastTouch = Date.now(); if (COMBO) setTimeout(() => { if (COMBO) COMBO.hold = false; }, 450); if (!mv) { e.preventDefault(); fn(e); } });
+  el.addEventListener("touchcancel", () => { if (COMBO) COMBO.hold = false; });
+  el.addEventListener("mousedown", e => { e.preventDefault(); if (Date.now() - _lastTouch > 800) fn(e); });
+}
 /* ---- undo after delete ---- */
 let UNDO = null;
 const dbCount = () => Object.values(DB).reduce((n, v) => n + (Array.isArray(v) ? v.length : 0), 0);
@@ -2833,6 +2847,73 @@ function waSummary() {
 function v49Init() {
   const _save = save; save = function () { const r = _save.apply(this, arguments); try { undoCheck(); } catch (e) { } return r; };
   new MutationObserver(() => comboWire(document)).observe(document.body, { childList: true, subtree: true }); comboWire(document);
+  try { v50Init(); } catch (e) { console.error(e); }
+}
+/* ===== v5.0: every report → PDF or Excel ===== */
+function fmtAsk(title, onPdf, onXl) {
+  modal("حفظ التقرير", `<div class="fmt-ask"><div class="muted small" style="margin-bottom:10px">${esc(title || "")}</div>
+    <button type="button" class="fmt-b" data-f="pdf"><b>PDF</b><span>للطباعة والإرسال</span></button>
+    <button type="button" class="fmt-b" data-f="xl"><b>Excel</b><span>جدول تقدر تعدّل فيه</span></button></div>`, [{ label: "إلغاء", on: closeModal }],
+    () => { $$(".fmt-b").forEach(b => b.onclick = () => { closeModal(); setTimeout(() => (b.dataset.f === "xl" ? onXl : onPdf)(), 60); }); });
+  setTimeout(() => $$(".fmt-b").forEach(b => b.onclick = () => { closeModal(); setTimeout(() => (b.dataset.f === "xl" ? onXl : onPdf)(), 60); }), 0);
+}
+const cellVal = t => { const s = String(t || "").replace(/\s+/g, " ").trim(); return /^-?\d+(\.\d+)?$/.test(s) && s.length < 12 && !/^0\d/.test(s) ? +s : s; };
+function tablesToSheets(root, fallback) {
+  const out = [];
+  $$("table", root).forEach((t, ti) => {
+    if (t.closest(".rg-head,.rg-foot,.rg-sig,.rg-wrap > thead,.rg-wrap > tfoot") || t.querySelector("table")) return;
+    const sec = t.closest("section,.card"); const h = sec && $("h2 span, h2, h3", sec);
+    let heads = $$("thead th, thead td", t).map(x => x.innerText.replace(/[▲▼]/g, "").trim());
+    let trs = $$("tbody tr", t); if (!trs.length) trs = $$("tr", t);
+    if (!heads.length && trs.length) { heads = $$("th,td", trs[0]).map(x => x.innerText.trim()); trs = trs.slice(1); }
+    const rows = trs.map(tr => $$("th,td", tr).map(td => cellVal(td.innerText))).filter(r => r.some(v => v !== ""));
+    if (!heads.length && !rows.length) return;
+    const n = Math.max(heads.length, ...rows.map(r => r.length));
+    const w = Array.from({ length: n }, (_, j) => Math.min(60, Math.max(8, ...[heads[j] || "", ...rows.map(r => r[j])].map(v => String(v ?? "").length + 2))));
+    out.push({ name: ((h && h.textContent.trim()) || fallback || "جدول") + (ti ? "" : ""), columns: w.map((x, j) => ({ h: heads[j] || "", w: x })), rows: rows.map(r => Array.from({ length: n }, (_, j) => r[j] ?? "")) });
+  });
+  return out;
+}
+function xlSummary(title, meta, nums) {
+  const s = DB.settings || {};
+  const rows = [["الشركة", s.company || ""], ["الإدارة", "إدارة الصيانة"], ["التقرير", title], ...meta.filter(m => m[1]), ["تاريخ الإصدار", fmtD(todayISO())], ...(nums || []).map(([v, l]) => [l, cellVal(v)])];
+  return { name: "ملخص", columns: [{ h: "البند", w: 24 }, { h: "القيمة", w: 60 }], rows };
+}
+function xlSave(title, sheets) {
+  if (!sheets.length) return toast("مفيش جداول في التقرير ده");
+  const blob = XLSX.write(sheets); download(blob, `${String(title).replace(/[\\/:*?"<>|]/g, " ")}_${todayISO()}.xlsx`); toast("اتنزل ملف Excel");
+}
+function reportXlsx(o) {
+  const box = document.createElement("div"); box.style.cssText = "position:absolute;left:-99999px;top:0;width:1200px";
+  box.innerHTML = (o.pre || "") + (o.secs || []).map(x => `<section>${x.h ? `<h2><span>${esc(x.h)}</span></h2>` : ""}${x.html}</section>`).join("") + (o.post || "");
+  document.body.appendChild(box);
+  const sh = tablesToSheets(box, o.title); box.remove();
+  xlSave(o.title, [xlSummary(o.title, [["الجهة", o.scope], ["تفاصيل", o.sub], ["الموقع", o.site]], o.nums), ...sh]);
+}
+function viewXlsx(title) {
+  const v = $("#view"); const kp = $$(".kpi", v).map(k => [($(".v", k) || {}).textContent || "", ($(".l", k) || {}).textContent || ""]);
+  const sh = tablesToSheets(v, title);
+  const scope = UI.hangar ? hg(UI.hangar) : "كل المصنع", per = $("#mm") ? $("#mm").value : "";
+  xlSave(title, [xlSummary(title, [["الجهة", scope], ["الشهر", per]], kp), ...sh]);
+}
+function v50Init() {
+  const _pr = printReport;
+  printReport = function (o) {
+    if (o && (o._cv || o._fmt === "pdf")) return _pr.apply(this, arguments);
+    if (o && o._fmt === "xl") return reportXlsx(o);
+    const args = arguments, self = this;
+    fmtAsk(o && o.title, () => _pr.apply(self, args), () => reportXlsx(o));
+  };
+  if (typeof printDocOld === "function") {
+    const _old = printDocOld;
+    printDocOld = function () {
+      const r = (location.hash.slice(1) || "home").split("/")[0];
+      const page = (typeof PAGES !== "undefined" && PAGES.find(p => p[0] === r)) || ["", "تقرير"];
+      const title = r === "report" ? "تقرير الصيانة الشهري" + ($("#mm") ? " " + $("#mm").value : "") : page[1];
+      const args = arguments, self = this;
+      fmtAsk(title, () => _old.apply(self, args), () => viewXlsx(title));
+    };
+  }
 }
 </script>
 <script>"use strict";
@@ -2841,7 +2922,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const SEED = JSON.parse(document.getElementById("seed").textContent);
-const APPVER = "4.9";
+const APPVER = "5.0";
 let DB = null, IX = {}, fileHandle = null, saveTimer = null, lastSaved = null, fileOK = false;
 const UI = { hangar: sessionStorage.getItem("hangar") || "", period: "month", sort: {}, tab: {}, q: {} };
 
