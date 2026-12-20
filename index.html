@@ -691,6 +691,56 @@ table.t tbody tr.tone-gray td:first-child{box-shadow:inset -4px 0 0 #8A8A84}
 .fmt-ask{display:grid;gap:10px}.fmt-b{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:1px solid #d6d3c6;border-radius:12px;background:#fff;font:inherit;text-align:right;cursor:pointer}
 .fmt-b b{font-size:18px;min-width:64px;color:#26292E}.fmt-b span{color:#666;font-size:13px}.fmt-b[data-f=pdf] b{color:#B42318}.fmt-b[data-f=xl] b{color:#1E7A3E}.fmt-b:active{background:#FFF6D6}
 .cbx{overscroll-behavior:contain;touch-action:pan-y}
+.btn.fx-pdf{background:#fff;color:#B42318;border-color:#e3b4ae;font-weight:700}.btn.fx-xl{background:#fff;color:#1E7A3E;border-color:#a8d3b5;font-weight:700}
+
+/* v5.2 ملخص الشهر */
+.ms-card{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#26292E;color:#fff;border-radius:14px;padding:12px 14px;margin:0 0 12px;box-shadow:0 2px 10px rgba(0,0,0,.08);border-inline-start:5px solid #F2B600}
+.ms-card .ms-ic{width:40px;height:40px;border-radius:10px;background:#F2B600;color:#26292E;display:grid;place-items:center;flex:none}
+.ms-card .ms-ic svg{width:22px;height:22px}
+.ms-card .ms-t1{flex:1 1 200px;min-width:0}.ms-card .ms-t1 b{display:block;font-size:16px}.ms-card .ms-t1 span{font-size:12px;opacity:.75}
+.ms-card .ms-ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ms-card input[type=month]{background:#fff;color:#26292E;border:0;border-radius:9px;padding:7px 9px;font:inherit;min-height:38px}
+.ms-card .btn{min-height:38px;padding:0 16px;font-weight:700;border:0}
+.ms-card .btn.fx-xl{background:#1E7A3E;color:#fff}.ms-card .btn.fx-pdf{background:#B42318;color:#fff}
+@media (max-width:640px){.ms-card .ms-ctl{width:100%}.ms-card input[type=month]{flex:1}}
+/* PDF */
+.ms-pdf{font-size:10.5pt;color:#26292E}
+.ms-pdf .ms-hello{display:flex;justify-content:space-between;align-items:center;margin:4px 0 10px}
+.ms-pdf .ms-hello b{display:block;font-size:17pt}.ms-pdf .ms-hello span{color:#6B7280;font-size:9.5pt}
+.ms-kr{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 10px}
+.ms-k{background:#F6F7F8;border-radius:12px;padding:10px 8px 8px;text-align:center;break-inside:avoid}
+.ms-k svg{display:block;margin:0 auto 2px}.ms-k b{display:block;font-size:11.5pt}.ms-k span{display:block;font-size:8pt;color:#6B7280;line-height:1.35}
+.ms-ring .rb{font:800 17px "Segoe UI",Tahoma,sans-serif;fill:#26292E}.ms-ring .rs{font:600 9px "Segoe UI",Tahoma,sans-serif;fill:#6B7280}.ms-ring .rx{font:600 8px sans-serif;fill:#9AA0A6}
+.ms-chips{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:10px}
+.ms-chips>div{border:1px solid #E3E6EA;border-radius:10px;padding:6px 4px;text-align:center}.ms-chips b{display:block;font-size:14pt}.ms-chips span{font-size:8pt;color:#6B7280}
+.ms-chips .bad{background:#FDECEC;border-color:#F5C2C2}.ms-chips .bad b{color:#B42318}
+.ms-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ms-box{border:1px solid #E3E6EA;border-radius:12px;padding:10px 12px;margin-bottom:10px;break-inside:avoid}
+.ms-box h4,.ms-h4{margin:0 0 8px;font-size:11pt;padding-bottom:5px;border-bottom:2px solid #F2B600;display:inline-block}
+.ms-pie{display:flex;align-items:center;gap:12px}.ms-pie svg{flex:none}
+.ms-leg{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}.ms-leg span{display:flex;align-items:center;gap:6px;font-size:9pt}
+.ms-leg i{width:10px;height:10px;border-radius:3px;flex:none}.ms-leg b{margin-inline-start:auto}
+.ms-bars .br{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:9pt}.ms-bars .bl{width:42%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms-bars .bt{flex:1;height:12px;background:#F1F2F4;border-radius:6px;overflow:hidden}.ms-bars .bt i{display:block;height:100%;border-radius:6px}.ms-bars b{width:62px;text-align:left;white-space:nowrap}
+.ms-t{width:100%;border-collapse:collapse;font-size:9.5pt}.ms-t th{background:#26292E;color:#fff;font-weight:700;padding:6px 4px}.ms-t td{padding:5px 4px;border-bottom:1px solid #EEF0F2;text-align:center}
+.ms-t td.nm{text-align:right;font-weight:700}.ms-t td.nm i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-inline-end:6px}.ms-t td.bad{color:#B42318;font-weight:800}.ms-t.sm{font-size:8.8pt}
+.ms-av{display:flex;align-items:center;gap:6px}.ms-av span{flex:1;height:9px;background:#F1F2F4;border-radius:5px;overflow:hidden}.ms-av i{display:block;height:100%}.ms-av b{width:46px;font-size:8.5pt;direction:ltr}
+.ms-page{break-before:page;page-break-before:always}
+.ms-hh{display:flex;justify-content:space-between;align-items:center;background:#26292E;color:#fff;border-radius:12px;padding:10px 14px;margin-bottom:10px;border-inline-start:8px solid var(--c)}
+.ms-hh b{font-size:14pt}.ms-hh span{font-size:9pt;opacity:.85}
+.ms-two.sm .ms-box{margin-bottom:8px}.ms-box.tint0{background:#EEF3F9}.ms-box.tint1{background:#ECF5F1}
+.ms-mini{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}.ms-mini b{display:block;font-size:13pt}.ms-mini span{font-size:8pt;color:#6B7280}
+.ms-bds{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ms-bd{display:flex;gap:9px;border:1px solid #E3E6EA;border-radius:11px;padding:7px;break-inside:avoid;background:#fff}
+.ms-bd.op{border-color:#F5C2C2;background:#FFF8F8}
+.ms-bd img,.ms-bd .np{width:74px;height:74px;object-fit:cover;border-radius:8px;flex:none}.ms-bd .np{background:#F3F4F6;color:#9AA0A6;font-size:8pt;display:grid;place-items:center;text-align:center}
+.ms-bd .tx{min-width:0;flex:1;font-size:9pt;line-height:1.45}.ms-bd .t1 b{color:#26292E}.ms-bd .st{float:left;font-size:8pt;font-weight:700;padding:1px 7px;border-radius:9px;background:#E6F4EA;color:#1E7A3E}
+.ms-bd.op .st{background:#FDECEC;color:#B42318}.ms-bd .t2{font-weight:600}.ms-bd .t3{color:#1E7A3E}.ms-bd .t4{color:#6B7280;font-size:8pt}
+.ms-qs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.ms-qs div{background:#E6F4EA;border-radius:9px;padding:6px 9px}.ms-qs b{display:block}.ms-qs span{font-size:8pt;color:#4B5563}
+.ms-note{font-size:9pt;color:#4B5563;margin:8px 0 0}.ms-ok{color:#1E7A3E;font-weight:700}
+.ms-att{margin-top:8px}.ms-att .ar{display:flex;align-items:center;gap:7px;font-size:8.8pt;margin:3px 0}.ms-att .an{width:34%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms-att .as{flex:1;display:flex;height:10px;border-radius:5px;overflow:hidden;background:#F1F2F4}.ms-att .as i{display:block;height:100%}.ms-att b{width:52px;font-size:8pt}.ms-att em{color:#B42318;font-style:normal}
+@media print{.ms-pdf *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head>
 <body>
 <div id="app">
@@ -2896,11 +2946,25 @@ function viewXlsx(title) {
   const scope = UI.hangar ? hg(UI.hangar) : "كل المصنع", per = $("#mm") ? $("#mm").value : "";
   xlSave(title, [xlSummary(title, [["الجهة", scope], ["الشهر", per]], kp), ...sh]);
 }
+let FMT_FORCE = null;
+function takeFmt() { const f = FMT_FORCE && Date.now() - FMT_FORCE.t < 5000 ? FMT_FORCE.f : null; FMT_FORCE = null; return f; }
+function printAs(f) { FMT_FORCE = { f, t: Date.now() }; printDoc(); }
+function addXlButtons() {
+  $$('#view button[onclick="printDoc()"]').forEach(b => {
+    if (b.dataset.fx) return; b.dataset.fx = 1;
+    b.textContent = "PDF"; b.setAttribute("onclick", "printAs('pdf')"); b.classList.add("fx-pdf");
+    const x = document.createElement("button"); x.type = "button"; x.className = "btn fx-xl"; x.textContent = "Excel"; x.onclick = () => printAs("xl");
+    b.after(x);
+  });
+}
 function v50Init() {
+  try { v52Init(); } catch (e) { console.error(e); }
+  new MutationObserver(() => addXlButtons()).observe(document.body, { childList: true, subtree: true }); addXlButtons();
   const _pr = printReport;
   printReport = function (o) {
-    if (o && (o._cv || o._fmt === "pdf")) return _pr.apply(this, arguments);
-    if (o && o._fmt === "xl") return reportXlsx(o);
+    const ff = takeFmt();
+    if (o && (o._cv || o._fmt === "pdf" || ff === "pdf")) return _pr.apply(this, arguments);
+    if (o && (o._fmt === "xl" || ff === "xl")) return reportXlsx(o);
     const args = arguments, self = this;
     fmtAsk(o && o.title, () => _pr.apply(self, args), () => reportXlsx(o));
   };
@@ -2910,10 +2974,416 @@ function v50Init() {
       const r = (location.hash.slice(1) || "home").split("/")[0];
       const page = (typeof PAGES !== "undefined" && PAGES.find(p => p[0] === r)) || ["", "تقرير"];
       const title = r === "report" ? "تقرير الصيانة الشهري" + ($("#mm") ? " " + $("#mm").value : "") : page[1];
-      const args = arguments, self = this;
+      const args = arguments, self = this, ff = takeFmt();
+      if (ff === "pdf") return _old.apply(self, args); if (ff === "xl") return viewXlsx(title);
       fmtAsk(title, () => _old.apply(self, args), () => viewXlsx(title));
     };
   }
+}
+
+/* ================= v5.2 — ملخص الشهر (Excel للاجتماع + PDF للعرض) ================= */
+const XB = (() => {
+  const esx = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "");
+  const colL = n => { let s = ""; n++; while (n) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; };
+  const ref = (r, c) => colL(c - 1) + r;
+  function book() {
+    const fonts = [], fills = ['<fill><patternFill patternType="none"/></fill>', '<fill><patternFill patternType="gray125"/></fill>'],
+      borders = ["<border><left/><right/><top/><bottom/><diagonal/></border>"], fmts = [], xfs = ['<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'], cache = new Map();
+    const idx = (a, x) => { let i = a.indexOf(x); if (i < 0) { a.push(x); i = a.length - 1; } return i; };
+    const fontXml = s => `<font>${s.b ? "<b/>" : ""}<sz val="${s.sz || 10.5}"/><color rgb="FF${s.c || "26292E"}"/><name val="Segoe UI"/><family val="2"/></font>`;
+    fonts.push(fontXml({}));
+    function style(s) {
+      if (!s) return 0; const k = JSON.stringify(s); if (cache.has(k)) return cache.get(k);
+      const fo = idx(fonts, fontXml(s));
+      const fi = s.bg ? idx(fills, `<fill><patternFill patternType="solid"><fgColor rgb="FF${s.bg}"/><bgColor indexed="64"/></patternFill></fill>`) : 0;
+      const side = (n, v) => v ? `<${n} style="${v[0]}"><color rgb="FF${v[1]}"/></${n}>` : `<${n}/>`;
+      const bd = s.bd ? idx(borders, `<border>${side("left", s.bd.l)}${side("right", s.bd.r)}${side("top", s.bd.t)}${side("bottom", s.bd.b)}<diagonal/></border>`) : 0;
+      let nf = 0; if (s.fmt) nf = 164 + idx(fmts, s.fmt);
+      xfs.push(`<xf numFmtId="${nf}" fontId="${fo}" fillId="${fi}" borderId="${bd}" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="${s.al || "center"}" vertical="center" wrapText="1" readingOrder="2"/></xf>`);
+      cache.set(k, xfs.length - 1); return xfs.length - 1;
+    }
+    const B = { sheets: [], style };
+    B.sheet = (name, widths, tab) => {
+      const used = new Set(B.sheets.map(x => x.name)); let nm = String(name).replace(/[\[\]:*?\/\\]/g, " ").slice(0, 31).trim() || "Sheet"; let n = 2; while (used.has(nm)) nm = nm.slice(0, 28) + " " + n++;
+      const sh = { name: nm, widths, tab, rows: new Map(), merges: [], imgs: [], charts: [] };
+      const R = r => { let x = sh.rows.get(r); if (!x) { x = { c: new Map() }; sh.rows.set(r, x); } return x; };
+      sh.set = (r, c, v, s) => { R(r).c.set(c, { v, s: style(s) }); };
+      sh.ht = (r, h) => { R(r).h = h; };
+      sh.merge = (r1, c1, r2, c2) => { if (r1 !== r2 || c1 !== c2) sh.merges.push([r1, c1, r2, c2]); };
+      sh.px = c => Math.round(sh.widths[c - 1] * 7 + 5);
+      B.sheets.push(sh); return sh;
+    };
+    function sheetXml(sh, i) {
+      const rows = [...sh.rows.keys()].sort((a, b) => a - b).map(r => {
+        const x = sh.rows.get(r);
+        const cells = [...x.c.keys()].sort((a, b) => a - b).map(c => {
+          const o = x.c.get(c), v = o.v, rf = ref(r, c);
+          if (v == null || v === "") return `<c r="${rf}" s="${o.s}"/>`;
+          if (typeof v === "number" && isFinite(v)) return `<c r="${rf}" s="${o.s}"><v>${v}</v></c>`;
+          return `<c r="${rf}" s="${o.s}" t="inlineStr"><is><t xml:space="preserve">${esx(v)}</t></is></c>`;
+        }).join("");
+        return `<row r="${r}"${x.h ? ` ht="${x.h}" customHeight="1"` : ""}>${cells}</row>`;
+      }).join("");
+      return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetPr><tabColor rgb="FF${sh.tab || "26292E"}"/><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView rightToLeft="1" showGridLines="0" zoomScale="100" zoomScaleNormal="100" workbookViewId="0"${i === 0 ? ' tabSelected="1"' : ""}/></sheetViews><sheetFormatPr defaultRowHeight="18"/><cols>${sh.widths.map((w, j) => `<col min="${j + 1}" max="${j + 1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>${rows}</sheetData><sheetProtection sheet="1" objects="1" scenarios="1"/>${sh.merges.length ? `<mergeCells count="${sh.merges.length}">${sh.merges.map(([a, b, c, d]) => `<mergeCell ref="${ref(a, b)}:${ref(c, d)}"/>`).join("")}</mergeCells>` : ""}<printOptions horizontalCentered="1"/><pageMargins left="0.35" right="0.35" top="0.45" bottom="0.45" header="0.2" footer="0.2"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>${sh.imgs.length || sh.charts.length ? '<drawing r:id="rIdDr"/>' : ""}</worksheet>`;
+    }
+    function drawingXml(sh) {
+      const E = 9525; let a = "", id = 2;
+      sh.imgs.forEach((im, k) => { const cx = Math.round(im.w * E), cy = Math.round(im.h * E);
+        a += `<xdr:oneCellAnchor><xdr:from><xdr:col>${im.c - 1}</xdr:col><xdr:colOff>${Math.round(im.dx * E)}</xdr:colOff><xdr:row>${im.r - 1}</xdr:row><xdr:rowOff>${Math.round(im.dy * E)}</xdr:rowOff></xdr:from><xdr:ext cx="${cx}" cy="${cy}"/><xdr:pic><xdr:nvPicPr><xdr:cNvPr id="${id++}" name="Picture ${k + 1}"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr><xdr:blipFill><a:blip r:embed="rIm${k + 1}"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill><xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:oneCellAnchor>`; });
+      sh.charts.forEach((ch, k) => {
+        a += `<xdr:twoCellAnchor editAs="oneCell"><xdr:from><xdr:col>${ch.c1 - 1}</xdr:col><xdr:colOff>${ch.off1 || 0}</xdr:colOff><xdr:row>${ch.r1 - 1}</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from><xdr:to><xdr:col>${ch.c2 - 1}</xdr:col><xdr:colOff>${ch.off2 || 0}</xdr:colOff><xdr:row>${ch.r2 - 1}</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:to><xdr:graphicFrame macro=""><xdr:nvGraphicFramePr><xdr:cNvPr id="${id++}" name="Chart ${k + 1}"/><xdr:cNvGraphicFramePr/></xdr:nvGraphicFramePr><xdr:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/></xdr:xfrm><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/chart"><c:chart xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" r:id="rCh${k + 1}"/></a:graphicData></a:graphic></xdr:graphicFrame><xdr:clientData/></xdr:twoCellAnchor>`; });
+      return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">${a}</xdr:wsDr>`;
+    }
+    function chartXml(sh, ch) {
+      const sq = `'${sh.name.replace(/'/g, "''")}'`;
+      const pts = (arr, str) => `<c:ptCount val="${arr.length}"/>` + arr.map((v, i) => `<c:pt idx="${i}"><c:v>${str ? esx(v) : (+v || 0)}</c:v></c:pt>`).join("");
+      const rp = (sz, b, c) => `sz="${sz}" b="${b ? 1 : 0}"><a:solidFill><a:srgbClr val="${c}"/></a:solidFill><a:latin typeface="Segoe UI"/><a:cs typeface="Segoe UI"/>`;
+      const txPr = (sz, c) => `<c:txPr><a:bodyPr/><a:lstStyle/><a:p><a:pPr><a:defRPr ${rp(sz, 0, c)}</a:defRPr></a:pPr><a:endParaRPr lang="ar-EG"/></a:p></c:txPr>`;
+      return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><c:chartSpace xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><c:roundedCorners val="0"/><c:chart><c:title><c:tx><c:rich><a:bodyPr/><a:lstStyle/><a:p><a:pPr><a:defRPr ${rp(1200, 1, "26292E")}</a:defRPr></a:pPr><a:r><a:rPr lang="ar-EG" ${rp(1200, 1, "26292E")}</a:rPr><a:t>${esx(ch.title)}</a:t></a:r></a:p></c:rich></c:tx><c:overlay val="0"/></c:title><c:autoTitleDeleted val="0"/><c:plotArea><c:layout/><c:barChart><c:barDir val="bar"/><c:grouping val="clustered"/><c:varyColors val="0"/><c:ser><c:idx val="0"/><c:order val="0"/><c:spPr><a:solidFill><a:srgbClr val="${ch.color}"/></a:solidFill></c:spPr><c:invertIfNegative val="0"/><c:dLbls><c:numFmt formatCode="${esx(ch.fmt || "0")}" sourceLinked="0"/><c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr>${txPr(900, "26292E")}<c:showLegendKey val="0"/><c:showVal val="1"/><c:showCatName val="0"/><c:showSerName val="0"/><c:showPercent val="0"/><c:showBubbleSize val="0"/></c:dLbls><c:cat><c:strRef><c:f>${sq}!${ch.catRef}</c:f><c:strCache>${pts(ch.cats, 1)}</c:strCache></c:strRef></c:cat><c:val><c:numRef><c:f>${sq}!${ch.valRef}</c:f><c:numCache><c:formatCode>General</c:formatCode>${pts(ch.vals)}</c:numCache></c:numRef></c:val></c:ser><c:gapWidth val="55"/><c:axId val="5011"/><c:axId val="5012"/></c:barChart><c:catAx><c:axId val="5011"/><c:scaling><c:orientation val="maxMin"/></c:scaling><c:delete val="0"/><c:axPos val="l"/><c:numFmt formatCode="General" sourceLinked="0"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/><c:spPr><a:ln w="6350"><a:solidFill><a:srgbClr val="D1D5DB"/></a:solidFill></a:ln></c:spPr>${txPr(900, "4B5563")}<c:crossAx val="5012"/><c:crosses val="autoZero"/><c:auto val="1"/><c:lblAlgn val="ctr"/><c:lblOffset val="100"/><c:noMultiLvlLbl val="0"/></c:catAx><c:valAx><c:axId val="5012"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:delete val="1"/><c:axPos val="b"/><c:numFmt formatCode="0" sourceLinked="0"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/><c:crossAx val="5011"/><c:crosses val="autoZero"/><c:crossBetween val="between"/></c:valAx><c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr></c:plotArea><c:plotVisOnly val="1"/><c:dispBlanksAs val="gap"/></c:chart><c:spPr><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill><a:ln w="6350"><a:solidFill><a:srgbClr val="E3E6EA"/></a:solidFill></a:ln></c:spPr></c:chartSpace>`;
+    }
+    B.blob = () => {
+      const files = [], ct = [], wbRels = []; let media = 0, chartN = 0;
+      B.sheets.forEach((sh, i) => {
+        const n = i + 1; files.push({ name: `xl/worksheets/sheet${n}.xml`, data: sheetXml(sh, i) });
+        ct.push(`<Override PartName="/xl/worksheets/sheet${n}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`);
+        wbRels.push(`<Relationship Id="rId${n}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${n}.xml"/>`);
+        if (sh.imgs.length || sh.charts.length) {
+          files.push({ name: `xl/worksheets/_rels/sheet${n}.xml.rels`, data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdDr" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing" Target="../drawings/drawing${n}.xml"/></Relationships>` });
+          files.push({ name: `xl/drawings/drawing${n}.xml`, data: drawingXml(sh) });
+          ct.push(`<Override PartName="/xl/drawings/drawing${n}.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/>`);
+          let rels = "";
+          sh.imgs.forEach((im, k) => { media++; files.push({ name: `xl/media/image${media}.jpeg`, data: im.bytes }); rels += `<Relationship Id="rIm${k + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image${media}.jpeg"/>`; });
+          sh.charts.forEach((ch, k) => { chartN++; files.push({ name: `xl/charts/chart${chartN}.xml`, data: chartXml(sh, ch) }); ct.push(`<Override PartName="/xl/charts/chart${chartN}.xml" ContentType="application/vnd.openxmlformats-officedocument.drawingml.chart+xml"/>`); rels += `<Relationship Id="rCh${k + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/chart" Target="../charts/chart${chartN}.xml"/>`; });
+          files.push({ name: `xl/drawings/_rels/drawing${n}.xml.rels`, data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${rels}</Relationships>` });
+        }
+      });
+      const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">${fmts.length ? `<numFmts count="${fmts.length}">${fmts.map((f, i) => `<numFmt numFmtId="${164 + i}" formatCode="${esx(f)}"/>`).join("")}</numFmts>` : ""}<fonts count="${fonts.length}">${fonts.join("")}</fonts><fills count="${fills.length}">${fills.join("")}</fills><borders count="${borders.length}">${borders.join("")}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${xfs.length}">${xfs.join("")}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+      const N = B.sheets.length;
+      files.unshift(
+        { name: "[Content_Types].xml", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpeg" ContentType="image/jpeg"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${ct.join("")}</Types>` },
+        { name: "_rels/.rels", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>` },
+        { name: "xl/workbook.xml", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><workbookPr/><bookViews><workbookView activeTab="0"/></bookViews><sheets>${B.sheets.map((sh, i) => `<sheet name="${esx(sh.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets></workbook>` },
+        { name: "xl/_rels/workbook.xml.rels", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${wbRels.join("")}<Relationship Id="rId${N + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>` },
+        { name: "xl/styles.xml", data: styles });
+      return XLSX.zip(files);
+    };
+    return B;
+  }
+  return { book, colL, ref };
+})();
+
+/* ---------------- data for one month ---------------- */
+function msData(ym) {
+  if (!IX.att) attIndex();
+  const today = todayISO(), days = monthDays(ym);
+  const wdays = days.filter(d => !isFri(d) && !holOf(d) && d <= today);
+  const PLAN = wdays.length * 8, inM = d => (d || "").startsWith(ym);
+  const LIVE = DB.equipment.filter(live);
+  const F = DB.breakdowns.filter(b => b.kind === "عطل" && inM(b.date) && IX.eq.get(b.eqKey) && live(IX.eq.get(b.eqKey)));
+  const rt = b => repairT(b) ?? downtime(b);
+  const pmOver = new Set(); for (const p of DB.pm) if (pmState(p).st === "متأخرة" && p.eqKey) pmOver.add(p.id);
+  function stats(keys) {
+    const K = new Set(keys), f = F.filter(b => K.has(b.eqKey)), dt = sum(f.map(downtime)), n = f.length, op = K.size * PLAN;
+    return { m: K.size, n, dt, mttr: avg(f.map(rt)), mtbf: n ? (op - dt) / n : null, av: op ? Math.max(0, 1 - dt / op) : null,
+      open: DB.breakdowns.filter(b => K.has(b.eqKey) && isOpen(b)).length, ok: K.size - new Set(f.map(b => b.eqKey)).size, pm: DB.pm.filter(p => K.has(p.eqKey) && pmOver.has(p.id)).length, closed: f.filter(b => !isOpen(b)).length, f };
+  }
+  const HS = DB.settings.hangars.filter(h => !["H07", "H08", "NA", ""].includes(h.id)), groups = [];
+  for (const h of HS) {
+    if (h.id === "H02") continue;
+    const hs = h.id === "H01" ? ["H01", "H02"] : [h.id];
+    const keys = LIVE.filter(e => hs.includes(e.hangar)).map(e => e.key); if (!keys.length) continue;
+    const short = h.id === "H01" ? "المكابس" : hgShort(h.id);
+    groups.push({ id: h.id, hs, name: h.id === "H01" ? "المكابس (جمالون 1 و 2)" : h.name, short, keys, s: stats(keys),
+      parts: h.id === "H01" ? HS.filter(x => x.id === "H01" || x.id === "H02").map(x => ({ id: x.id, name: x.id === "H01" ? "جمالون 1" : "جمالون 2", keys: LIVE.filter(e => e.hangar === x.id).map(e => e.key) })).map(p => Object.assign(p, { s: stats(p.keys) })) : null });
+  }
+  const allKeys = groups.flatMap(g => g.keys), S = stats(allKeys);
+  const per = new Map(); for (const b of F) { const p = per.get(b.eqKey) || { k: b.eqKey, n: 0, dt: 0, rts: [], last: "" }; p.n++; p.dt += downtime(b) || 0; p.rts.push(rt(b)); if (b.date > p.last) p.last = b.date; per.set(b.eqKey, p); }
+  const top = [...per.values()].sort((a, b) => b.dt - a.dt || b.n - a.n).slice(0, 10);
+  const staff = DB.staff.filter(s => s.active !== false || DB.att.some(a => a.emp === s.id && inM(a.date)));
+  const att = staff.map(s => ({ s, x: attStats(s.id, days) }));
+  const ap = sum(att.map(a => a.x.p + a.x.m)), ab = sum(att.map(a => a.x.a + a.x.l));
+  const reqs = DB.reqs.filter(r => reqOpen(r) || inM(r.date) || inM(reqDoneDate(r)));
+  const scr = DB.equipment.filter(e => !live(e));
+  return { ym, days, wdays, PLAN, F, S, groups, top, per, att, attPct: ap + ab ? ap / (ap + ab) : null, reqs, reqOpenN: DB.reqs.filter(reqOpen).length, scr, scrM: scr.filter(e => inM(e.scrapDate)), sv: DB.service.filter(s => inM(s.date)), rt, pmOver };
+}
+
+/* ---------------- Excel ---------------- */
+const MSX = { INK: "26292E", MUT: "6B7280", LINE: "E3E6EA", ZB: "F7F8FA", Y: "F2B600", YT: "FFF6D6", G1: "2F5D8A", G1T: "EEF3F9", G2: "2E7D64", G2T: "ECF5F1", RED: "B42318", REDT: "FDECEC", GRN: "1E7A3E", GRNT: "E6F4EA", AMB: "A15C00", AMBT: "FFF4DB" };
+const MSF = { h: '0.0" س";;"—"', h0: '#,##0" س";;"—"', n: '0;;"—"', p: '0.0%', d1: '0.0;;"—"' };
+async function msExcel(ym) {
+  const X = MSX, D = msData(ym), B = XB.book();
+  toast("بيجهّز ملخص الشهر Excel… (الصور بتاخد ثواني)");
+  const thin = ["thin", X.LINE], BOT = { b: thin };
+  const SUB = `${DB.settings.company || DB.settings.factoryName || ""}  ·  إدارة الصيانة  ·  ${D.wdays.length} يوم عمل × 8 ساعات (وردية واحدة) = ${D.PLAN} ساعة لكل ماكينة  ·  اتعمل ${fmtD(todayISO())}`;
+  const header = (sh, nc, title) => {
+    sh.merge(1, 1, 1, nc); sh.set(1, 1, title, { sz: 18, b: 1, c: "FFFFFF", bg: X.INK, al: "right" }); for (let c = 2; c <= nc; c++) sh.set(1, c, null, { bg: X.INK }); sh.ht(1, 40);
+    sh.merge(2, 1, 2, nc); sh.set(2, 1, SUB, { sz: 10, c: "3A3D42", bg: X.Y, al: "right" }); for (let c = 2; c <= nc; c++) sh.set(2, c, null, { bg: X.Y }); sh.ht(2, 22); sh.ht(3, 12); return 4;
+  };
+  const tiles = (sh, r, items, span = 2) => {
+    sh.ht(r, 20); sh.ht(r + 1, 36); sh.ht(r + 2, 10); let c = 1;
+    for (const [lab, val, fmt, acc, sp] of items) { const span2 = sp || span;
+      const bg = acc === "y" ? X.YT : acc === "r" ? X.REDT : "F4F5F7";
+      for (const rr of [r, r + 1]) { sh.merge(rr, c, rr, c + span2 - 1); for (let k = c; k < c + span2; k++) sh.set(rr, k, null, { bg }); }
+      sh.set(r, c, lab, { sz: 10, c: X.MUT, bg });
+      sh.set(r + 1, c, val == null ? "—" : val, { sz: 20, b: 1, c: acc === "r" ? X.RED : X.INK, bg, fmt: val == null ? undefined : fmt });
+      c += span2;
+    }
+    return r + 3;
+  };
+  const section = (sh, r, nc, text, color = X.INK) => { sh.merge(r, 1, r, nc); sh.set(r, 1, text, { sz: 13, b: 1, c: color, al: "right", bd: { b: ["medium", X.Y] } }); for (let c = 2; c <= nc; c++) sh.set(r, c, null, { bd: { b: ["medium", X.Y] } }); sh.ht(r, 28); return r + 1; };
+  const thead = (sh, r, heads, bg = X.INK) => { heads.forEach((h, i) => sh.set(r, i + 1, h, { sz: 10.5, b: 1, c: "FFFFFF", bg })); sh.ht(r, 34); return r + 1; };
+  const estH = (vals, widths, base = 16) => { let L = 1; vals.forEach((v, i) => { if (typeof v === "string" && v) L = Math.max(L, v.split("\n").reduce((a, p) => a + Math.max(1, Math.ceil(p.length * 1.05 / Math.max((widths[i] || 10) - 1.5, 4))), 0)); }); return Math.max(22, L * base + 6); };
+  const STC = { "يعمل": [X.GRN, X.GRNT], "متوقف": [X.RED, X.REDT], "تحت الصيانة": [X.AMB, X.AMBT], "يحتاج صيانة": [X.AMB, X.AMBT], "خارج الخدمة": [X.RED, X.REDT] };
+  const row = (sh, r, vals, o = {}) => {
+    vals.forEach((v, i) => {
+      const c = i + 1; if (v === undefined) return; let val = v === null ? "—" : v;
+      let st = { sz: 10.5, b: o.boldCol === c ? 1 : 0, bg: o.bg, bd: BOT, al: (o.right || []).includes(c) ? "right" : "center", fmt: (o.fmts || [])[i] };
+      if (o.status === c) { const [fg, bg] = STC[v] || [X.MUT, "F3F4F6"]; st = Object.assign(st, { b: 1, c: fg, bg }); if (!v) val = "غير محدد"; }
+      if ((o.red || []).includes(c) && typeof v === "number" && v > 0) Object.assign(st, { b: 1, c: X.RED });
+      if (!st.fmt) delete st.fmt; sh.set(r, c, val, st);
+    });
+    sh.ht(r, o.h || estH(vals, sh.widths));
+  };
+  const D2 = s => s ? `${s.slice(8, 10)}/${s.slice(5, 7)}` : "—";
+  const lastBD = k => DB.breakdowns.filter(b => b.eqKey === k && b.kind === "عطل").map(b => b.date).sort().pop() || "";
+
+  /* ---- sheet: factory ---- */
+  { const W = [32, 15, 15, 15, 16, 15, 15, 16, 15, 15], NC = 10, sh = B.sheet("المصنع", W, X.Y);
+    let r = header(sh, NC, `ملخص الشهر — ${ymLabel(ym)}`), S = D.S;
+    const allE = D.groups.flatMap(g => g.keys).map(k => IX.eq.get(k));
+    const stopped = allE.filter(e => ["متوقف", "تحت الصيانة", "يحتاج صيانة", "خارج الخدمة"].includes(e.status)).length;
+    r = tiles(sh, r, [["الماكينات الشغالة", S.m, "0"], ["أعطال الشهر", S.n, "0"], ["أعطال مفتوحة الآن", S.open, "0", S.open ? "r" : ""], ["ساعات التوقف", S.dt, MSF.h], ["MTTR", S.mttr, MSF.h, "y"]]);
+    r = tiles(sh, r, [["MTBF", S.mtbf, MSF.h0, "y"], ["الإتاحة", S.av, MSF.p, "y"], ["متوقفة / تحت الصيانة", stopped, "0"], ["طلبات احتياج مفتوحة", D.reqOpenN, "0"], ["نسبة الحضور", D.attPct, "0%"]]);
+    r = section(sh, r, NC, "مقارنة العنابر");
+    r = thead(sh, r, ["العنبر", "الماكينات", "الأعطال", "ساعات التوقف", "MTTR", "MTBF", "الإتاحة", "أعطال مفتوحة", "وقائي متأخر", "الترتيب"]);
+    const t0 = r, ord = [...D.groups].sort((a, b) => b.s.dt - a.s.dt || b.s.n - a.s.n);
+    D.groups.forEach((g, i) => { const s = g.s;
+      row(sh, r, [g.name, s.m, s.n, s.dt, s.mttr, s.mtbf, s.av, s.open, s.pm, s.n ? ord.indexOf(g) + 1 : null],
+        { bg: i % 2 ? X.ZB : "FFFFFF", h: 30, boldCol: 1, right: [1], red: [3, 8, 9], fmts: [0, "0", MSF.n, MSF.d1, MSF.h, MSF.h0, MSF.p, MSF.n, MSF.n, "0"] }); r++; });
+    ["إجمالي المصنع", S.m, S.n, S.dt, S.mttr, S.mtbf, S.av, S.open, S.pm, null].forEach((v, i) => sh.set(r, i + 1, v == null ? (i ? "—" : "") : v,
+      { sz: 11, b: 1, bg: X.YT, al: i ? "center" : "right", bd: { t: ["medium", X.INK], b: thin }, fmt: [0, "0", "0", MSF.d1, MSF.h, MSF.h0, MSF.p, "0", "0", 0][i] || undefined }));
+    sh.ht(r, 30); r += 2;
+    r = section(sh, r, NC, "الرسوم");
+    const n = D.groups.length, cats = D.groups.map(g => g.name);
+    sh.charts.push({ title: "ساعات التوقف لكل عنبر", catRef: `$A$${t0}:$A$${t0 + n - 1}`, valRef: `$D$${t0}:$D$${t0 + n - 1}`, cats, vals: D.groups.map(g => Math.round(g.s.dt * 10) / 10), color: X.Y, fmt: "0.0", c1: 1, r1: r + 1, c2: 5, r2: r + 17, off2: 60 * 9525 });
+    sh.charts.push({ title: "عدد الأعطال لكل عنبر", catRef: `$A$${t0}:$A$${t0 + n - 1}`, valRef: `$C$${t0}:$C$${t0 + n - 1}`, cats, vals: D.groups.map(g => g.s.n), color: X.INK, c1: 6, r1: r + 1, c2: 11, r2: r + 17, off1: 10 * 9525 });
+    r += 18;
+    r = section(sh, r, NC, "أكثر 10 ماكينات توقفًا في الشهر");
+    r = thead(sh, r, ["الماكينة", "الكود", "العنبر", "الأعطال", "ساعات التوقف", "MTTR", "آخر عطل", "الحالة الآن", "", ""]); sh.merge(r - 1, 8, r - 1, 10);
+    if (!D.top.length) { sh.merge(r, 1, r, NC); sh.set(r, 1, "لا توجد أعطال مسجلة في هذا الشهر", { c: X.MUT }); sh.ht(r, 28); r++; }
+    D.top.forEach((p, i) => { const e = IX.eq.get(p.k), st = DB.breakdowns.some(b => b.eqKey === p.k && isOpen(b)) ? "متوقف" : (e.status || "يعمل");
+      row(sh, r, [e.name, p.k, hgShort(e.hangar), p.n, p.dt, avg(p.rts), D2(p.last), st, undefined, undefined], { bg: i % 2 ? X.ZB : "FFFFFF", h: 28, boldCol: 1, right: [1], status: 8, fmts: [0, 0, 0, "0", MSF.h, MSF.h] });
+      sh.merge(r, 8, r, 10); r++; });
+  }
+
+  /* ---- hangar sheets ---- */
+  const MW = [17, 13, 30, 26, 15, 13, 14, 13, 13, 13], NC = 10, ROWPT = 72;
+  const MH = ["الصورة", "الكود", "الماكينة", "الماركة / الموديل", "الحالة", "أعطال الشهر", "ساعات التوقف", "MTTR", "MTBF", "آخر عطل"];
+  const machines = async (sh, r, keys, band) => {
+    for (const [i, k] of keys.entries()) {
+      const e = IX.eq.get(k), p = D.per.get(k), t = await thumbOf(k, 240).catch(() => null);
+      const bg = band ? (i % 2 ? "FFFFFF" : band) : (i % 2 ? X.ZB : "FFFFFF");
+      row(sh, r, [t ? "" : "لا توجد صورة", k, e.name, [e.brand, e.model].filter(Boolean).join(" / ") || null, e.status || "", p ? p.n : null, p ? p.dt : null, p ? avg(p.rts) : null, p ? (D.PLAN - p.dt) / p.n : null, D2(lastBD(k))],
+        { bg, h: t ? ROWPT : 30, boldCol: 2, status: 5, red: [6], fmts: [0, 0, 0, 0, 0, MSF.n, MSF.h, MSF.h, MSF.h0, 0] });
+      if (!t) sh.set(r, 1, "لا توجد صورة", { sz: 9, c: "9AA0A6", bg, bd: BOT });
+      else { const cw = sh.px(1), chh = ROWPT * 96 / 72, pad = 6, kk = Math.min((cw - 2 * pad) / t.w, (chh - 2 * pad) / t.h), w = t.w * kk, h = t.h * kk;
+        sh.imgs.push({ c: 1, r, w, h, dx: (cw - w) / 2, dy: (chh - h) / 2, bytes: dataURLBytes(t.url) }); }
+      r++;
+    }
+    return r;
+  };
+  const bdLog = (sh, r, keys) => {
+    r = section(sh, r, NC, "سجل أعطال الشهر");
+    r = thead(sh, r, ["رقم / التاريخ", "الكود", "الماكينة", "وصف العطل", "", "الإجراء", "", "الفني", "ساعات التوقف", "الحالة"]); sh.merge(r - 1, 4, r - 1, 5); sh.merge(r - 1, 6, r - 1, 7);
+    const K = new Set(keys), rows = D.F.filter(b => K.has(b.eqKey)).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+    if (!rows.length) { sh.merge(r, 1, r, NC); sh.set(r, 1, "لا توجد أعطال مسجلة في هذا الشهر ✓", { c: X.GRN, b: 1 }); sh.ht(r, 30); return r + 2; }
+    rows.forEach((b, i) => { const bg = i % 2 ? X.ZB : "FFFFFF", op = isOpen(b);
+      const vals = [`${b.id}\n${D2(b.date)}`, b.eqKey, eqName(b.eqKey), b.desc || "—", undefined, b.action || "—", undefined, [b.tech, b.tech2].filter(Boolean).join(" + ") || "—", downtime(b), b.status];
+      row(sh, r, vals, { bg, right: [4, 6], fmts: [0, 0, 0, 0, 0, 0, 0, 0, MSF.h], h: estH([vals[3], vals[5], vals[2], vals[7]], [27, 27, 30, 13], 17) });
+      sh.set(r, 10, b.status, { sz: 10.5, b: 1, c: op ? X.RED : X.GRN, bg: op ? X.REDT : X.GRNT, bd: BOT });
+      sh.merge(r, 4, r, 5); sh.merge(r, 6, r, 7); r++; });
+    return r + 1;
+  };
+  const svLog = (sh, r, keys) => {
+    const K = new Set(keys), sv = D.sv.filter(s => K.has(s.eqKey)), pm = DB.pm.filter(p => K.has(p.eqKey) && D.pmOver.has(p.id));
+    r = section(sh, r, NC, "التزييت والصيانة الدورية في الشهر");
+    r = thead(sh, r, ["التاريخ", "الكود", "الماكينة", "الشغل", "", "الخامات / الأصناف", "", "الفني", "", "ملاحظات"]); sh.merge(r - 1, 4, r - 1, 5); sh.merge(r - 1, 6, r - 1, 7); sh.merge(r - 1, 8, r - 1, 9);
+    if (!sv.length) { sh.merge(r, 1, r, NC); sh.set(r, 1, "لا يوجد تزييت أو صيانة دورية مسجلة في هذا الشهر", { c: X.MUT }); sh.ht(r, 28); r++; }
+    sv.forEach((s, i) => { row(sh, r, [D2(s.date), s.eqKey, eqName(s.eqKey), s.work || "—", undefined, s.item || s.material || "—", undefined, s.tech || "—", undefined, s.notes || ""], { bg: i % 2 ? X.ZB : "FFFFFF", right: [4, 6, 10] }); sh.merge(r, 4, r, 5); sh.merge(r, 6, r, 7); sh.merge(r, 8, r, 9); r++; });
+    if (pm.length) {
+      r = section(sh, r + 1, NC, `صيانة وقائية متأخرة — ${pm.length}`, X.RED);
+      r = thead(sh, r, ["الكود", "الماكينة", "", "المهمة", "", "", "كل (يوم)", "آخر تنفيذ", "كان مستحق", "متأخرة"]); sh.merge(r - 1, 2, r - 1, 3); sh.merge(r - 1, 4, r - 1, 6);
+      pm.forEach((p, i) => { const st = pmState(p); row(sh, r, [p.eqKey, eqName(p.eqKey), undefined, p.task || "—", undefined, undefined, +p.freqDays || null, D2(p.lastDone), D2(st.next), `${-st.days} يوم`], { bg: i % 2 ? X.ZB : "FFFFFF", right: [4], red: [] });
+        sh.set(r, 10, `${-st.days} يوم`, { b: 1, c: X.RED, bg: X.REDT, bd: BOT }); sh.merge(r, 2, r, 3); sh.merge(r, 4, r, 6); r++; });
+    }
+    return r + 1;
+  };
+  for (const g of D.groups) {
+    const sh = B.sheet(g.short, MW, g.parts ? X.G1 : X.INK), S = g.s;
+    let r = header(sh, NC, `${g.name}  ·  ${ymLabel(ym)}`);
+    r = tiles(sh, r, [["MTTR", S.mttr, MSF.h, "y"], ["MTBF", S.mtbf, MSF.h0, "y"], ["الإتاحة", S.av, MSF.p, "y"], ["أعطال الشهر", S.n, "0"], ["ساعات التوقف", S.dt, MSF.h]]);
+    r = tiles(sh, r, [["الماكينات", S.m, "0"], ["أعطال مفتوحة الآن", S.open, "0", S.open ? "r" : ""], ["وقائي متأخر", S.pm, "0", S.pm ? "r" : ""], ["تزييت / صيانة دورية", D.sv.filter(s => g.keys.includes(s.eqKey)).length, "0"], ["أعطال اتقفلت", S.closed, "0"]]);
+    if (g.parts) {
+      r = section(sh, r, NC, "جمالون 1 مقابل جمالون 2");
+      r = thead(sh, r, ["الجمالون", "", "الماكينات", "الأعطال", "ساعات التوقف", "MTTR", "MTBF", "الإتاحة", "أعطال مفتوحة", ""]); sh.merge(r - 1, 1, r - 1, 2); sh.merge(r - 1, 9, r - 1, 10);
+      g.parts.forEach((p, i) => { const s = p.s, [col, tint] = i ? [X.G2, X.G2T] : [X.G1, X.G1T];
+        row(sh, r, [p.name, undefined, s.m, s.n, s.dt, s.mttr, s.mtbf, s.av, s.open, undefined], { bg: tint, h: 30, red: [9], fmts: [0, 0, "0", MSF.n, MSF.h, MSF.h, MSF.h0, MSF.p, MSF.n] });
+        sh.set(r, 1, p.name, { sz: 11, b: 1, c: "FFFFFF", bg: col }); sh.merge(r, 1, r, 2); sh.merge(r, 9, r, 10); r++; });
+      r++;
+      for (const [i, p] of g.parts.entries()) { const [col, tint] = i ? [X.G2, X.G2T] : [X.G1, X.G1T];
+        r = section(sh, r, NC, `ماكينات ${p.name}  —  ${p.keys.length} ماكينة`, col); r = thead(sh, r, MH, col); r = (await machines(sh, r, p.keys, tint)) + 1; }
+    } else { r = section(sh, r, NC, `الماكينات  —  ${g.keys.length} ماكينة`); r = thead(sh, r, MH); r = (await machines(sh, r, g.keys)) + 1; }
+    r = bdLog(sh, r, g.keys); r = svLog(sh, r, g.keys);
+  }
+
+  /* ---- needs requests ---- */
+  { const W = [12, 12, 38, 18, 11, 13, 18, 11, 22], NC = 9, sh = B.sheet("طلبات الاحتياج", W, X.AMB);
+    let r = header(sh, NC, `طلبات الاحتياج — ${ymLabel(ym)}`);
+    const all = DB.reqs, open = all.filter(reqOpen), late = all.filter(reqLate), part = all.filter(r => reqState(r) === "استلام جزئي");
+    const done = all.filter(x => reqState(x) === "تم الاستلام" && reqDoneDate(x).startsWith(ym)), newM = all.filter(x => (x.date || "").startsWith(ym));
+    r = tiles(sh, r, [["طلبات اتعملت في الشهر", newM.length, "0"], ["مفتوحة الآن", open.length, "0", "y"], ["متأخرة عن تاريخ الاحتياج", late.length, "0", late.length ? "r" : ""], ["استلام جزئي", part.length, "0"]], 2);
+    sh.merge(r - 3, 9, r - 2, 9); sh.set(r - 3, 9, `اتسلمت في الشهر: ${done.length}`, { sz: 12, b: 1, c: X.GRN, bg: X.GRNT });
+    r = section(sh, r, NC, "الطلبات المفتوحة + طلبات الشهر");
+    r = thead(sh, r, ["رقم الطلب", "التاريخ", "الأصناف", "القسم / المعدة", "الأولوية", "مطلوب قبل", "الحالة", "الاستلام", "ملاحظات"]);
+    const rows = D.reqs.slice().sort((a, b) => (Number(reqOpen(b)) - Number(reqOpen(a))) || (b.date || "").localeCompare(a.date || ""));
+    if (!rows.length) { sh.merge(r, 1, r, NC); sh.set(r, 1, "لا توجد طلبات", { c: X.MUT }); sh.ht(r, 28); r++; }
+    rows.forEach((q, i) => { const its = (q.items || []).filter(x => x.name), st = reqState(q), lt = reqLate(q);
+      const items = its.map(x => `${x.name}${x.qty ? ` — ${x.qty} ${x.unit || ""}` : ""}`).join("\n") || "—";
+      row(sh, r, [String(q.no || "—"), D2(q.date), items, [q.dept, q.eqKey].filter(Boolean).join("\n") || "—", q.priority || "—", D2(q.needBy), st + (lt ? " · متأخر" : ""), its.length ? `${its.filter(itemDone).length}/${its.length}` : "—", q.notes || ""],
+        { bg: i % 2 ? X.ZB : "FFFFFF", right: [3, 9], boldCol: 1 });
+      const [fg, bg] = st === "تم الاستلام" ? [X.GRN, X.GRNT] : ["مرفوض", "ملغي"].includes(st) ? [X.MUT, "F3F4F6"] : lt ? [X.RED, X.REDT] : [X.AMB, X.AMBT];
+      sh.set(r, 7, st + (lt ? " · متأخر" : ""), { sz: 10.5, b: 1, c: fg, bg, bd: BOT });
+      if (q.priority === "عاجل") sh.set(r, 5, "عاجل", { sz: 10.5, b: 1, c: X.RED, bg: i % 2 ? X.ZB : "FFFFFF", bd: BOT });
+      r++; });
+  }
+
+  /* ---- scrapped ---- */
+  { const W = [13, 30, 18, 22, 14, 40], NC = 6, sh = B.sheet("المكهنات", W, "6B7280");
+    let r = header(sh, NC, `المعدات المكهنة — ${ymLabel(ym)}`);
+    r = tiles(sh, r, [["إجمالي المكهنات", D.scr.length, "0", "y"], ["اتكهنت في الشهر", D.scrM.length, "0", D.scrM.length ? "r" : ""], ["عدد الفئات", new Set(D.scr.map(e => e.category || "—")).size, "0"]], 2);
+    r = section(sh, r, NC, "كل المعدات المكهنة (اللي اتكهنت الشهر ده باللون الأصفر)");
+    r = thead(sh, r, ["الكود", "المعدة", "الفئة", "المكان", "تاريخ التكهين", "سبب التكهين"]);
+    const rows = D.scr.slice().sort((a, b) => (b.scrapDate || "").localeCompare(a.scrapDate || "") || a.key.localeCompare(b.key));
+    rows.forEach((e, i) => { const m = (e.scrapDate || "").startsWith(ym);
+      row(sh, r, [e.key, e.name, e.category || "—", e.location || hgShort(e.hangar), e.scrapDate ? fmtD(e.scrapDate) : "—", e.scrapReason || "—"], { bg: m ? X.YT : (i % 2 ? X.ZB : "FFFFFF"), boldCol: 1, right: [2, 6] }); r++; });
+  }
+
+  /* ---- attendance ---- */
+  if (D.att.length) {
+    const days = D.days, ND = days.length, NC = 2 + ND + 7, W = [22, 16, ...days.map(() => 3.6), 7, 7, 8, 7, 7, 7, 7], sh = B.sheet("الحضور والغياب", W, X.GRN);
+    let r = header(sh, NC, `الحضور والغياب — ${ymLabel(ym)}`);
+    const sites = attSites();
+    const totP = sum(D.att.map(a => a.x.p)), totA = sum(D.att.map(a => a.x.a)), totL = sum(D.att.map(a => a.x.l)), totM = sum(D.att.map(a => a.x.m));
+    r = tiles(sh, r, [["نسبة الحضور", D.attPct, "0%", "y", 2], ["أيام حضور", totP, "0", "", 7], ["مأموريات", totM, "0", "", 7], ["غياب", totA, "0", totA ? "r" : "", 7], ["أجازات", totL, "0", "", 7]], 2);
+    const AC = { "ح": [X.GRN, X.GRNT], "م": ["1D4ED8", "E8F0FE"], "غ": [X.RED, X.REDT], "إ": [X.AMB, X.AMBT], "ع": ["6D28D9", "F1EAFE"], "ر": ["9AA0A6", "F3F4F6"] };
+    r = section(sh, r, NC, `الكشف الشهري  —  ح حاضر · م مأمورية · غ غائب · إ أجازة · ع عطلة رسمية · ر جمعة · الأخضر الغامق = ${sites[1] || "الموقع التاني"}`);
+    const hd = ["الاسم", "الوظيفة", ...days.map(d => `${AR_DAYS_S[dOf(d).getDay()]}\n${+d.slice(8)}`), "حضور", sites[1] || "موقع 2", "مأمورية", "غياب", "أجازة", "تأخير", "سهر"];
+    r = thead(sh, r, hd); sh.ht(r - 1, 38);
+    D.att.forEach(({ s, x }, i) => { const bg = i % 2 ? X.ZB : "FFFFFF";
+      sh.set(r, 1, s.name, { sz: 10.5, b: 1, bg, bd: BOT, al: "right" }); sh.set(r, 2, s.title || "", { sz: 9.5, c: X.MUT, bg, bd: BOT });
+      days.forEach((d, j) => { const cell = attCell(attGet(s.id, d), d), [fg, cbg] = AC[cell.t] || [X.MUT, bg];
+        const s2 = cell.t === "ح" && /a-site2/.test(cell.c);
+        sh.set(r, 3 + j, cell.t || "", { sz: 10, b: 1, c: s2 ? "FFFFFF" : fg, bg: s2 ? X.GRN : (cell.t ? cbg : bg), bd: { b: thin, l: thin } }); });
+      [x.p1, x.p2, x.m, x.a, x.l, x.late, x.ot].forEach((v, k) => sh.set(r, 3 + ND + k, v || "—", { sz: 10.5, b: k === 3 && v ? 1 : 0, c: k === 3 && v ? X.RED : X.INK, bg, bd: BOT }));
+      sh.ht(r, 26); r++; });
+  }
+
+  const blob = B.blob(), nm = `ملخص الشهر ${ymLabel(ym)}.xlsx`;
+  download(blob, nm); toast("اتنزل ملخص الشهر Excel");
+}
+
+/* ---------------- PDF (presentation) ---------------- */
+const MS_COL = ["#F2B600", "#26292E", "#2F5D8A", "#2E7D64", "#B45309", "#7C3AED", "#0E7490", "#BE185D", "#6B7280", "#65A30D", "#9A3412"];
+const msN = (v, d = 1) => v == null || isNaN(v) ? "—" : (Math.round(v * 10 ** d) / 10 ** d).toLocaleString("en-US");
+function msRing(p, big, small, color = "#F2B600", size = 120) {
+  const r = 46, C = 2 * Math.PI * r, q = Math.max(0, Math.min(1, p || 0));
+  return `<svg class="ms-ring" viewBox="0 0 120 120" width="${size}" height="${size}"><circle cx="60" cy="60" r="${r}" fill="none" stroke="#ECEDEF" stroke-width="13"/>
+   ${q > 0 ? `<circle cx="60" cy="60" r="${r}" fill="none" stroke="${color}" stroke-width="13" stroke-linecap="${q < 1 ? "round" : "butt"}" stroke-dasharray="${(C * q).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 60 60)"/>` : ""}
+   <text x="60" y="62" text-anchor="middle" class="rb" direction="ltr">${big}</text><text x="60" y="80" text-anchor="middle" class="rs">${small || ""}</text></svg>`;
+}
+function msGauge(h, max = 24) {
+  const R = 48, cx = 60, cy = 62, pt = t => [cx - R * Math.cos(Math.PI * t), cy - R * Math.sin(Math.PI * t)];
+  const arc = (a, b, col) => { const [x1, y1] = pt(a), [x2, y2] = pt(b); return `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} A${R} ${R} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${col}" stroke-width="13"/>`; };
+  const v = h == null ? 0 : Math.min(h, max) / max, [nx, ny] = [cx - 38 * Math.cos(Math.PI * v), cy - 38 * Math.sin(Math.PI * v)];
+  return `<svg class="ms-ring" viewBox="0 0 120 92" width="132" height="101">${arc(0, 4 / max, "#2E9D5B")}${arc(4 / max, 12 / max, "#F2B600")}${arc(12 / max, 1, "#D64545")}
+   ${h == null ? "" : `<line x1="${cx}" y1="${cy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="#26292E" stroke-width="3.5" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="5" fill="#26292E"/>`}
+   <text x="${cx}" y="86" text-anchor="middle" class="rb" direction="ltr">${h == null ? "—" : msN(h) + " h"}</text><text x="10" y="76" class="rx">0</text><text x="104" y="76" class="rx">${max}+</text></svg>`;
+}
+function msPie(parts, center, sub) {
+  const r = 46, C = 2 * Math.PI * r, tot = sum(parts.map(p => p.v)); let acc = 0;
+  const segs = tot ? parts.filter(p => p.v > 0).map(p => { const l = C * p.v / tot, s = `<circle cx="60" cy="60" r="${r}" fill="none" stroke="${p.c}" stroke-width="18" stroke-dasharray="${Math.max(0, l - 1.5).toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-acc).toFixed(1)}" transform="rotate(-90 60 60)"/>`; acc += l; return s; }).join("") : "";
+  return `<svg class="ms-ring" viewBox="0 0 120 120" width="150" height="150"><circle cx="60" cy="60" r="${r}" fill="none" stroke="#ECEDEF" stroke-width="18"/>${segs}<text x="60" y="62" text-anchor="middle" class="rb" direction="ltr">${center}</text><text x="60" y="79" text-anchor="middle" class="rs">${sub || ""}</text></svg>`;
+}
+const msLeg = parts => `<div class="ms-leg">${parts.map(p => `<span><i style="background:${p.c}"></i>${esc(p.l)}<b>${p.t != null ? p.t : msN(p.v)}</b></span>`).join("")}</div>`;
+const msBars = (rows, fmt = v => msN(v), col = "#26292E") => { const mx = Math.max(1, ...rows.map(r => r.v || 0)); return `<div class="ms-bars">${rows.map(r => `<div class="br"><span class="bl">${esc(r.l)}</span><span class="bt"><i style="width:${(100 * (r.v || 0) / mx).toFixed(1)}%;background:${r.c || col}"></i></span><b>${r.v ? fmt(r.v) : "—"}</b></div>`).join("")}</div>`; };
+function msKpiRow(S, plan, extra) {
+  return `<div class="ms-kr">
+   <div class="ms-k">${msRing(S.av, S.av == null ? "—" : msN(S.av * 100) + "%", "", S.av != null && S.av < .95 ? "#D64545" : "#2E9D5B")}<b>الإتاحة</b><span>نسبة وقت التشغيل من ساعات الوردية</span></div>
+   <div class="ms-k">${msGauge(S.mttr)}<b>MTTR</b><span>متوسط وقت الإصلاح · أخضر أقل من 4 س</span></div>
+   <div class="ms-k">${msRing(S.m ? S.ok / S.m : 0, S.mtbf == null ? "—" : msN(S.mtbf, 0) + " h", S.m ? `${S.ok}/${S.m} سليمة` : "", "#F2B600")}<b>MTBF</b><span>متوسط التشغيل بين عطلين · الدائرة = الماكينات اللي ماعطلتش</span></div>
+   <div class="ms-k">${msRing(S.n ? S.closed / S.n : 0, `${S.closed}/${S.n}`, "اتقفلت", "#26292E")}<b>الأعطال</b><span>${S.n ? `${S.n - S.closed} لسه مفتوح من أعطال الشهر` : "مفيش أعطال الشهر ده"}</span></div>${extra || ""}</div>`;
+}
+async function msPdf(ym) {
+  const D = msData(ym), S = D.S, G = D.groups; toast("بيجهّز ملخص الشهر PDF…");
+  const chips = [["الماكينات", S.m], ["أعطال الشهر", S.n], ["ساعات التوقف", msN(S.dt)], ["مفتوح الآن", S.open, S.open ? "bad" : ""], ["وقائي متأخر", S.pm, S.pm ? "bad" : ""], ["طلبات مفتوحة", D.reqOpenN], ["الحضور", D.attPct == null ? "—" : msN(D.attPct * 100, 0) + "%"]];
+  const gCol = new Map(G.map((g, i) => [g.id, MS_COL[i % MS_COL.length]]));
+  const dtParts = G.map(g => ({ l: g.short, v: g.s.dt, c: gCol.get(g.id) })).filter(p => p.v > 0);
+  let h = `<div class="ms-pdf"><div class="ms-hello"><div><b>ملخص شهر ${ymLabel(ym)}</b><span>${D.wdays.length} يوم عمل × 8 ساعات = ${D.PLAN} ساعة لكل ماكينة · بيانات البرنامج لحد ${fmtD(todayISO())}</span></div></div>
+   ${msKpiRow(S, D.PLAN)}
+   <div class="ms-chips">${chips.map(([l, v, c]) => `<div class="${c || ""}"><b>${v}</b><span>${l}</span></div>`).join("")}</div>
+   <div class="ms-two"><div class="ms-box"><h4>توزيع ساعات التوقف على العنابر</h4><div class="ms-pie">${msPie(dtParts.length ? dtParts : [{ v: 1, c: "#ECEDEF" }], msN(S.dt, 0) + " h", "توقف")}${msLeg(dtParts.length ? dtParts.map(p => Object.assign({}, p, { t: msN(100 * p.v / S.dt, 0) + "%" })) : [{ l: "مفيش توقف", c: "#2E9D5B", t: "✓" }])}</div></div>
+    <div class="ms-box"><h4>عدد الأعطال لكل عنبر</h4>${msBars(G.map(g => ({ l: g.short, v: g.s.n, c: gCol.get(g.id) })), v => msN(v, 0))}</div></div>
+   <div class="ms-box"><h4>العنابر في سطر</h4><table class="ms-t"><thead><tr><th>العنبر</th><th>ماكينات</th><th>أعطال</th><th>توقف</th><th>MTTR</th><th>MTBF</th><th style="width:26%">الإتاحة</th><th>مفتوح</th></tr></thead><tbody>
+    ${G.map(g => { const s = g.s; return `<tr><td class="nm"><i style="background:${gCol.get(g.id)}"></i>${esc(g.short)}</td><td>${s.m}</td><td class="${s.n ? "bad" : ""}">${s.n || "—"}</td><td>${s.dt ? msN(s.dt) : "—"}</td><td>${s.mttr == null ? "—" : msN(s.mttr)}</td><td>${s.mtbf == null ? "—" : msN(s.mtbf, 0)}</td>
+     <td><div class="ms-av"><span><i style="width:${(100 * (s.av ?? 1)).toFixed(1)}%;background:${(s.av ?? 1) < .95 ? "#D64545" : (s.av ?? 1) < .99 ? "#F2B600" : "#2E9D5B"}"></i></span><b>${s.av == null ? "—" : msN(s.av * 100) + "%"}</b></div></td><td class="${s.open ? "bad" : ""}">${s.open || "—"}</td></tr>`; }).join("")}</tbody></table></div>
+   ${D.top.length ? `<div class="ms-box"><h4>أكثر الماكينات توقفًا</h4>${msBars(D.top.map(p => ({ l: `${p.k} · ${eqName(p.k)}`, v: p.dt, c: gCol.get((G.find(g => g.keys.includes(p.k)) || {}).id) })), v => msN(v) + " س")}</div>` : ""}`;
+  // hangars with failures
+  const quiet = [];
+  for (const g of G) {
+    const s = g.s; if (!s.n && !s.open) { quiet.push(g); continue; }
+    const rows = D.F.filter(b => g.keys.includes(b.eqKey)).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+    const openOld = DB.breakdowns.filter(b => g.keys.includes(b.eqKey) && isOpen(b) && !(b.date || "").startsWith(ym));
+    let cards = "";
+    for (const b of rows.concat(openOld)) { const t = await thumbOf(b.eqKey, 200).catch(() => null), op = isOpen(b);
+      cards += `<div class="ms-bd ${op ? "op" : ""}">${t ? `<img src="${t.url}" alt="">` : `<div class="np">لا توجد صورة</div>`}<div class="tx"><div class="t1"><b>${esc(b.eqKey)}</b> ${esc(eqName(b.eqKey))}<span class="st">${esc(b.status)}</span></div>
+        <div class="t2">${esc(b.desc || "—")}</div>${b.action ? `<div class="t3">✔ ${esc(b.action)}</div>` : ""}<div class="t4">${fmtD(b.date)}${(b.date || "").startsWith(ym) ? "" : " · من شهر سابق"} · توقف ${downtime(b) == null ? "—" : msN(downtime(b)) + " س"}${b.tech ? " · " + esc(b.tech) : ""}</div></div></div>`; }
+    const parts = g.parts ? `<div class="ms-two sm">${g.parts.map((p, i) => `<div class="ms-box tint${i}"><h4>${esc(p.name)}</h4><div class="ms-mini"><span><b>${p.s.n}</b>أعطال</span><span><b>${msN(p.s.dt)}</b>ساعة توقف</span><span><b>${p.s.mttr == null ? "—" : msN(p.s.mttr)}</b>MTTR</span><span><b>${p.s.av == null ? "—" : msN(p.s.av * 100) + "%"}</b>الإتاحة</span></div></div>`).join("")}</div>` : "";
+    h += `<div class="ms-page"><div class="ms-hh" style="--c:${gCol.get(g.id)}"><b>${esc(g.name)}</b><span>${s.m} ماكينة · ${s.n} عطل · ${msN(s.dt)} ساعة توقف</span></div>${msKpiRow(s, D.PLAN)}${parts}<h4 class="ms-h4">أعطال الشهر${openOld.length ? " + المفتوح من شهور سابقة" : ""}</h4><div class="ms-bds">${cards}</div></div>`;
+  }
+  if (quiet.length) h += `<div class="ms-box ms-quiet"><h4>عنابر من غير أعطال الشهر ده ✓</h4><div class="ms-qs">${quiet.map(g => `<div><b>${esc(g.short)}</b><span>${g.s.m} ماكينة · الإتاحة 100%${g.s.pm ? ` · ${g.s.pm} وقائي متأخر` : ""}</span></div>`).join("")}</div></div>`;
+  // requests + scrapped + attendance
+  const RS = {}; for (const r of DB.reqs.filter(reqOpen)) { const st = reqLate(r) ? "متأخر" : reqState(r); RS[st] = (RS[st] || 0) + 1; }
+  const rsParts = Object.entries(RS).map(([l, v], i) => ({ l, v, c: l === "متأخر" ? "#D64545" : ["#F2B600", "#26292E", "#2F5D8A", "#2E7D64", "#7C3AED", "#6B7280"][i % 6] }));
+  const doneM = DB.reqs.filter(x => reqState(x) === "تم الاستلام" && reqDoneDate(x).startsWith(ym)).length;
+  const openList = DB.reqs.filter(reqOpen).sort((a, b) => (a.needBy || "9").localeCompare(b.needBy || "9")).slice(0, 12);
+  h += `<div class="ms-page"><div class="ms-hh" style="--c:#B45309"><b>طلبات الاحتياج</b><span>${D.reqOpenN} مفتوح · ${doneM} اتسلم في الشهر</span></div>
+   <div class="ms-two"><div class="ms-box"><h4>الطلبات المفتوحة حسب الحالة</h4><div class="ms-pie">${msPie(rsParts.length ? rsParts : [{ v: 1, c: "#ECEDEF" }], String(D.reqOpenN), "مفتوح")}${msLeg(rsParts.length ? rsParts.map(p => Object.assign({}, p, { t: p.v })) : [{ l: "مفيش طلبات مفتوحة", c: "#2E9D5B", t: "✓" }])}</div></div>
+   <div class="ms-box"><h4>أقرب الطلبات المطلوبة</h4>${openList.length ? `<table class="ms-t sm"><thead><tr><th>رقم</th><th>الصنف</th><th>مطلوب قبل</th><th>الحالة</th></tr></thead><tbody>${openList.map(r => `<tr><td>${esc(r.no || "")}</td><td class="nm">${esc(reqTitle(r))}</td><td class="${reqLate(r) ? "bad" : ""}">${fmtD(r.needBy) || "—"}</td><td>${esc(reqState(r))}</td></tr>`).join("")}</tbody></table>` : `<p class="ms-ok">مفيش طلبات مفتوحة ✓</p>`}</div></div>`;
+  const sc = {}; for (const e of D.scr) sc[e.category || "—"] = (sc[e.category || "—"] || 0) + 1;
+  const scParts = Object.entries(sc).sort((a, b) => b[1] - a[1]).map(([l, v], i) => ({ l, v, c: MS_COL[(i + 1) % MS_COL.length] }));
+  h += `<div class="ms-two"><div class="ms-box"><h4>المعدات المكهنة</h4><div class="ms-pie">${msPie(scParts.length ? scParts : [{ v: 1, c: "#ECEDEF" }], String(D.scr.length), "مكهنة")}${msLeg(scParts.slice(0, 7).map(p => Object.assign({}, p, { t: p.v })))}</div>
+     <p class="ms-note">${D.scrM.length ? `اتكهن الشهر ده: ${D.scrM.map(e => `<b>${esc(e.key)}</b> ${esc(e.name)}`).join(" · ")}` : "مفيش معدات اتكهنت الشهر ده."}</p></div>`;
+  const AT = D.att; const tp = sum(AT.map(a => a.x.p)), tm = sum(AT.map(a => a.x.m)), ta = sum(AT.map(a => a.x.a)), tl = sum(AT.map(a => a.x.l));
+  h += `<div class="ms-box"><h4>الحضور والغياب</h4>${AT.length ? `<div class="ms-pie">${msRing(D.attPct, D.attPct == null ? "—" : msN(D.attPct * 100, 0) + "%", "حضور", "#2E7D64", 130)}${msLeg([{ l: "حضور", v: tp, c: "#2E7D64", t: tp }, { l: "مأمورية", v: tm, c: "#2F5D8A", t: tm }, { l: "غياب", v: ta, c: "#D64545", t: ta }, { l: "أجازة", v: tl, c: "#F2B600", t: tl }])}</div>
+     <div class="ms-att">${AT.map(({ s, x }) => { const T = Math.max(1, x.p + x.m + x.a + x.l); return `<div class="ar"><span class="an">${esc(s.name)}</span><span class="as">${[[x.p, "#2E7D64"], [x.m, "#2F5D8A"], [x.a, "#D64545"], [x.l, "#F2B600"]].map(([v, c]) => v ? `<i style="width:${(100 * v / T).toFixed(1)}%;background:${c}" title="${v}"></i>` : "").join("")}</span><b>${x.a ? `<em>${x.a} غ</em>` : ""}${x.l ? ` ${x.l} إ` : ""}</b></div>`; }).join("")}</div>` : `<p class="ms-note">لسه مفيش أفراد مسجلين في الحضور.</p>`}</div></div></div></div>`;
+  printReport({ title: `ملخص الشهر – ${ymLabel(ym)}`, code: "MS", scope: "كل المصنع", sub: `${D.wdays.length} يوم عمل · وردية واحدة`, nums: [[S.n, "عطل"], [msN(S.dt), "ساعة توقف"], [S.av == null ? "—" : msN(S.av * 100) + "%", "إتاحة"]], pre: h, secs: [], land: false, _fmt: "pdf" });
+}
+
+/* ---------------- dashboard card ---------------- */
+function msCard() {
+  if (location.hash.slice(1).split("/")[0] !== "dash" || $("#msCard") || myRole() === "viewer") return;
+  const v = $("#view"), kp = v && $(".kpis", v); if (!kp) return;
+  const cur = todayISO().slice(0, 7);
+  const el = document.createElement("div"); el.id = "msCard"; el.className = "ms-card noprint";
+  el.innerHTML = `<div class="ms-ic">${ICONS.report || "▦"}</div><div class="ms-t1"><b>ملخص الشهر</b><span>ملف اجتماع الصيانة الشهري — بيتعمل من بيانات البرنامج لحظة التنزيل</span></div>
+   <div class="ms-ctl"><input type="month" id="msM" value="${UI.msM || cur}" max="${cur}"><button class="btn fx-xl" id="msXl">Excel</button><button class="btn fx-pdf" id="msPdf">PDF</button></div>`;
+  kp.before(el);
+  const m = () => { UI.msM = $("#msM").value || cur; return UI.msM; };
+  $("#msXl").onclick = () => msExcel(m()).catch(e => { console.error(e); toast("حصلت مشكلة في تجهيز الملف", true); });
+  $("#msPdf").onclick = () => msPdf(m()).catch(e => { console.error(e); toast("حصلت مشكلة في تجهيز الملف", true); });
+}
+function v52Init() {
+  new MutationObserver(() => { try { msCard(); } catch (e) { console.error(e); } }).observe(document.body, { childList: true, subtree: true }); msCard();
 }
 </script>
 <script>"use strict";
@@ -2922,7 +3392,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const SEED = JSON.parse(document.getElementById("seed").textContent);
-const APPVER = "5.0";
+const APPVER = "5.2";
 let DB = null, IX = {}, fileHandle = null, saveTimer = null, lastSaved = null, fileOK = false;
 const UI = { hangar: sessionStorage.getItem("hangar") || "", period: "month", sort: {}, tab: {}, q: {} };
 
