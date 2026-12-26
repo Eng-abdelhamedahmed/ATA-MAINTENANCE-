@@ -805,6 +805,19 @@ body.reg-mode #reg .ec{font-size:10.5pt;line-height:1.45;color:#26292E}
 .ec td.t{text-align:right}
 .ec .empty{color:#9AA0A6;text-align:center;font-size:10pt;padding:2mm;border:1px dashed #CBD0D6;border-radius:2mm;margin-bottom:4mm}
 .ec .ft{display:flex;justify-content:space-between;font-size:9pt;color:#6B7280;margin-top:3mm;border-top:0.6px solid #E3E6EA;padding-top:1mm}
+
+.ec .lns{margin-top:1mm}.ec .lns i{display:block;height:8.5mm;border-bottom:0.8px solid #9AA0A6}
+.ec-flt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}.ec-flt select,.ec-flt input{flex:1;min-width:140px}
+.ec-cb{display:inline-flex;align-items:center;gap:5px;font-weight:600;font-size:13px}
+.ec-bar{display:flex;gap:6px;align-items:center;margin-bottom:6px}.ec-bar span{margin-inline-start:auto;font-weight:700}
+.ec-list{max-height:42vh;overflow:auto;border:1px solid var(--line,#D9DCE1);border-radius:10px;background:#fff}
+.ec-hg{position:sticky;top:0;background:#26292E;color:#F2B600;font-weight:800;font-size:12.5px;padding:5px 10px;z-index:1}
+.ec-it{display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid #EEF0F2;cursor:pointer;font-size:13.5px}
+.ec-it input{width:18px;height:18px;accent-color:#26292E;flex:none}.ec-it b{direction:ltr;min-width:64px}.ec-it span{flex:1;color:#374151}.ec-it i{font-style:normal;font-size:11px;background:#FDECEC;color:#B42318;border-radius:10px;padding:1px 7px}
+.ec-it:has(input:checked){background:#FFF8DC}
+body.reg-mode .ec-many .ec{break-after:page;page-break-after:always}body.reg-mode .ec-many .ec:last-child{break-after:auto;page-break-after:auto}
+.ec-cb input{width:18px!important;height:18px!important;min-height:0!important;flex:none;margin:0;accent-color:#26292E}
+.ec-it{min-height:0;margin:0}
 </style></head>
 <body>
 <div id="app">
@@ -925,7 +938,7 @@ const XLSX = (() => {
     files.push({ name: "_rels/.rels", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>` });
     files.push({ name: "xl/workbook.xml", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${safe.map((n, i) => `<sheet name="${X(n)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets></workbook>` });
     files.push({ name: "xl/_rels/workbook.xml.rels", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((s, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>` });
-    files.push({ name: "xl/styles.xml", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Arial"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Arial"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1F3864"/><bgColor rgb="FF1F3864"/></patternFill></fill></fills><borders count="2"><border/><border><left style="thin"><color rgb="FFBFBFBF"/></left><right style="thin"><color rgb="FFBFBFBF"/></right><top style="thin"><color rgb="FFBFBFBF"/></top><bottom style="thin"><color rgb="FFBFBFBF"/></bottom></border></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="3"><xf/><xf fontId="1" fillId="2" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf borderId="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="top" wrapText="1"/></xf></cellXfs></styleSheet>` });
+    files.push({ name: "xl/styles.xml", data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Arial"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Arial"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1F3864"/><bgColor rgb="FF1F3864"/></patternFill></fill></fills><borders count="2"><border/><border><left style="thin"><color rgb="FFBFBFBF"/></left><right style="thin"><color rgb="FFBFBFBF"/></right><top style="thin"><color rgb="FFBFBFBF"/></top><bottom style="thin"><color rgb="FFBFBFBF"/></bottom></border></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="3"><xf/><xf fontId="1" fillId="2" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf borderId="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf></cellXfs></styleSheet>` });
     sheets.forEach((s, i) => {
       const cols = s.columns.map((c, j) => `<col min="${j + 1}" max="${j + 1}" width="${c.w || 16}" customWidth="1"/>`).join("");
       let rows = `<row r="1" ht="32" customHeight="1">${s.columns.map((c, j) => `<c r="${colName(j)}1" s="1" t="inlineStr"><is><t>${X(c.h)}</t></is></c>`).join("")}</row>`;
@@ -3064,7 +3077,7 @@ const XB = (() => {
       const side = (n, v) => v ? `<${n} style="${v[0]}"><color rgb="FF${v[1]}"/></${n}>` : `<${n}/>`;
       const bd = s.bd ? idx(borders, `<border>${side("left", s.bd.l)}${side("right", s.bd.r)}${side("top", s.bd.t)}${side("bottom", s.bd.b)}<diagonal/></border>`) : 0;
       let nf = 0; if (s.fmt) nf = 164 + idx(fmts, s.fmt);
-      xfs.push(`<xf numFmtId="${nf}" fontId="${fo}" fillId="${fi}" borderId="${bd}" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="${s.al || "center"}" vertical="center" wrapText="1" readingOrder="2"/></xf>`);
+      xfs.push(`<xf numFmtId="${nf}" fontId="${fo}" fillId="${fi}" borderId="${bd}" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1" readingOrder="2"/></xf>`);
       cache.set(k, xfs.length - 1); return xfs.length - 1;
     }
     const B = { sheets: [], style };
@@ -3073,7 +3086,7 @@ const XB = (() => {
       const sh = { name: nm, widths, tab, rows: new Map(), merges: [], imgs: [], charts: [] };
       const R = r => { let x = sh.rows.get(r); if (!x) { x = { c: new Map() }; sh.rows.set(r, x); } return x; };
       sh.set = (r, c, v, s) => { R(r).c.set(c, { v, s: style(s) }); };
-      sh.ht = (r, h) => { R(r).h = h; };
+      sh.ht = (r, h) => { R(r).h = h; }; sh.grp = r => { const x = R(r); x.lv = 1; x.hid = 1; sh.hasGrp = true; }; sh.cap = r => { R(r).cap = 1; }; sh.brk = r => { (sh.breaks || (sh.breaks = [])).push(r); };
       sh.merge = (r1, c1, r2, c2) => { if (r1 !== r2 || c1 !== c2) sh.merges.push([r1, c1, r2, c2]); };
       sh.px = c => Math.round(sh.widths[c - 1] * 7 + 5);
       B.sheets.push(sh); return sh;
@@ -3088,9 +3101,9 @@ const XB = (() => {
           if (v && typeof v === "object" && v.f) return `<c r="${rf}" s="${o.s}" t="str"><f>${esx(v.f)}</f><v>${esx(v.v || "")}</v></c>`;
           return `<c r="${rf}" s="${o.s}" t="inlineStr"><is><t xml:space="preserve">${esx(v)}</t></is></c>`;
         }).join("");
-        return `<row r="${r}"${x.h ? ` ht="${x.h}" customHeight="1"` : ""}>${cells}</row>`;
+        return `<row r="${r}"${x.h ? ` ht="${x.h}" customHeight="1"` : ""}${x.lv ? ` outlineLevel="${x.lv}"` : ""}${x.hid ? ` hidden="1"` : ""}${x.cap && sh.hasGrp ? ` collapsed="1"` : ""}>${cells}</row>`;
       }).join("");
-      return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetPr><tabColor rgb="FF${sh.tab || "26292E"}"/><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView rightToLeft="1" showGridLines="0" zoomScale="100" zoomScaleNormal="100" workbookViewId="0"${i === 0 ? ' tabSelected="1"' : ""}>${sh.freeze ? `<pane ySplit="${sh.freeze - 1}" topLeftCell="A${sh.freeze}" activePane="bottomLeft" state="frozen"/>` : ""}</sheetView></sheetViews><sheetFormatPr defaultRowHeight="18"/><cols>${sh.widths.map((w, j) => `<col min="${j + 1}" max="${j + 1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>${rows}</sheetData>${B.protect ? '<sheetProtection sheet="1" objects="1" scenarios="1"/>' : ""}${sh.filter && sh.filter[2] > sh.filter[0] ? `<autoFilter ref="${ref(sh.filter[0], 1)}:${ref(sh.filter[2], sh.filter[1])}"/>` : ""}${sh.merges.length ? `<mergeCells count="${sh.merges.length}">${sh.merges.map(([a, b, c, d]) => `<mergeCell ref="${ref(a, b)}:${ref(c, d)}"/>`).join("")}</mergeCells>` : ""}<printOptions horizontalCentered="1"/><pageMargins left="0.35" right="0.35" top="0.45" bottom="0.45" header="0.2" footer="0.2"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>${sh.imgs.length || sh.charts.length ? '<drawing r:id="rIdDr"/>' : ""}</worksheet>`;
+      return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetPr><tabColor rgb="FF${sh.tab || "26292E"}"/>${sh.hasGrp ? '<outlinePr summaryBelow="0"/>' : ""}<pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView rightToLeft="1" showGridLines="0" zoomScale="100" zoomScaleNormal="100" workbookViewId="0"${i === 0 ? ' tabSelected="1"' : ""}>${sh.freeze ? `<pane ySplit="${sh.freeze - 1}" topLeftCell="A${sh.freeze}" activePane="bottomLeft" state="frozen"/>` : ""}</sheetView></sheetViews><sheetFormatPr defaultRowHeight="18"${sh.hasGrp ? ' outlineLevelRow="1"' : ""}/><cols>${sh.widths.map((w, j) => `<col min="${j + 1}" max="${j + 1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>${rows}</sheetData>${B.protect ? '<sheetProtection sheet="1" objects="1" scenarios="1"/>' : ""}${sh.filter && sh.filter[2] > sh.filter[0] ? `<autoFilter ref="${ref(sh.filter[0], 1)}:${ref(sh.filter[2], sh.filter[1])}"/>` : ""}${sh.merges.length ? `<mergeCells count="${sh.merges.length}">${sh.merges.map(([a, b, c, d]) => `<mergeCell ref="${ref(a, b)}:${ref(c, d)}"/>`).join("")}</mergeCells>` : ""}<printOptions horizontalCentered="1"/><pageMargins left="0.35" right="0.35" top="0.45" bottom="0.45" header="0.2" footer="0.2"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>${sh.breaks && sh.breaks.length ? `<rowBreaks count="${sh.breaks.length}" manualBreakCount="${sh.breaks.length}">${sh.breaks.map(r => `<brk id="${r}" max="16383" man="1"/>`).join("")}</rowBreaks>` : ""}${sh.imgs.length || sh.charts.length ? '<drawing r:id="rIdDr"/>' : ""}</worksheet>`;
     }
     function drawingXml(sh) {
       const E = 9525; let a = "", id = 2;
@@ -3623,23 +3636,26 @@ function styledWrite(sheets, imgSheets) {
 }
 
 /* ---------- equipment card (A4 landscape, approved design) ---------- */
-async function eqCardPrint(e) {
-  e = cleanEq(e); toast("بيجهّز كارت المعدة…");
-  const ph = await srvGetPhotos(e.key), src = ph[0] && ph[0].src;
-  if (src) await new Promise(ok => { const i = new Image(); i.onload = i.onerror = ok; i.src = src; });
+function ecData(e) {
   const kv = [["الرقم التسلسلي", e.serial], ["الماركة / المصنّع", e.brand], ["الموديل", e.model], ["بلد المنشأ / سنة الصنع", [e.origin, e.year].filter(Boolean).join(" · ")], ["نظام التحكم", e.control], ["الحمولة (طن)", e.ton], ["القدرة", e.power], ["الكهرباء", e.voltage], ["الموقع", e.location],
     ...Object.entries(e.extra || {}).filter(([k]) => !/الترقيم|التوصيف/.test(k))].filter(([, x]) => x != null && String(x).trim() !== "").slice(0, 8);
   if (e.notes && kv.length < 8) kv.push(["ملاحظات", e.notes]);
-  const recs = DB.breakdowns.filter(b => b.eqKey === e.key).map(b => ({ d: b.date, t: b.kind || "عطل", w: [b.desc, b.action].filter(Boolean).join(" — "), p: [b.tech, b.tech2].filter(Boolean).join(" + ") }))
-    .concat(DB.service.filter(s => s.eqKey === e.key).map(s => ({ d: s.date, t: s.work || "صيانة", w: [s.item, s.material, s.notes].filter(Boolean).join(" — "), p: s.tech || "" })))
+  const recs = DB.breakdowns.filter(b => b.eqKey === e.key).map(b => ({ d: b.date, t: b.kind || "عطل", w: [b.desc, b.action].filter(Boolean).join(" — "), p: [b.tech, b.tech2].filter(Boolean).join(" + "), st: b.status || "" }))
+    .concat(DB.service.filter(s => s.eqKey === e.key).map(s => ({ d: s.date, t: s.work || "صيانة", w: [s.item, s.material, s.notes].filter(Boolean).join(" — "), p: s.tech || "", st: "" })))
     .sort((a, b) => (b.d || "").localeCompare(a.d || "")).slice(0, 6);
-  const pms = recLive(DB.pm).filter(p => p.eqKey === e.key).slice(0, 7);
-  const html = `<div class="ec"><div class="top"><div class="code">${esc(e.key)}</div><div class="nm"><b>${esc(e.name)}</b><span>${esc([hg(e.hangar), e.category].filter(Boolean).join(" · "))}</span></div><div class="lg"><img src="${logoSrc("dark")}" alt="">إدارة الصيانة</div></div>
+  const pms = DB.pm.filter(p => p.eqKey === e.key && !p._del).slice(0, 5);
+  return { kv, recs, pms };
+}
+function ecHTML(e, src) {
+  const { kv, recs, pms } = ecData(e);
+  return `<div class="ec"><div class="top"><div class="code">${esc(e.key)}</div><div class="nm"><b>${esc(e.name)}</b><span>${esc([hg(e.hangar), e.category].filter(Boolean).join(" · "))}</span></div><div class="lg"><img src="${logoSrc("dark")}" alt="">إدارة الصيانة</div></div>
    <div class="cols"><div><div class="ph">${src ? `<img src="${src}" alt="">` : "لا توجد صورة للمعدة"}</div>
      <div class="row2"><div class="dl">${kv.map(([k, x]) => `<div><span>${esc(k)}</span><b>${esc(x)}</b></div>`).join("") || `<div><span>البيانات الفنية</span><b>—</b></div>`}</div><div class="qr">${qrSVG(eqURL(e.key), 150)}</div></div></div>
    <div><h4>آخر الأعطال والصيانات</h4>${recs.length ? `<table><tr><th style="width:17%">التاريخ</th><th style="width:13%">النوع</th><th>العمل</th><th style="width:22%">الفني</th></tr>${recs.map(x => `<tr><td>${esc(fmtD(x.d))}</td><td>${esc(x.t)}</td><td class="t">${esc(x.w || "—")}</td><td>${esc(x.p || "—")}</td></tr>`).join("")}</table>` : `<div class="empty">لا توجد أعطال أو صيانات مسجلة لهذه المعدة</div>`}
-     <h4>الصيانة الدورية</h4>${pms.length ? `<table><tr><th>المهمة</th><th style="width:15%">كل (يوم)</th><th style="width:18%">آخر تنفيذ</th><th style="width:18%">الموعد القادم</th></tr>${pms.map(p => { const s = pmState(p); return `<tr><td class="t">${esc(p.task || "")}</td><td>${esc(p.freqDays || "—")}</td><td>${esc(fmtD(p.lastDone) || "—")}</td><td>${esc(fmtD(s.next) || "—")}</td></tr>`; }).join("")}</table>` : `<div class="empty">لا توجد مهام صيانة دورية مسجلة لهذه المعدة</div>`}</div></div>
+     <h4>الصيانة الدورية</h4>${pms.length ? `<table><tr><th>المهمة</th><th style="width:15%">كل (يوم)</th><th style="width:18%">آخر تنفيذ</th><th style="width:18%">الموعد القادم</th></tr>${pms.map(p => { const s = pmState(p); return `<tr><td class="t">${esc(p.task || "")}</td><td>${esc(p.freqDays || "—")}</td><td>${esc(fmtD(p.lastDone) || "—")}</td><td>${esc(fmtD(s.next) || "—")}</td></tr>`; }).join("")}</table>` : `<div class="empty">لا توجد مهام صيانة دورية مسجلة لهذه المعدة</div>`}<div class="lns"><i></i><i></i><i></i><i></i><i></i></div></div></div>
    <div class="ft"><span>${esc(DB.settings.company || "")} · إدارة الصيانة</span><span>تاريخ الطباعة: ${esc(fmtD(todayISO()))}</span></div></div>`;
+}
+function ecShow(html, title) {
   let box = $("#reg"); if (!box) { box = document.createElement("div"); box.id = "reg"; document.body.appendChild(box); }
   box.innerHTML = html;
   let st = $("#regPage"); if (!st) { st = document.createElement("style"); st.id = "regPage"; document.head.appendChild(st); }
@@ -3647,8 +3663,96 @@ async function eqCardPrint(e) {
   document.body.classList.add("reg-mode");
   const done = () => { document.body.classList.remove("reg-mode", "reg-port"); st.textContent = ""; window.removeEventListener("afterprint", done); };
   window.addEventListener("afterprint", done);
-  if (IN_ART) return printableFile("reg", `كارت ${e.key}`, true);
-  setTimeout(() => print(), 120);
+  if (IN_ART) return printableFile("reg", title, true);
+  setTimeout(() => print(), 150);
+}
+async function eqCardPrint(e) {
+  e = cleanEq(e); toast("بيجهّز كارت المعدة…");
+  const ph = await srvGetPhotos(e.key), src = ph[0] && ph[0].src;
+  if (src) await new Promise(ok => { const i = new Image(); i.onload = i.onerror = ok; i.src = src; });
+  ecShow(ecHTML(e, src), `كارت ${e.key}`);
+}
+
+/* ---------- كروت المعدات (اختيار + PDF / Excel بالطي) ---------- */
+const ecHI = h => { const i = DB.settings.hangars.findIndex(x => x.id === h); return i < 0 ? 999 : i; };
+const ecSort = (a, b) => ecHI(a.hangar) - ecHI(b.hangar) || String(a.key).localeCompare(String(b.key), "en", { numeric: true });
+function cardsDialog(pre) {
+  const all = DB.equipment.filter(e => live(e) && !e._del).sort(ecSort);
+  const sel = new Set();
+  const nB = new Map(); DB.breakdowns.forEach(b => { if (b.kind === "عطل") nB.set(b.eqKey, (nB.get(b.eqKey) || 0) + 1); });
+  const hs = DB.settings.hangars.filter(h => all.some(e => e.hangar === h.id));
+  const f = { h: UI.hangar || "", t: "", bd: false };
+  modal("كروت المعدات", `<div class="form">
+    <div class="f full"><label>اختار المعدات اللي عايز تطبع كروتها <span class="muted small">(المعدات المكهنة مش ظاهرة)</span></label>
+      <div class="ec-flt"><select id="ec_h"><option value="">كل العنابر</option>${hs.map(h => `<option value="${esc(h.id)}" ${f.h === h.id ? "selected" : ""}>${esc(h.id)} – ${esc(h.name)}</option>`).join("")}</select>
+      <input id="ec_q" placeholder="بحث بالكود أو الاسم…"><label class="ec-cb"><input type="checkbox" id="ec_bd"> اللي عليها أعطال بس</label></div>
+      <div class="ec-bar"><button class="btn sm" id="ec_all">تحديد الكل</button><button class="btn sm" id="ec_none">إلغاء التحديد</button><span id="ec_n" class="muted small"></span></div>
+      <div id="ec_list" class="ec-list"></div></div>
+    <div class="f full"><label>الصيغة</label><div class="ot-chips" id="ec_fmt"><label><input type="radio" name="ec_fmt" value="pdf" checked>PDF – كل معدة في صفحة</label><label><input type="radio" name="ec_fmt" value="xl">Excel – تفاصيل كل معدة بتتفتح وتتقفل</label></div></div>
+    <div class="f full" id="ec_phw"><div class="ot-chips"><label><input type="checkbox" id="ec_ph" checked>صور المعدات</label></div></div></div>`,
+    [{ label: "تنزيل", cls: "pri", on: () => cardsGo(all.filter(e => sel.has(e.key))) }, "|", { label: "إلغاء", on: closeModal }], m => {
+      const vis = () => { const t = f.t.trim().toLowerCase(); return all.filter(e => (!f.h || e.hangar === f.h) && (!f.bd || nB.get(e.key)) && (!t || [e.key, e.name, e.category, e.brand, e.model].join(" ").toLowerCase().includes(t))); };
+      const cnt = () => { $("#ec_n").textContent = `المختار: ${sel.size} معدة`; };
+      const draw = () => { const v = vis(); let lastH = null;
+        $("#ec_list").innerHTML = v.length ? v.map(e => { const hd = e.hangar !== lastH ? (lastH = e.hangar, `<div class="ec-hg">${esc(hg(e.hangar) || "غير محدد")}</div>`) : "";
+          return hd + `<label class="ec-it"><input type="checkbox" value="${esc(e.key)}" ${sel.has(e.key) ? "checked" : ""}><b>${esc(e.key)}</b><span>${esc(e.name || "")}</span>${nB.get(e.key) ? `<i>${nB.get(e.key)} عطل</i>` : ""}</label>`; }).join("") : `<div class="muted small" style="padding:10px">مفيش معدات بالفلتر ده</div>`;
+        cnt(); };
+      $("#ec_list").onchange = ev => { const c = ev.target; if (c.type !== "checkbox") return; c.checked ? sel.add(c.value) : sel.delete(c.value); cnt(); };
+      $("#ec_h").onchange = ev => { f.h = ev.target.value; draw(); }; $("#ec_q").oninput = ev => { f.t = ev.target.value; draw(); }; $("#ec_bd").onchange = ev => { f.bd = ev.target.checked; draw(); };
+      $("#ec_all").onclick = () => { vis().forEach(e => sel.add(e.key)); draw(); }; $("#ec_none").onclick = () => { vis().forEach(e => sel.delete(e.key)); draw(); };
+      $("#ec_fmt").onchange = () => { $("#ec_phw").style.display = $("input[name=ec_fmt]:checked").value === "pdf" ? "" : "none"; };
+      draw();
+    });
+}
+async function cardsGo(list) {
+  if (!list.length) return toast("اختار معدة واحدة على الأقل", true);
+  const fmt = $("input[name=ec_fmt]:checked").value, withPh = $("#ec_ph") && $("#ec_ph").checked; closeModal();
+  const hs = [...new Set(list.map(e => e.hangar))], lbl = hs.length === 1 ? (hs[0] || "") : "المصنع";
+  if (fmt === "xl") return cardsExcel(list, lbl);
+  toast(`بيجهّز ${list.length} كارت…`);
+  const parts = []; let prevH = null;
+  for (const e0 of list) { const e = cleanEq(e0); let src = "";
+    if (withPh) { try { const ph = await srvGetPhotos(e.key); src = (ph[0] && ph[0].src) || ""; } catch (x) {} }
+    if (src) await new Promise(ok => { const i = new Image(); i.onload = i.onerror = ok; i.src = src; });
+    parts.push(ecHTML(e, src)); prevH = e.hangar; }
+  ecShow(`<div class="ec-many">${parts.join("")}</div>`, `كروت المعدات – ${lbl}`);
+}
+function cardsExcel(list, lbl) {
+  const B = XB.book(), co = DB.settings.company || "", W = [17, 26, 18, 18, 26, 20], th = ["thin", "D6D9DE"], BX = { l: th, r: th, t: th, b: th };
+  const S = { title: { b: 1, sz: 14, c: "FFFFFF", bg: "26292E" }, sub: { sz: 10, c: "26292E", bg: "F2B600" }, hint: { sz: 9.5, c: "4B5563", bg: "FFF6D6" },
+    code: { b: 1, sz: 13, c: "26292E", bg: "F2B600", bd: BX }, nm: { b: 1, sz: 12, c: "FFFFFF", bg: "26292E", bd: BX }, meta: { sz: 10, c: "F2B600", bg: "26292E", bd: BX }, meta2: { sz: 10, c: "D6D9DE", bg: "26292E", bd: BX },
+    sec: { b: 1, sz: 11, c: "26292E", bg: "E9ECEF", bd: BX }, hd: { b: 1, sz: 10, c: "FFFFFF", bg: "3A3E45", bd: BX }, k: { sz: 9.5, c: "6B7280", bg: "F6F7F8", bd: BX }, v: { b: 1, sz: 10.5, bd: BX }, td: { sz: 10, bd: BX },
+    empty: { sz: 10, c: "9AA0A6", bd: BX }, line: { bd: { b: ["thin", "9AA0A6"] } } };
+  const byH = new Map(); list.forEach(e => { if (!byH.has(e.hangar)) byH.set(e.hangar, []); byH.get(e.hangar).push(e); });
+  for (const [h, eqs] of byH) {
+    const sh = B.sheet(h || "غير محدد", W, "F2B600");
+    sh.set(1, 1, `كروت المعدات — ${hg(h) || "غير محدد"}`, S.title); for (let c = 2; c <= 6; c++) sh.set(1, c, "", S.title); sh.merge(1, 1, 1, 6); sh.ht(1, 30);
+    sh.set(2, 1, `${co} · إدارة الصيانة · ${eqs.length} معدة · ${fmtD(todayISO())}`, S.sub); for (let c = 2; c <= 6; c++) sh.set(2, c, "", S.sub); sh.merge(2, 1, 2, 6);
+    sh.set(3, 1, "اضغط (+) جنب المعدة لعرض تفاصيلها و(−) لإخفائها · زر 2 فوق يفتح الكل و1 يقفل الكل · افتح الكل قبل الطباعة", S.hint); for (let c = 2; c <= 6; c++) sh.set(3, c, "", S.hint); sh.merge(3, 1, 3, 6);
+    let r = 5;
+    eqs.forEach((e0, i) => {
+      const e = cleanEq(e0), { kv, recs, pms } = ecData(e), f = DB.breakdowns.filter(b => b.eqKey === e.key && b.kind === "عطل").sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+      sh.set(r, 1, e.key, S.code); sh.set(r, 2, e.name || "", S.nm); sh.set(r, 3, "", S.nm); sh.merge(r, 2, r, 3);
+      sh.set(r, 4, e.category || "", S.meta2); sh.set(r, 5, f[0] ? `آخر عطل: ${fmtD(f[0].date)}` : "لا توجد أعطال", S.meta2); sh.set(r, 6, `${f.length} عطل`, S.meta);
+      sh.ht(r, 28); sh.cap(r); r++;
+      const G = (fn) => { fn(r); sh.grp(r); r++; };
+      const sec = t => G(rr => { sh.set(rr, 1, t, S.sec); for (let c = 2; c <= 6; c++) sh.set(rr, c, "", S.sec); sh.merge(rr, 1, rr, 6); sh.ht(rr, 22); });
+      sec("بيانات المعدة");
+      const kv2 = [["الكود", e.key], ["الهنجر", hg(e.hangar)], ["الفئة", e.category], ...kv];
+      for (let j = 0; j < kv2.length; j += 3) G(rr => { for (let q = 0; q < 3; q++) { const x = kv2[j + q]; sh.set(rr, q * 2 + 1, x ? x[0] : "", S.k); sh.set(rr, q * 2 + 2, x ? String(x[1] ?? "") : "", S.v); } sh.ht(rr, 24); });
+      sec("آخر الأعطال والصيانات");
+      if (recs.length) { G(rr => { ["التاريخ", "النوع", "العمل", "", "", "الفني"].forEach((t, c) => sh.set(rr, c + 1, t, S.hd)); sh.merge(rr, 3, rr, 5); });
+        recs.forEach(x => G(rr => { sh.set(rr, 1, fmtD(x.d), S.td); sh.set(rr, 2, x.t, S.td); sh.set(rr, 3, x.w || "—", S.td); sh.set(rr, 4, "", S.td); sh.set(rr, 5, "", S.td); sh.merge(rr, 3, rr, 5); sh.set(rr, 6, x.p || "—", S.td); sh.ht(rr, Math.min(60, 20 + Math.floor(String(x.w || "").length / 70) * 14)); })); }
+      else G(rr => { sh.set(rr, 1, "لا توجد أعطال أو صيانات مسجلة لهذه المعدة", S.empty); for (let c = 2; c <= 6; c++) sh.set(rr, c, "", S.empty); sh.merge(rr, 1, rr, 6); });
+      sec("الصيانة الدورية");
+      if (pms.length) { G(rr => { ["المهمة", "", "", "كل (يوم)", "آخر تنفيذ", "الموعد القادم"].forEach((t, c) => sh.set(rr, c + 1, t, S.hd)); sh.merge(rr, 1, rr, 3); });
+        pms.forEach(p => G(rr => { const s = pmState(p); sh.set(rr, 1, p.task || "", S.td); sh.set(rr, 2, "", S.td); sh.set(rr, 3, "", S.td); sh.merge(rr, 1, rr, 3); sh.set(rr, 4, p.freqDays || "—", S.td); sh.set(rr, 5, fmtD(p.lastDone) || "—", S.td); sh.set(rr, 6, fmtD(s.next) || "—", S.td); sh.ht(rr, 22); })); }
+      else G(rr => { sh.set(rr, 1, "لا توجد مهام صيانة دورية مسجلة لهذه المعدة", S.empty); for (let c = 2; c <= 6; c++) sh.set(rr, c, "", S.empty); sh.merge(rr, 1, rr, 6); });
+      for (let q = 0; q < 5; q++) G(rr => { for (let c = 1; c <= 6; c++) sh.set(rr, c, "", S.line); sh.ht(rr, 24); });
+      if (i < eqs.length - 1) sh.brk(r); r++;
+    });
+  }
+  download(B.blob(), `كروت المعدات_${lbl}_${todayISO()}.xlsx`); toast("اتنزل ملف Excel");
 }
 
 /* ---------- wire everything ---------- */
@@ -3672,7 +3776,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const SEED = JSON.parse(document.getElementById("seed").textContent);
-const APPVER = "5.3";
+const APPVER = "5.4";
 let DB = null, IX = {}, fileHandle = null, saveTimer = null, lastSaved = null, fileOK = false;
 const UI = { hangar: sessionStorage.getItem("hangar") || "", period: "month", sort: {}, tab: {}, q: {} };
 
@@ -4050,7 +4154,7 @@ function pEQ(v) {
    <select id="cat"><option value="">كل الفئات</option>${cats.map(c => `<option ${q.cat === c ? "selected" : ""}>${esc(c)}</option>`).join("")}</select>
    <select id="st"><option value="">كل الحالات</option><option value="__">غير محددة الحالة</option>${EQ_STATUS.map(s => `<option ${q.st === s ? "selected" : ""}>${s}</option>`).join("")}</select>
    <label><input type="checkbox" id="chk" ${q.chk ? "checked" : ""}> تحتاج تأكيد فقط</label>
-   <button class="btn pri" id="nb">+ معدة جديدة</button><button class="btn" id="xl">تصدير Excel</button><button class="btn pri" id="regBtn">طباعة PDF</button></div>${q.grp ? `<div class="chipbar"><span class="fchip">الفئة: <b>${esc(q.grp.label)}</b> <button id="grpx" title="إلغاء">✕</button></span></div>` : ""}<div id="cnt" class="muted small" style="margin-bottom:6px"></div><div id="tb"></div>`;
+   <button class="btn pri" id="nb">+ معدة جديدة</button><button class="btn" id="xl">تصدير Excel</button><button class="btn pri" id="regBtn">طباعة PDF</button><button class="btn" id="cardsBtn">🖨️ كروت المعدات</button></div>${q.grp ? `<div class="chipbar"><span class="fchip">الفئة: <b>${esc(q.grp.label)}</b> <button id="grpx" title="إلغاء">✕</button></span></div>` : ""}<div id="cnt" class="muted small" style="margin-bottom:6px"></div><div id="tb"></div>`;
   if ($("#grpx")) $("#grpx").onclick = () => { q.grp = null; render(); };
   $("#q").oninput = e => { q.t = e.target.value; draw(); }; $("#cat").onchange = e => { q.cat = e.target.value; draw(); };
   $("#st").onchange = e => { q.st = e.target.value; draw(); }; $("#chk").onchange = e => { q.chk = e.target.checked; draw(); };
@@ -4064,7 +4168,7 @@ function pEQ(v) {
   const rowsF = () => { const t = q.t.trim().toLowerCase(); return eqIn().filter(e => (q.st === "مكهن" || live(e)) && (!q.grp || q.grp.cats.includes(e.category)) && (!q.cat || e.category === q.cat) && (!q.st || (q.st === "__" ? !e.status : e.status === q.st)) && (!q.chk || e.check) &&
     (!t || [e.key, e.name, e.brand, e.model, e.category, e.serial, e.location].join(" ").toLowerCase().includes(t))); };
   const draw = () => { const r = rowsF(); $("#cnt").textContent = `${r.length} معدة`; tbl($("#tb"), "eq", cols, r, { click: e => location.hash = "#eq/" + encodeURIComponent(e.key), sort: { c: 2, d: 1 } }); };
-  draw(); $("#xl").onclick = () => exportRows("المعدات", EQ_EXPORT, rowsF());
+  draw(); $("#xl").onclick = () => exportRows("المعدات", EQ_EXPORT, rowsF()); $("#cardsBtn").onclick = () => cardsDialog(rowsF());
   const filtered = () => !!(q.grp || q.cat || q.st || q.chk || q.t.trim());
   const lbl = () => q.grp ? q.grp.label : q.cat || (q.t.trim() ? `بحث «${q.t.trim()}»` : q.st || (q.chk ? "بيانات تحتاج تأكيد" : ""));
   const upd = () => { $("#regBtn").innerHTML = filtered() ? `${ICONS.report} طباعة PDF – ${esc(lbl())} (${rowsF().length})` : `${ICONS.report} طباعة سجل المعدات الكامل`; };
